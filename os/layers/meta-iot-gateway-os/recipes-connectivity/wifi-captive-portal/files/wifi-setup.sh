@@ -14,8 +14,47 @@ SCAN_CACHE="/run/wifi-scan-cache.json"
 DNSMASQ_PID="/run/dnsmasq-captive.pid"
 PORTAL_PID="/run/captive-portal.pid"
 CONNECT_TIMEOUT=45
+# mlan0 existed in this boot (in /run, so cleared by a reboot)
+STA_SEEN="/run/wifi-setup.sta-seen"
+# Time (epoch s) since which mlan0 is missing
+STA_LOST_SINCE="/run/wifi-setup.sta-lost-since"
+# Reboot after mlan0 is missing this long
+STA_LOST_REBOOT_S=600
 
 log() { echo "[wifi-setup] $*"; }
+
+# mlan0 vanishes when the WiFi firmware hangs: the driver resets the card,
+# the firmware keeps running, its re-init times out and the driver removes the
+# interface for good. Only a reboot power-cycles the chip. Reboot only if
+# mlan0 existed earlier in this boot, so a module without WiFi or a chip that
+# stays dead after the reboot does not cause a reboot loop.
+check_sta_iface() {
+    if [ -e "/sys/class/net/$STA_IFACE" ]; then
+        touch "$STA_SEEN"
+        rm -f "$STA_LOST_SINCE"
+        return 0
+    fi
+
+    if [ ! -e "$STA_SEEN" ]; then
+        log "$STA_IFACE does not exist (yet), retrying."
+        sleep 10
+        exit 1
+    fi
+
+    local now lost
+    now="$(date +%s)"
+    [ -s "$STA_LOST_SINCE" ] || echo "$now" > "$STA_LOST_SINCE"
+    lost=$(( now - $(cat "$STA_LOST_SINCE") ))
+    log "$STA_IFACE disappeared ${lost} s ago (WiFi driver/firmware failure)."
+    if [ "$lost" -ge "$STA_LOST_REBOOT_S" ]; then
+        log "Rebooting to power-cycle the WiFi chip."
+        # Save the RAM journal first, it holds the driver error
+        /usr/libexec/gateway-os/journal-sync || true
+        systemctl reboot
+    fi
+    sleep 30
+    exit 1
+}
 
 cleanup() {
     [ -f "$PORTAL_PID"  ] && kill "$(cat "$PORTAL_PID")"  2>/dev/null; rm -f "$PORTAL_PID"
@@ -58,6 +97,8 @@ start_ap_mode() {
     wait "$(cat "$PORTAL_PID")" 2>/dev/null || true
     log "Captive portal exited — credentials saved."
 }
+
+check_sta_iface
 
 # Scan first while mlan0 is in STA mode
 scan_networks
