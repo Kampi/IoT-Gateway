@@ -604,6 +604,15 @@ removed).
 portal to choose a network. **Direct Ethernet:** give the PC an address in
 `192.168.0.0/24` and connect to `192.168.0.2`.
 
+**Wi-Fi power save** is off for all connections (`wifi.powersave=2` in
+`/etc/NetworkManager/conf.d/gateway.conf`): with power save on, the firmware
+of the Wi-Fi chip (`mwifiex_sdio`) can hang (`FW is in bad state`), the
+driver then removes `mlan0` and does not bring it back. **Recovery:** if
+`mlan0` disappears after it existed in this boot, `wifi-setup` saves the
+journal (`journal-sync`) and reboots after 10 min, the only way to
+power-cycle the chip. Without the uplink `otbr-agent` cannot start (exit
+status 5) and all MQTT clients lose the broker.
+
 ---
 
 ## Security
