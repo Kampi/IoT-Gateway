@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- Labels of the LEDs and connectors missing on the silkscreen of the Gerbers (#11)
+
 ## [1.0.0] - 2026-10-30
 
 **Added:**
