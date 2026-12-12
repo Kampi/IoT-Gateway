@@ -9432,12 +9432,6 @@
 		(uuid "ab886ef9-85aa-480c-bd0e-ae8e0354bdd4")
 	)
 	(junction
-		(at 121.92 38.1)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b22d601e-9c0f-46f8-b6ee-e3bedbd56f61")
-	)
-	(junction
 		(at 50.8 189.23)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9534,6 +9528,10 @@
 	(no_connect
 		(at 76.2 77.47)
 		(uuid "08cab219-9f08-4bc3-bcaa-c9c8cbbc292b")
+	)
+	(no_connect
+		(at 148.59 130.81)
+		(uuid "0c4663e5-577d-4520-84ea-560775ec74d7")
 	)
 	(no_connect
 		(at 52.07 105.41)
@@ -10153,15 +10151,6 @@
 			(type default)
 		)
 		(uuid "24268c8f-ae66-462e-b193-8031e8177931")
-	)
-	(bus_entry
-		(at 121.92 128.27)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24d47a9c-4659-49a9-866d-04dafa469dc5")
 	)
 	(bus_entry
 		(at 201.93 148.59)
@@ -10919,7 +10908,7 @@
 	)
 	(bus
 		(pts
-			(xy 33.02 38.1) (xy 121.92 38.1)
+			(xy 33.02 38.1) (xy 356.87 38.1)
 		)
 		(stroke
 			(width 0)
@@ -11607,16 +11596,6 @@
 			(type default)
 		)
 		(uuid "678ededc-5b75-4809-a258-d727fb6d80b4")
-	)
-	(wire
-		(pts
-			(xy 124.46 130.81) (xy 148.59 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "67c29caf-c0e5-4711-bada-49ed984264e6")
 	)
 	(wire
 		(pts
@@ -12470,16 +12449,6 @@
 		)
 		(uuid "c07c4f6f-f22f-4ad3-8f6d-3f9d64fc4079")
 	)
-	(bus
-		(pts
-			(xy 121.92 38.1) (xy 121.92 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c07d5fba-e30b-4742-9267-efdf601182b1")
-	)
 	(wire
 		(pts
 			(xy 147.32 186.69) (xy 148.59 186.69)
@@ -12649,16 +12618,6 @@
 			(type default)
 		)
 		(uuid "cdc35ea6-e125-4afe-8717-31b415406c91")
-	)
-	(bus
-		(pts
-			(xy 121.92 38.1) (xy 356.87 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cdefc320-c878-469a-87de-ca60ce198b0e")
 	)
 	(wire
 		(pts
@@ -13359,16 +13318,6 @@
 			(justify left bottom)
 		)
 		(uuid "6edb2a6e-6214-414c-b988-4edbb68dbea5")
-	)
-	(label "PCIe.~{CLK-REQ}"
-		(at 124.46 130.81 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7271fb78-314d-4968-be12-cdbbcb25eef4")
 	)
 	(label "USB.ID"
 		(at 124.46 143.51 0)

@@ -22,7 +22,7 @@
 - Use the project name as title of the generated documents (#28)
 - Hide unused columns of the revision history (#29)
 - Labels of the LEDs and connectors missing on the silkscreen of the Gerbers (#11)
-- PCIe.RX_N on the wrong SODIMM pin of the SoM, the NVMe slot doesn't work (#15)
+- NVMe slot doesn't work: PCIe.RX_N on the wrong SODIMM pin, PERST# and CLKREQ# swapped on the M.2 socket, no level shifter for PERST# (#15)
 
 ## [1.0.0] - 2026-10-30
 
