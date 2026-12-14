@@ -35,6 +35,15 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=87109e44b2fda96a8991f27684a7349c \
 SRC_URI:remove = "file://default-cxx-std.patch file://musl-fixes.patch"
 SRC_URI:append = " file://0001-cmake-do-not-hardcode-c-cxx-standard.patch"
 
+# Fixed Border Agent and TREL ports for the firewall (OTBR_BORDER_AGENT_PORT,
+# OTBR_TREL_PORT in gateway-os.conf, recipes-connectivity/gateway-firewall).
+# The TREL port needs 0002: OpenThread binds it without htons().
+SRC_URI:append = " file://0002-trel-bind-configured-udp-port-in-network-byte-order.patch"
+OTBR_PORT_FLAGS = "-DOPENTHREAD_CONFIG_BORDER_AGENT_UDP_PORT=${OTBR_BORDER_AGENT_PORT} \
+                   -DOPENTHREAD_POSIX_CONFIG_TREL_UDP_PORT=${OTBR_TREL_PORT}"
+CFLAGS:append = " ${OTBR_PORT_FLAGS}"
+CXXFLAGS:append = " ${OTBR_PORT_FLAGS}"
+
 # Wi-Fi LAN on both boards: the LAN with Home Assistant (Matter server) is
 # reached via Wi-Fi. Border routing (OMR prefix) and the SRP server stay
 # stopped without IPv6 on the infra interface, so Matter controllers could

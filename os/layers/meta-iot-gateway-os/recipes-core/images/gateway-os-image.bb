@@ -137,13 +137,15 @@ IMAGE_INSTALL:append = " \
     gateway-id \
     nrf5340-rcp-firmware \
     gateway-power-monitor \
-    gateway-can \
+    gateway-io \
+    gateway-firewall \
     zram \
 "
 
-# Diagnostics: CAN, NVMe SSD, eMMC health, hardware sensors
+# CAN (gateway-can, can-utils) is disabled: the mainboard has no CAN transceiver
+
+# Diagnostics: NVMe SSD, eMMC health, hardware sensors
 IMAGE_INSTALL:append = " \
-    can-utils \
     nvme-cli \
     smartmontools \
     mmc-utils \

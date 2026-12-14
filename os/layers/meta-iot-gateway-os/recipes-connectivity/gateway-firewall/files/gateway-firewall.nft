@@ -1,0 +1,111 @@
+#!/usr/sbin/nft -f
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# Firewall of the IoT Gateway (README "Firewall"). Loaded by
+# gateway-firewall.service before the network comes up.
+#
+# Incoming: everything is dropped except
+#   - all interfaces but uap0: SSH, mDNS, OpenThread border router
+#     (REST API, Border Agent, TREL), DHCP/DHCPv6 client, ICMP
+#   - uap0 (open captive portal access point): DHCP, DNS, HTTP of the
+#     portal, ICMP - no SSH
+#   - wpan0 (Thread network): everything (SRP, DNS, ... of otbr-agent)
+#   - answers to connections the gateway opened (MQTT, NTP, updates, ...)
+# Forwarded: only between the Thread network and the LAN (border
+# routing, e.g. Matter controllers <-> Thread devices), not from uap0.
+# Outgoing: everything.
+#
+# Only this table is replaced; other tables (e.g. from otbr-agent) stay.
+
+table inet gateway_firewall
+delete table inet gateway_firewall
+
+table inet gateway_firewall {
+    # Extra ports from GATEWAY_FIREWALL_TCP_PORTS / GATEWAY_FIREWALL_UDP_PORTS
+    # (all interfaces but uap0), e.g. 8080 for the Zigbee2MQTT frontend
+    set extra_tcp {
+        type inet_service
+        @EXTRA_TCP_ELEMENTS@
+    }
+
+    set extra_udp {
+        type inet_service
+        @EXTRA_UDP_ELEMENTS@
+    }
+
+    chain input {
+        type filter hook input priority filter; policy drop;
+
+        iif "lo" accept
+        ct state established,related accept
+        ct state invalid drop
+
+        # ICMPv6: neighbor discovery, router advertisements and MLD are
+        # required for IPv6 (and with it for the Thread border routing)
+        meta l4proto ipv6-icmp icmpv6 type {
+            destination-unreachable, packet-too-big, time-exceeded, parameter-problem,
+            echo-request, echo-reply,
+            nd-router-solicit, nd-router-advert, nd-neighbor-solicit, nd-neighbor-advert, nd-redirect,
+            mld-listener-query, mld-listener-report, mld-listener-done, mld2-listener-report
+        } accept
+        meta l4proto icmp icmp type {
+            destination-unreachable, time-exceeded, parameter-problem, echo-request, echo-reply
+        } accept
+
+        iifname "wpan0" accept
+        iifname "uap0" goto captive_portal
+        goto lan
+    }
+
+    chain lan {
+        # SSH (public key only, see README "Security")
+        tcp dport 22 accept
+
+        # mDNS: queries/announcements and unicast answers (dns-sd, avahi)
+        udp dport 5353 accept
+        udp sport 5353 accept
+
+        # DHCP and DHCPv6 client (NetworkManager): offers/replies are not
+        # tracked as answers, the request went to a broadcast/multicast address
+        udp sport 67 udp dport 68 accept
+        ip6 saddr fe80::/10 udp sport 547 udp dport 546 accept
+
+        # OpenThread border router: REST API (Home Assistant OTBR integration),
+        # Border Agent (MeshCoP commissioning, DTLS) and TREL (Thread over the
+        # infrastructure link to other border routers); fixed ports from
+        # OTBR_BORDER_AGENT_PORT / OTBR_TREL_PORT (ot-br-posix_%.bbappend)
+        tcp dport 8081 accept
+        udp dport { @OTBR_BORDER_AGENT_PORT@, @OTBR_TREL_PORT@ } accept
+
+        tcp dport @extra_tcp accept
+        udp dport @extra_udp accept
+    }
+
+    chain captive_portal {
+        # dnsmasq: DHCP server and DNS (every name points to the portal)
+        udp dport 67 accept
+        udp dport 53 accept
+        tcp dport 53 accept
+        # Captive portal web server
+        tcp dport 80 accept
+    }
+
+    chain forward {
+        type filter hook forward priority filter; policy drop;
+
+        ct state established,related accept
+        ct state invalid drop
+        iifname "uap0" drop
+        oifname "uap0" drop
+
+        meta l4proto ipv6-icmp accept
+        # Border routing between the Thread network and the LAN, both ways
+        iifname "wpan0" accept
+        oifname "wpan0" accept
+    }
+
+    chain output {
+        type filter hook output priority filter; policy accept;
+    }
+}

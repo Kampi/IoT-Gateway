@@ -35,9 +35,11 @@ everything via MQTT to Home Assistant.
     - [Thread](#thread)
     - [MQTT](#mqtt)
     - [CAN](#can)
+    - [GPIO header](#gpio-header)
     - [Radio channels](#radio-channels)
   - [Networking](#networking)
   - [Security](#security)
+    - [Firewall](#firewall)
   - [Updates (RAUC)](#updates-rauc)
   - [System](#system)
   - [Watchdog](#watchdog)
@@ -104,10 +106,14 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `GATEWAY_BOARD` | `mainboard` | Target hardware: "mainboard" (IoT-Gateway PCB, see gateway/) or "dahlia" (Verdin Dahlia dev setup with nRF5340-DK as Thread RCP on UART_1) | `gateway-os.conf` |
 | `GATEWAY_KEYS_DIR` | `${TOPDIR}/../keys` | Folder with the signing keys (rauc/, nrf5340/), default: public debug keys in os/keys | `gateway-os.conf` |
 | `GATEWAY_ROOTFS_SLOT_SIZE` | `4096` | Size of each of the two rootfs slots in MiB (A/B updates with RAUC) | `gateway-os.conf` |
+| `OTBR_BORDER_AGENT_PORT` | `31191` | UDP port of the Thread Border Agent (MeshCoP commissioning), opened by gateway-firewall | `gateway-os.conf` |
+| `OTBR_TREL_PORT` | `31192` | UDP port of TREL (Thread over the infrastructure link), opened by gateway-firewall | `gateway-os.conf` |
 | `CHIRPSTACK_MQTT_SERVER` | `tcp://localhost:1883` | MQTT broker URL for ChirpStack Gateway Bridge (e.g. tcp://192.168.1.10:1883) | `chirpstack-gateway-bridge_4.0.11.bb` |
 | `GATEWAY_CAN_INTERFACES` | `can0` | CAN interfaces brought up at boot (space separated, empty = none) | `gateway-can_1.0.bb` |
 | `GATEWAY_CAN_BITRATE` | `500000` | CAN bitrate in bit/s | `gateway-can_1.0.bb` |
 | `GATEWAY_CAN_RESTART_MS` | `100` | CAN automatic restart after bus-off in ms (0 = off) | `gateway-can_1.0.bb` |
+| `GATEWAY_FIREWALL_TCP_PORTS` | `` | Additional TCP ports open on all interfaces but uap0, space separated (e.g. 8080 for the Zigbee2MQTT frontend) | `gateway-firewall_1.0.bb` |
+| `GATEWAY_FIREWALL_UDP_PORTS` | `` | Additional UDP ports open on all interfaces but uap0, space separated | `gateway-firewall_1.0.bb` |
 | `LORA_SERVER_ADDRESS` | `localhost` | Address of the ChirpStack Gateway Bridge (Semtech UDP server) | `lora-packet-forwarder_2.1.0.bb` |
 | `NRF5340_FW_SRC` | `${TOPDIR}/../../firmware/nRF5340` | nRF5340 firmware sources (west manifest app/west.yml, configs, overlays) | `nrf5340-rcp-firmware_2.7.0.bb` |
 | `NRF5340_DFU_KEY` | `${GATEWAY_KEYS_DIR}/nrf5340/dfu_signing_key.pem` | MCUboot signing key of the nRF5340 (Ed25519, see os/keys/README.md) | `nrf5340-rcp-firmware_2.7.0.bb` |
@@ -133,6 +139,13 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `GATEWAY_HEALTH_DEVICE_UNITS` | `/dev/zigbee:zigbee2mqtt.service /dev/lora:lora-packet-forwarder.service` | "<device>:<unit>" pairs, unit only required while the device exists (USB peripherals) | `gateway-health-check_1.0.bb` |
 | `GATEWAY_HEALTH_TIMEOUT` | `300` | Seconds the health check waits for the units before it rolls back | `gateway-health-check_1.0.bb` |
 | `GATEWAY_ID_PREFIX` | `iot-gateway` | Prefix of the gateway ID (<prefix>-<module serial number>), used as hostname and e.g. in the Zigbee2MQTT base topic | `gateway-id_1.0.bb` |
+| `GATEWAY_IO_MQTT_HOST` | `` | MQTT broker host for the GPIO/CAN bridge (empty = same as gateway-telemetry, TELEMETRY_MQTT_HOST) | `gateway-io_1.0.bb` |
+| `GATEWAY_IO_DEVICE_NAME` | `IoT-Gateway (I/O)` | Name of the I/O device in Home Assistant (GPIO header, CAN) | `gateway-io_1.0.bb` |
+| `GATEWAY_IO_GPIO_CONFIG` | `gpio-num0=binary_sensor gpio-num1=binary_sensor gpio-num2=binary_sensor gpio-num3=binary_sensor gpio-num4=binary_sensor gpio-num5=binary_sensor gpio-num6=binary_sensor gpio-num7=binary_sensor` | GPIO header lines as Home Assistant entities, "<line>=switch|binary_sensor|off[,inverted][,on]" space separated (empty = none) | `gateway-io_1.0.bb` |
+| `GATEWAY_IO_CAN_INTERFACES` | `` | CAN interfaces bridged to MQTT (space separated, empty = no CAN bridge) | `gateway-io_1.0.bb` |
+| `GATEWAY_IO_CAN_RAW_MODE` | `changes` | Raw CAN frames to MQTT: off, changes (only when the data changed) or all | `gateway-io_1.0.bb` |
+| `GATEWAY_IO_DBC_FILE` | `` | DBC file on the build host, installed as /etc/gateway-io/can.dbc (empty = none, can be copied there on the gateway) | `gateway-io_1.0.bb` |
+| `GATEWAY_IO_CAN_TX_ENABLE` | `0` | Allow sending CAN frames from MQTT (1/0); anybody who can publish on the broker can then write to the bus | `gateway-io_1.0.bb` |
 | `POWER_BATTERY_LEVEL` | `1` | Level of powermux-status (SODIMM 210) on battery (TPS2121 ST via inverting BSS138: 1 = battery, 0 = mains) | `gateway-power-monitor_1.0.bb` |
 | `POWER_SHUTDOWN_PERCENT` | `10` | Clean shutdown when the gateway runs on battery and the battery is at or below this charge in % | `gateway-power-monitor_1.0.bb` |
 | `POWER_SHUTDOWN_DELAY` | `0` | Clean shutdown after this many seconds on battery, regardless of the charge (0 = off) | `gateway-power-monitor_1.0.bb` |
@@ -535,11 +548,54 @@ buttons to Home Assistant via MQTT discovery:
 
 ### CAN
 
+**Disabled:** the mainboard has no CAN transceiver (see issue #35).
+`gateway-can` and `can-utils` are not in the image, the MCP2518FD (`&can1`)
+is disabled in the devicetree and `GATEWAY_IO_CAN_INTERFACES` is empty. To
+enable it again, revert these three changes.
+
 MCP2518FD on the Verdin module (`mcp251xfd`, `can0`). `can@can0.service`
 (`gateway-can`) brings it up at boot with `GATEWAY_CAN_BITRATE` (default
 500 kbit/s) and automatic restart after bus-off (`GATEWAY_CAN_RESTART_MS`),
 `GATEWAY_CAN_INTERFACES` lists the interfaces. Tools: `can-utils`
 (`candump can0`, `cansend can0 123#DEADBEEF`), `ip -details link show can0`.
+
+**CAN to MQTT** (`gateway-io`, `GATEWAY_IO_CAN_INTERFACES`, settings in
+`/etc/default/gateway-io`). Topics below `gateway/<machine-id>/io/can/<iface>/`:
+
+| Topic | Content |
+| --- | --- |
+| `rx/<ID>` | raw frame as JSON (`id`, `extended`, `remote`, `dlc`, `data` hex, `timestamp`). `CAN_RAW_MODE`: `changes` (default, only when the data changed), `all` or `off`; at most one frame per ID every `CAN_RAW_MIN_INTERVAL_MS` (newest wins). `CAN_FILTER` limits the IDs (`123 7E0-7EF`) |
+| `<Message>` | with a DBC file (`/etc/gateway-io/can.dbc`, from the build: `GATEWAY_IO_DBC_FILE`): all signals of the message as JSON. Each signal becomes a Home Assistant sensor (unit from the DBC) once the message is received for the first time |
+| `status` | interface state (`ERROR-ACTIVE`, `ERROR-PASSIVE`, `BUS-OFF`, `DOWN`), RX frames/s, error counters: diagnostic sensors in Home Assistant |
+| `tx`, `tx/<Message>` | sending, only with `CAN_TX_ENABLE=1` (`GATEWAY_IO_CAN_TX_ENABLE`, default off: anybody who can publish on the broker could write to the bus). `tx`: cansend syntax (`123#DEADBEEF`, `12345678#00` extended, `123#R` remote). `tx/<Message>`: JSON object of signals, encoded with the DBC |
+
+Raw frames are meant for low-rate buses or filtered IDs: a busy 500 kbit/s
+bus has thousands of frames per second.
+
+### GPIO header
+
+`gateway-io` makes the eight lines of the GPIO header (`gpio-num0..7`,
+TXS0108E level shifter to 3.3 V) entities of the Home Assistant device
+"IoT-Gateway (I/O)" (`GATEWAY_IO_DEVICE_NAME`, connected via the gateway
+device). `GATEWAY_IO_GPIO_CONFIG` (on the gateway `IO_GPIO_CONFIG` in
+`/etc/default/gateway-io`, then `systemctl restart gateway-io`):
+
+```text
+IO_GPIO_CONFIG="gpio-num0=switch gpio-num1=switch,on gpio-num4=binary_sensor,inverted"
+```
+
+| Mode | Home Assistant | Line |
+| --- | --- | --- |
+| `switch` | switch, `gateway/<machine-id>/io/gpio/<line>/set` (`ON`/`OFF`) | output, off at start (`on`: on at start) |
+| `binary_sensor` | binary sensor | input, edges with `IO_GPIO_DEBOUNCE_MS` (20 ms) debounce |
+| `off` | – | not requested |
+
+`inverted` makes a line active low. The default is all eight lines as
+binary sensors (inputs only: no line is driven until it is configured as a
+switch). States are retained in `gateway/<machine-id>/io/gpio/<line>/state`
+and republished every `IO_STATE_INTERVAL` seconds. Dahlia: no GPIO entities
+(`:board-dahlia` empty). MQTT broker: `GATEWAY_IO_MQTT_HOST`, empty = same as
+gateway-telemetry.
 
 ---
 
@@ -632,6 +688,32 @@ status 5) and all MQTT clients lose the broker.
 - **Secure element:** ATECC608B at `0x60` on `&i2c4` (`/dev/i2c-3`), used from
   userspace via `cryptoauthlib` 3.7.4
 
+### Firewall
+
+`gateway-firewall` loads `/etc/nftables/gateway-firewall.nft` (table
+`inet gateway_firewall`) before the network comes up. Other nftables tables
+are not touched.
+
+| Direction / interface | Allowed |
+| --- | --- |
+| incoming, all interfaces but `uap0` | SSH (22/tcp), mDNS (5353/udp), OTBR REST API (8081/tcp, Home Assistant OTBR integration), Thread Border Agent (`OTBR_BORDER_AGENT_PORT`, 31191/udp), TREL (`OTBR_TREL_PORT`, 31192/udp), DHCP/DHCPv6 client, ICMP/ICMPv6, `GATEWAY_FIREWALL_TCP_PORTS` / `_UDP_PORTS` |
+| incoming, `uap0` (open captive portal AP) | DHCP, DNS and HTTP of the portal, ICMP. **No SSH** |
+| incoming, `wpan0` (Thread) | everything (SRP, DNS, ... of `otbr-agent`) |
+| answers to connections of the gateway | everything (MQTT, NTP, updates, backup, ...) |
+| forwarded | only between `wpan0` and the LAN (border routing, e.g. Matter controller ↔ Thread device), nothing from/to `uap0` |
+| outgoing | everything |
+
+Border Agent and TREL normally use random ports. `OTBR_BORDER_AGENT_PORT`
+and `OTBR_TREL_PORT` (`gateway-os.conf`) fix them in `ot-br-posix` (build
+flags, TREL with patch `0002-trel-bind-configured-udp-port-in-network-byte-order.patch`)
+and open them in the firewall. Both are below the ephemeral port range.
+
+The Zigbee2MQTT frontend (8080/tcp) is closed by default:
+`GATEWAY_FIREWALL_TCP_PORTS = "8080"`. On the gateway: edit
+`/etc/nftables/gateway-firewall.nft` and run `systemctl reload
+gateway-firewall`; check with `nft list table inet gateway_firewall`. Turn
+it off for a test: `systemctl stop gateway-firewall`.
+
 ---
 
 ## Updates (RAUC)
@@ -712,8 +794,7 @@ signed by a key of this CA (`RAUC_KEYRING_FILE_PATH` → `/etc/rauc/ca.cert.pem`
   Python), no swap writes to the eMMC. Check: `swapon`, `zramctl`.
 - **Diagnostics:** `nvme-cli` / `smartmontools` (`nvme smart-log /dev/nvme0`,
   `smartctl -a /dev/nvme0`, NVMe temperature in hwmon), `mmc-utils`
-  (`mmc extcsd read /dev/mmcblk0 | grep -i life` = eMMC wear), `sensors`,
-  `can-utils`.
+  (`mmc extcsd read /dev/mmcblk0 | grep -i life` = eMMC wear), `sensors`.
 
 ---
 
