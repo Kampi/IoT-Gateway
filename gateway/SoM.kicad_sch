@@ -9630,6 +9630,10 @@
 		(uuid "3c764628-e6cc-447b-9af4-18f6e275d851")
 	)
 	(no_connect
+		(at 173.99 87.63)
+		(uuid "3ec76c60-3884-454d-95b0-e028d228d4a9")
+	)
+	(no_connect
 		(at 173.99 90.17)
 		(uuid "3fc8b28d-a60b-4a82-86f3-94e87a767110")
 	)
@@ -9968,14 +9972,6 @@
 	(no_connect
 		(at 148.59 90.17)
 		(uuid "ca81d8c7-67cb-4d9b-a176-89053b0dff4d")
-	)
-	(no_connect
-		(at 173.99 87.63)
-		(uuid "ca9261c2-04d7-44d2-aaf1-1f7d61c08f85")
-	)
-	(no_connect
-		(at 267.97 100.33)
-		(uuid "cbccd7fd-2eaf-4b90-bbc0-1731c6f90157")
 	)
 	(no_connect
 		(at 77.47 133.35)
@@ -11206,6 +11202,16 @@
 			(type default)
 		)
 		(uuid "3a82ead5-1a40-47e5-88c7-e2b6cb19603a")
+	)
+	(wire
+		(pts
+			(xy 267.97 100.33) (xy 269.24 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a9595f9-b231-49de-bc2a-dbc1acaf2d70")
 	)
 	(wire
 		(pts
@@ -13753,6 +13759,17 @@
 			(justify left)
 		)
 		(uuid "3eaa0750-92cd-4495-9ac1-c51ab91518ad")
+	)
+	(hierarchical_label "USB-INT"
+		(shape input)
+		(at 269.24 100.33 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "4647bdbd-48cc-473b-bc88-4985fe7a50d1")
 	)
 	(hierarchical_label "Battery-Charge-Enable"
 		(shape output)

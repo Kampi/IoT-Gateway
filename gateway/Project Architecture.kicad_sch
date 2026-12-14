@@ -800,6 +800,16 @@
 		)
 		(uuid "d22a38a4-f6ec-4724-9d7f-fd5f4e3df7f6")
 	)
+	(wire
+		(pts
+			(xy 226.06 157.48) (xy 262.89 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d476c763-db2f-4f02-bb4e-48fd58d64e1e")
+	)
 	(bus
 		(pts
 			(xy 148.59 58.42) (xy 165.1 58.42)
@@ -1448,6 +1458,16 @@
 				(justify left)
 			)
 		)
+		(pin "USB-INT" output
+			(at 262.89 157.48 180)
+			(uuid "c36a8585-8e20-454f-af4b-f33fd997e5e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "Gateway"
 				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e"
@@ -1960,6 +1980,16 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "USB-INT" input
+			(at 226.06 157.48 0)
+			(uuid "79dd6a45-cf8f-4403-a8ee-3bb1d2247d9c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
