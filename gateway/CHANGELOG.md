@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+**Added:**
+
+- Connect the TUSB320 IC1402 to the SoM through I2C (address 0x47) and INT (SODIMM pin 208) to detect the role and the available current of the USB-C port (#14)
+
 **Changed:**
 
 - Replace the 10 uF capacitors with KGM21FS61E106KU (25 V, X6S) (#16)
