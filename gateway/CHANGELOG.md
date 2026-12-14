@@ -30,6 +30,7 @@
 - Use the 1.8 V LDO TLV75718PDBV for IC705 on +1V8 (#30)
 - Ready LED LED901 much darker than the other LEDs: R902 changed to 150R and Q901 to PMV16XN (#33)
 - Status output ST of IC601 has a pull-down instead of a pull-up: R604 replaced by the pull-up R613 to +3V3 (#32)
+- Solder paste missing on PGND, VCC and RESET of IC701 (LM62460): footprint updated from the library (#36)
 
 ## [1.0.0] - 2026-10-30
 
