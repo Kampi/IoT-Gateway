@@ -25,6 +25,7 @@
 - NVMe slot doesn't work: PCIe.RX_N on the wrong SODIMM pin, PERST# and CLKREQ# swapped on the M.2 socket, no level shifter and no pull-down for PERST# (#15)
 - Use the 1.8 V LDO TLV75718PDBV for IC705 on +1V8 (#30)
 - Ready LED LED901 much darker than the other LEDs: R902 changed to 150R and Q901 to PMV16XN (#33)
+- Status output ST of IC601 has a pull-down instead of a pull-up: R604 replaced by the pull-up R613 to +3V3 (#32)
 
 ## [1.0.0] - 2026-10-30
 
