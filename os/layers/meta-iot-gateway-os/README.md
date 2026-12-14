@@ -333,10 +333,13 @@ the dev kits and USB sticks have their own supply.
 | Alert | GPIO3_IO24 `battery-alert` | Low-battery alert (input) | `gpioget gpiochip2 24` |
 
 Fuel gauge MAX17048 (`max17040_battery`): `/sys/class/power_supply/max17040-0/{capacity,voltage_now}`.
-On-module: INA219 supply monitor (`ina2xx`, hwmon `ina219`: `in1_input` bus
-voltage mV, `curr1_input` mA, `power1_input` µW), ADS1015 ADC
-(`/sys/bus/iio/devices/iio:device0/in_voltage*_raw`). `sensors` (lm-sensors)
-shows all hwmon devices.
+INA219 supply monitor on the carrier board, `&i2c4` (`/dev/i2c-3`) `0x40`
+(Toradex node `&hwmon`, `ina2xx`, hwmon `ina219`: `in1_input` bus voltage mV,
+`curr1_input` mA, `power1_input` µW, shunt 10 mΩ). Mainboard: IC602, shunt
+R606 between the power mux IC601 and `V_In`, i.e. it measures the input of
+the board. Dahlia: the INA219 of the Dahlia (module VCC). On-module: ADS1015
+ADC (`/sys/bus/iio/devices/iio:device0/in_voltage*_raw`). `sensors`
+(lm-sensors) shows all hwmon devices.
 
 **Power source (mainboard):** two TPS2121 power muxes. Their ST output is
 high for IN1 and low for IN2 (internal pull-up, TPS2121 datasheet) and
