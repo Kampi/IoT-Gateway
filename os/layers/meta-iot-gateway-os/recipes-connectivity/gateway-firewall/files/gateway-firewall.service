@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+[Unit]
+Description=Gateway firewall (nftables, table inet gateway_firewall)
+DefaultDependencies=no
+After=local-fs.target
+Before=network-pre.target shutdown.target
+Wants=network-pre.target
+Conflicts=shutdown.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/nftables/gateway-firewall.nft
+ExecReload=/usr/sbin/nft -f /etc/nftables/gateway-firewall.nft
+ExecStop=/usr/sbin/nft delete table inet gateway_firewall
+
+[Install]
+WantedBy=sysinit.target

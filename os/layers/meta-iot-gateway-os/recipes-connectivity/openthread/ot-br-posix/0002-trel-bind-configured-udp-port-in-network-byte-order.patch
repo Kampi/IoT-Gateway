@@ -1,0 +1,19 @@
+trel: bind OPENTHREAD_POSIX_CONFIG_TREL_UDP_PORT in network byte order
+
+The configured TREL port is assigned to sin6_port without htons(), so any
+port other than 0 (ephemeral) is bound byte-swapped (e.g. 31192 -> 55417).
+The gateway sets a fixed TREL port for its firewall (OTBR_TREL_PORT).
+
+Upstream-Status: Pending
+
+--- a/third_party/openthread/repo/src/posix/platform/trel.cpp	2026-12-12 21:24:42.499406225 +0100
++++ b/third_party/openthread/repo/src/posix/platform/trel.cpp	2026-12-12 21:24:42.502407565 +0100
+@@ -192,7 +192,7 @@
+     memset(&sockAddr, 0, sizeof(sockAddr));
+     sockAddr.sin6_family = AF_INET6;
+     sockAddr.sin6_addr   = in6addr_any;
+-    sockAddr.sin6_port   = OPENTHREAD_POSIX_CONFIG_TREL_UDP_PORT;
++    sockAddr.sin6_port   = htons(OPENTHREAD_POSIX_CONFIG_TREL_UDP_PORT);
+ 
+     if (bind(sSocket, (struct sockaddr *)&sockAddr, sizeof(sockAddr)) == -1)
+     {

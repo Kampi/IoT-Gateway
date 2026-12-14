@@ -317,6 +317,11 @@
 	status = "disabled";
 };
 
+/* MCP2518FD (Verdin CAN_1): no CAN transceiver on the mainboard */
+&can1 {
+	status = "disabled";
+};
+
 &nau8822_1a {
 	status = "disabled";
 };
