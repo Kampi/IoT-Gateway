@@ -24,6 +24,7 @@
 - Labels of the LEDs and connectors missing on the silkscreen of the Gerbers (#11)
 - NVMe slot doesn't work: PCIe.RX_N on the wrong SODIMM pin, PERST# and CLKREQ# swapped on the M.2 socket, no level shifter and no pull-down for PERST# (#15)
 - Use the 1.8 V LDO TLV75718PDBV for IC705 on +1V8 (#30)
+- Ready LED LED901 much darker than the other LEDs: R902 changed to 150R and Q901 to PMV16XN (#33)
 
 ## [1.0.0] - 2026-10-30
 
