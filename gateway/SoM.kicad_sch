@@ -9766,10 +9766,6 @@
 		(uuid "7cf81e5d-f18a-49a0-b42d-4c0b2176abe3")
 	)
 	(no_connect
-		(at 267.97 118.11)
-		(uuid "7fc7dd55-9607-481b-91bb-dc18e749e920")
-	)
-	(no_connect
 		(at 52.07 107.95)
 		(uuid "809cb272-511f-4dc6-ba39-590dceb44c12")
 	)
@@ -10012,10 +10008,6 @@
 	(no_connect
 		(at 267.97 161.29)
 		(uuid "d9afa44f-43f9-466a-aa8b-814ecb23d43e")
-	)
-	(no_connect
-		(at 267.97 115.57)
-		(uuid "d9d03c12-d5df-4763-afc9-680a5410137b")
 	)
 	(no_connect
 		(at 52.07 146.05)
@@ -10562,6 +10554,16 @@
 			(type default)
 		)
 		(uuid "007da5e8-dfee-4249-b4aa-7cecd70c4f29")
+	)
+	(wire
+		(pts
+			(xy 267.97 118.11) (xy 269.24 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0133f955-81a4-4e3e-8582-809120a25aea")
 	)
 	(wire
 		(pts
@@ -11864,6 +11866,16 @@
 			(color 255 0 0 1)
 		)
 		(uuid "7f52b6d9-bf1f-47d7-9c1d-ae2967ae5805")
+	)
+	(wire
+		(pts
+			(xy 267.97 115.57) (xy 269.24 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "816a56b8-9657-40ff-b76c-564fbb49a4ae")
 	)
 	(wire
 		(pts
@@ -13728,6 +13740,17 @@
 		)
 		(uuid "0bba0f39-5ace-4e95-afa2-c5d9036cd179")
 	)
+	(hierarchical_label "ESP-Enable"
+		(shape output)
+		(at 269.24 115.57 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "12adf15f-008e-43d7-961f-59bc0f2ed856")
+	)
 	(hierarchical_label "Input-Status"
 		(shape input)
 		(at 78.74 113.03 0)
@@ -13969,6 +13992,17 @@
 			(justify right)
 		)
 		(uuid "c97e26f5-6da0-4fac-900f-1fcf7d09437b")
+	)
+	(hierarchical_label "ESP-Power-Enable"
+		(shape output)
+		(at 269.24 118.11 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d0d533a7-50d0-45ac-8ef3-0e05d6cfccfa")
 	)
 	(hierarchical_label "Ethernet{Ethernet}"
 		(shape bidirectional)
