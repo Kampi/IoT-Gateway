@@ -3925,15 +3925,6 @@
 		)
 		(uuid "378163f2-aa89-408f-896e-801b0ad2f503")
 	)
-	(bus_entry
-		(at 115.57 156.21)
-		(size 2.54 2.54)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8ddd26b8-046f-43ea-96ae-3eb2c89dd9e5")
-	)
 	(wire
 		(pts
 			(xy 101.6 262.89) (xy 101.6 261.62)
@@ -4156,6 +4147,16 @@
 	)
 	(wire
 		(pts
+			(xy 111.76 158.75) (xy 130.81 158.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d28c9fc-628b-4cce-a9bc-510a13ede9dd")
+	)
+	(wire
+		(pts
 			(xy 54.61 242.57) (xy 54.61 246.38)
 		)
 		(stroke
@@ -4254,16 +4255,6 @@
 		)
 		(uuid "8e1088aa-7d2d-4722-84da-0a6129c56bed")
 	)
-	(bus
-		(pts
-			(xy 115.57 115.57) (xy 115.57 156.21)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "93e82693-5c42-44e1-b172-d7ccba2273b5")
-	)
 	(wire
 		(pts
 			(xy 39.37 242.57) (xy 39.37 243.84)
@@ -4353,16 +4344,6 @@
 			(type default)
 		)
 		(uuid "cb3220f6-d2d2-45c7-99f0-90708d8f0a30")
-	)
-	(wire
-		(pts
-			(xy 118.11 158.75) (xy 130.81 158.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d1885baf-a0f3-47cf-afd6-deebcb5fae48")
 	)
 	(bus
 		(pts
@@ -4454,16 +4435,6 @@
 		)
 		(uuid "a8835221-4739-47d9-ba01-e74444bed020")
 	)
-	(label "LoRa.Reset"
-		(at 118.11 158.75 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e5d084f9-f085-4344-a88e-903761dd3795")
-	)
 	(label "+3V3"
 		(at 195.58 96.52 90)
 		(effects
@@ -4505,6 +4476,17 @@
 			(justify right)
 		)
 		(uuid "c4260a8f-1820-4c6e-be7b-234f218fc0df")
+	)
+	(hierarchical_label "LoRa-Reset"
+		(shape input)
+		(at 111.76 158.75 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "efd48a9a-e7c4-43e1-a8e9-a6dd59cd1969")
 	)
 	(symbol
 		(lib_id "power:GND")

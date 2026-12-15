@@ -4,10 +4,12 @@
 
 **Added:**
 
-- Connect the TUSB320 IC1402 to the SoM through I2C (address 0x47) and INT (SODIMM pin 208) to detect the role and the available current of the USB-C port (#14)
+- Connect the TUSB320 IC1703 to the SoM through I2C (address 0x47) and INT (SODIMM pin 208) to detect the role and the available current of the USB-C port (#14)
+- Add the USB 2.0 hub IC1702 (USB2512BT) on USB_2 of the SoM on the new USB sheet (#9)
 
 **Changed:**
 
+- Move the USB-C OTG port (X1701, IC1703) from the Peripherals sheet to the USB sheet and rename its signals to USB-OTG and USB-Perip (#9)
 - Replace the 10 uF capacitors with KGM21FS61E106KU (25 V, X6S) (#16)
 - Replace the 470 nF capacitors C705 and C706 with KAF21KR71H474MU (#17)
 - Replace the 10 uH inductor L1501 with 744314101 (#18)
