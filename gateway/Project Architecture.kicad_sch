@@ -137,6 +137,20 @@
 		)
 		(uuid "b8e3bf71-e856-4ebf-a933-8144d9e6cdad")
 	)
+	(text "Page 17"
+		(exclude_from_sim no)
+		(at 298.45 217.17 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+				(bold yes)
+				(color 20 60 40 1)
+			)
+			(justify right bottom)
+			(href "#16")
+		)
+		(uuid "d1ec2626-c02b-42ab-b19a-fd8608e2163b")
+	)
 	(text "Page 7"
 		(exclude_from_sim no)
 		(at 147.32 102.87 0)
@@ -193,6 +207,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "11422394-e29b-4c22-adfa-e0b0d3ce798c")
+	)
+	(junction
+		(at 238.76 182.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "277243a8-1f86-4574-b351-8ead524002bb")
 	)
 	(junction
 		(at 162.56 118.11)
@@ -252,7 +272,7 @@
 	)
 	(wire
 		(pts
-			(xy 148.59 153.67) (xy 176.53 153.67)
+			(xy 148.59 149.86) (xy 176.53 149.86)
 		)
 		(stroke
 			(width 0)
@@ -342,6 +362,16 @@
 	)
 	(bus
 		(pts
+			(xy 238.76 208.28) (xy 238.76 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c9304c1-97bf-4997-998d-e6797b84b962")
+	)
+	(bus
+		(pts
 			(xy 148.59 179.07) (xy 158.75 179.07)
 		)
 		(stroke
@@ -349,6 +379,26 @@
 			(type default)
 		)
 		(uuid "20a517f0-0c3d-47a5-bd0f-ac5b582bcb17")
+	)
+	(bus
+		(pts
+			(xy 100.33 149.86) (xy 111.76 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "250e90e5-5634-48c7-ab9f-f38b3ee9a4cf")
+	)
+	(bus
+		(pts
+			(xy 243.84 203.2) (xy 262.89 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2cee4ac2-fc3f-4760-b31e-03dcbabf28ec")
 	)
 	(wire
 		(pts
@@ -360,15 +410,15 @@
 		)
 		(uuid "2ecc8329-97b3-44f7-8d80-a1a9387aa7f2")
 	)
-	(bus
+	(wire
 		(pts
-			(xy 226.06 146.05) (xy 262.89 146.05)
+			(xy 262.89 210.82) (xy 231.14 210.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2f1fd5a1-a337-402b-ada5-657b3a9c665b")
+		(uuid "2faf9705-1e76-417b-8069-19815b0d24e9")
 	)
 	(bus
 		(pts
@@ -452,6 +502,26 @@
 	)
 	(bus
 		(pts
+			(xy 100.33 215.9) (xy 100.33 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5eaacc82-0a4a-4deb-8816-8340e4bc70ff")
+	)
+	(bus
+		(pts
+			(xy 241.3 146.05) (xy 241.3 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6069cf6d-d904-40c5-a01d-39e65c5e6038")
+	)
+	(bus
+		(pts
 			(xy 226.06 115.57) (xy 262.89 115.57)
 		)
 		(stroke
@@ -479,6 +549,16 @@
 			(type default)
 		)
 		(uuid "622b8105-acce-4d5b-b922-06638644a827")
+	)
+	(bus
+		(pts
+			(xy 262.89 215.9) (xy 100.33 215.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "65180930-b051-460c-b25c-130cb45d988b")
 	)
 	(bus
 		(pts
@@ -569,6 +649,16 @@
 			(type default)
 		)
 		(uuid "8a0fb83e-54ac-4d9b-99a0-9ee3ac286bd4")
+	)
+	(wire
+		(pts
+			(xy 148.59 152.4) (xy 176.53 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a718543-2123-40bc-973f-78cd7285e408")
 	)
 	(wire
 		(pts
@@ -702,6 +792,16 @@
 	)
 	(bus
 		(pts
+			(xy 243.84 143.51) (xy 243.84 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b59dcaff-4ba0-4164-8513-0c310dedc2e7")
+	)
+	(bus
+		(pts
 			(xy 162.56 182.88) (xy 238.76 182.88)
 		)
 		(stroke
@@ -720,6 +820,26 @@
 		)
 		(uuid "b71e0ff3-1f66-48b6-bc68-b6e8f5f1d069")
 	)
+	(bus
+		(pts
+			(xy 241.3 205.74) (xy 262.89 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7d5ff71-2797-4a59-9ed0-810c01f79e04")
+	)
+	(bus
+		(pts
+			(xy 226.06 143.51) (xy 243.84 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c09f4580-309e-4e9c-815a-1821d9f70c46")
+	)
 	(wire
 		(pts
 			(xy 163.83 184.15) (xy 163.83 175.26)
@@ -729,6 +849,16 @@
 			(type default)
 		)
 		(uuid "c11f0b48-4ae3-461a-8cac-8613b2426915")
+	)
+	(bus
+		(pts
+			(xy 226.06 146.05) (xy 241.3 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6183877-432a-4db1-8012-581793e0be1a")
 	)
 	(bus
 		(pts
@@ -770,6 +900,16 @@
 		)
 		(uuid "cb950bc3-6a14-4226-86fa-a5632cae88a9")
 	)
+	(bus
+		(pts
+			(xy 262.89 208.28) (xy 238.76 208.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb9fae88-1b5b-41b8-9d4e-b42a0101c333")
+	)
 	(wire
 		(pts
 			(xy 111.76 179.07) (xy 106.68 179.07)
@@ -802,7 +942,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 157.48) (xy 262.89 157.48)
+			(xy 226.06 157.48) (xy 231.14 157.48)
 		)
 		(stroke
 			(width 0)
@@ -902,6 +1042,16 @@
 	)
 	(wire
 		(pts
+			(xy 231.14 210.82) (xy 231.14 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec0ce2cb-e36f-4e89-b278-30ad42d8785b")
+	)
+	(wire
+		(pts
 			(xy 260.35 181.61) (xy 260.35 199.39)
 		)
 		(stroke
@@ -909,16 +1059,6 @@
 			(type default)
 		)
 		(uuid "ed3c1622-1843-40b5-94cd-e3f413cf567d")
-	)
-	(bus
-		(pts
-			(xy 148.59 151.13) (xy 176.53 151.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f9a0f09a-6630-45cf-b7d3-42c117ab24f9")
 	)
 	(sheet
 		(at 111.76 54.61)
@@ -1127,7 +1267,7 @@
 			)
 		)
 		(pin "LoRa-Power-Enable" input
-			(at 148.59 153.67 0)
+			(at 148.59 149.86 0)
 			(uuid "f9069dc8-4a75-4b25-955d-e87495437de8")
 			(effects
 				(font
@@ -1137,8 +1277,18 @@
 			)
 		)
 		(pin "LoRa{LoRa}" bidirectional
-			(at 148.59 151.13 0)
+			(at 111.76 149.86 180)
 			(uuid "2cf11f7c-d8b3-47ca-9fd6-008c7280ef47")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "LoRa-Reset" input
+			(at 148.59 152.4 0)
+			(uuid "f4c206ae-cc60-4dfb-a946-441e45005325")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1311,6 +1461,104 @@
 		)
 	)
 	(sheet
+		(at 262.89 200.66)
+		(size 36.83 17.78)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 123 109 255 0.5019607843)
+		)
+		(uuid "77b49a1f-24fa-4055-80b1-ce947886568d")
+		(property "Sheetname" "USB"
+			(at 262.89 199.6309 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.905 1.905)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "USB.kicad_sch"
+			(at 262.89 219.0246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(face "Arial")
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "LoRa{LoRa}" bidirectional
+			(at 262.89 215.9 180)
+			(uuid "270aa59c-a951-473f-a5ac-5ec537d15da0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB-Perip{USB}" bidirectional
+			(at 262.89 203.2 180)
+			(uuid "3d40b0e2-cba5-4c4a-a945-99df5a3f5f87")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB-OTG{OTG}" bidirectional
+			(at 262.89 205.74 180)
+			(uuid "65c20112-20ea-49e4-ac9f-4337a0b6bdb8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "USB-INT" output
+			(at 262.89 210.82 180)
+			(uuid "58eb1686-7d6f-4ef7-9af6-518e7071f71e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C{I2C}" bidirectional
+			(at 262.89 208.28 180)
+			(uuid "9747b0fb-0494-4189-80bf-f65fafcd1f31")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "Gateway"
+				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e"
+					(page "17")
+				)
+			)
+		)
+	)
+	(sheet
 		(at 262.89 111.76)
 		(size 36.83 20.32)
 		(exclude_from_sim no)
@@ -1438,29 +1686,9 @@
 				(justify left)
 			)
 		)
-		(pin "USB{D_P D_N ID VBUS}" bidirectional
-			(at 262.89 146.05 180)
-			(uuid "2f6ef1da-6202-4862-837d-0e9b31ec568a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "CAN{CAN}" bidirectional
 			(at 262.89 152.4 180)
 			(uuid "f5387f16-dd47-49d8-8042-e6fca0f28857")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "USB-INT" output
-			(at 262.89 157.48 180)
-			(uuid "c36a8585-8e20-454f-af4b-f33fd997e5e3")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1782,18 +2010,8 @@
 				(justify left)
 			)
 		)
-		(pin "LoRa{LoRa}" bidirectional
-			(at 176.53 151.13 180)
-			(uuid "d5e52e3e-ba3b-48ae-95b6-00cca9e8723a")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
 		(pin "LoRa-Power-Enable" output
-			(at 176.53 153.67 180)
+			(at 176.53 149.86 180)
 			(uuid "89ebcfa6-9b16-46c7-b046-38b4733cf4c9")
 			(effects
 				(font
@@ -1822,7 +2040,7 @@
 				(justify left)
 			)
 		)
-		(pin "USB{D_P D_N ID VBUS}" bidirectional
+		(pin "USB-OTG{OTG}" bidirectional
 			(at 226.06 146.05 0)
 			(uuid "d69a06af-caaf-4724-b33e-6709824ae7f2")
 			(effects
@@ -1990,6 +2208,26 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "USB-Perip{USB}" bidirectional
+			(at 226.06 143.51 0)
+			(uuid "7ba7c170-4cca-4649-9d7f-b2ad09f9c6c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "LoRa-Reset" output
+			(at 176.53 152.4 180)
+			(uuid "0e6fe3c7-1460-42a1-ac2a-c9fa4ee4c3c6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
