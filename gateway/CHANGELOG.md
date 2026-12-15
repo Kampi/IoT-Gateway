@@ -32,6 +32,7 @@
 - Status output ST of IC601 has a pull-down instead of a pull-up: R604 replaced by the pull-up R613 to +3V3 (#32)
 - Solder paste missing on PGND, VCC and RESET of IC701 (LM62460): footprint updated from the library (#36)
 - CAN controller doesn't start without an external module: on-board CAN transceiver IC1405 (TCAN1044V, VIO 1.8 V, STB tied to GND) instead of the level shifter TXB0102, ESD protection D1401 (ESD2CAN24), optional common-mode choke FL1401 (ACT45B, bypassed with 0R), 120R termination through the solder jumper JP1401 and X1404 with CAN_H, CAN_L and GND only (#35)
+- Too much solder paste on the pads: global solder paste ratio of -10 %, exposed pad of IC702 split into 2 x 2 paste windows and explicit paste margins of 0 removed from M1201 (#37)
 
 ## [1.0.0] - 2026-10-30
 
