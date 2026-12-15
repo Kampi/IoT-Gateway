@@ -610,6 +610,26 @@
 		)
 		(uuid "7ea0101b-ab56-4dd4-92cc-7ee1663c569d")
 	)
+	(bus
+		(pts
+			(xy 302.26 152.4) (xy 299.72 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fd4af71-b507-4ae6-b108-988972ae392f")
+	)
+	(bus
+		(pts
+			(xy 302.26 203.2) (xy 302.26 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83baccb8-fdd6-44c2-9b37-3e29a8623c41")
+	)
 	(wire
 		(pts
 			(xy 160.02 63.5) (xy 160.02 83.82)
@@ -1032,6 +1052,16 @@
 	)
 	(bus
 		(pts
+			(xy 299.72 203.2) (xy 302.26 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8d403f3-6561-4da9-8ded-f6ca2aeb23be")
+	)
+	(bus
+		(pts
 			(xy 234.95 86.36) (xy 234.95 58.42)
 		)
 		(stroke
@@ -1276,7 +1306,7 @@
 				(justify right)
 			)
 		)
-		(pin "LoRa{LoRa}" bidirectional
+		(pin "LoRa{USB}" bidirectional
 			(at 111.76 149.86 180)
 			(uuid "2cf11f7c-d8b3-47ca-9fd6-008c7280ef47")
 			(effects
@@ -1500,7 +1530,7 @@
 				(justify left top)
 			)
 		)
-		(pin "LoRa{LoRa}" bidirectional
+		(pin "LoRa{USB}" bidirectional
 			(at 262.89 215.9 180)
 			(uuid "270aa59c-a951-473f-a5ac-5ec537d15da0")
 			(effects
@@ -1548,6 +1578,16 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "RS485{USB}" bidirectional
+			(at 299.72 203.2 0)
+			(uuid "91918b28-c95e-4d5a-893e-ff01d8205904")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances
@@ -1694,6 +1734,16 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(pin "RS485{USB}" bidirectional
+			(at 299.72 152.4 0)
+			(uuid "c0b5fd9e-1b6f-4b4d-8a25-b7a990b97079")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 		(instances

@@ -5,7 +5,8 @@
 **Added:**
 
 - Connect the TUSB320 IC1703 to the SoM through I2C (address 0x47) and INT (SODIMM pin 208) to detect the role and the available current of the USB-C port (#14)
-- Add the USB 2.0 hub IC1702 (USB2512BT) on USB_2 of the SoM on the new USB sheet (#9)
+- Add the USB 2.0 hub IC1702 (USB2514BT, 4 ports) on USB_2 of the SoM on the new USB sheet: ports 1 to 3 non-removable, battery charging disabled (#9)
+- Add an RS485 port X1405 with the USB-UART IC1406 (FT230XQ) on port 3 of the hub, the transceiver IC1407 (THVD1400D), the TVS diode D1402 (SM712) and a switchable 120 Ohm termination (JP1402) (#9)
 
 **Changed:**
 
@@ -35,6 +36,10 @@
 - Solder paste missing on PGND, VCC and RESET of IC701 (LM62460): footprint updated from the library (#36)
 - CAN controller doesn't start without an external module: on-board CAN transceiver IC1405 (TCAN1044V, VIO 1.8 V, STB tied to GND) instead of the level shifter TXB0102, ESD protection D1401 (ESD2CAN24), common-mode choke FL1401 (ACT45B), 120R termination through the solder jumper JP1401 and X1404 with CAN_H, CAN_L and GND only (#35)
 - Too much solder paste on the pads: global solder paste ratio of -10 %, exposed pad of IC702 split into 2 x 2 paste windows and explicit paste margins of 0 removed from M1201 (#37)
+
+**Removed:**
+
+- Remove the second I2C port, its connector X1405 is used for RS485 (#9)
 
 ## [1.0.0] - 2026-10-30
 
