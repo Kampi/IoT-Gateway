@@ -36,8 +36,8 @@
  * 44 / 45    I2C (SDA0 / SCL0, pins 82/80)  i2c0if
  *
  * There are no board revision straps (removed in rev 2.0.0): the hardware
- * revision shown in Home Assistant is a build setting
- * (TELEMETRY_HARDWARE_VERSION).
+ * revision is the property kampis-elektroecke,hw-revision of the root node,
+ * read by gateway-telemetry ("Hardware" in Home Assistant).
  * I2C GPIO expander IC1404 (PCF8574A, 0x38): GPIO header X1402, gpio-num0..7
  */
 
@@ -50,6 +50,8 @@
 	compatible = "kampis-elektroecke,iot-gateway-cm4",
 		     "raspberrypi,4-compute-module",
 		     "brcm,bcm2711";
+	/* Board revision, /proc/device-tree/kampis-elektroecke,hw-revision */
+	kampis-elektroecke,hw-revision = "2.0.0";
 
 	chosen {
 		/* Debug console X901 on the mini UART (serial0 = uart1, ttyS0) */
@@ -232,6 +234,11 @@
  * Without CTS/RTS (GPIO30/31) the BT part does not answer ("hci0: command
  * 0xfc18 tx timeout").
  */
+/* No display on the gateway: no framebuffer (console on the serial port) */
+&fb {
+	status = "disabled";
+};
+
 &uart0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&gateway_uart0_bt_pins>;

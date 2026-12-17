@@ -176,9 +176,43 @@ IMAGE_INSTALL:append = " \
     mcumgr \
 "
 
-# Python packages
+# Python packages. Not python3-modules (tkinter, idle, 2to3, unittest...):
+# every service declares the Python modules it needs (RDEPENDS).
 IMAGE_INSTALL:append = " \
     python3 \
     python3-requests \
     python3-paho-mqtt \
 "
+BAD_RECOMMENDATIONS += "python3-modules"
+
+# Kernel modules (instead of all of them via kernel-modules): Wi-Fi and
+# Bluetooth (CYW43455), the crypto Bluetooth / wpa_supplicant ask for over
+# AF_ALG, netfilter for gateway-firewall (nftables core is built in), USB
+# serial adapters not built in (CH341, PL2303 Zigbee sticks), IPv6, FUSE.
+# Built in: USB ACM / CP210x / FTDI, TUN, nf_tables, zram, overlayfs, NVMe,
+# the I2C sensors (INA219, MAX17048, PCF85063, PCF8574A), watchdog, LEDs.
+GATEWAY_KERNEL_MODULES = " \
+    aes-arm64 aes-generic libaes cmac ecc ecdh-generic \
+    af-alg algif-hash algif-skcipher \
+    bluetooth btbcm hci-uart rfkill \
+    cfg80211 brcmfmac brcmfmac-wcc brcmutil \
+    ipv6 sch-fq-codel fuse uio uio-pdrv-genirq \
+    raspberrypi-gpiomem raspberrypi-hwmon \
+    nf-conntrack nf-defrag-ipv4 nf-defrag-ipv6 nft-ct nft-limit nft-log \
+    nft-reject nft-reject-inet nft-reject-ipv4 nft-reject-ipv6 \
+    nf-reject-ipv4 nf-reject-ipv6 \
+    nft-fib nft-fib-inet nft-fib-ipv4 nft-fib-ipv6 nft-nat nft-masq nf-nat \
+    ch341 pl2303 \
+"
+IMAGE_INSTALL:append = " ${@' '.join('kernel-module-' + m for m in d.getVar('GATEWAY_KERNEL_MODULES').split())}"
+
+# Units the gateway does not need: no display (getty@/autovt@ on the virtual
+# terminals; serial-getty@ is a separate template and stays), no NVMe over
+# Fabrics (nvme-hostnqn of nvme-cli), no systemd-networkd
+# (systemd-network-generator). Masked, because the systemctl of the build
+# only knows enable, mask and preset-all.
+gateway_disable_units() {
+    systemctl --root=${IMAGE_ROOTFS} mask getty@.service autovt@.service \
+        nvme-hostnqn.service systemd-network-generator.service
+}
+ROOTFS_POSTPROCESS_COMMAND += "gateway_disable_units"

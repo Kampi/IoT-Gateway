@@ -16,4 +16,7 @@ def gateway_layer_revision(d):
         return 'unknown'
 
 BUILD_ID = "${@gateway_layer_revision(d)}"
+# BUILD_ID is evaluated at parse time: without this the parse cache keeps the
+# revision of the first parse until a file of this recipe changes.
+BB_DONT_CACHE = "1"
 OS_RELEASE_FIELDS:append = " BUILD_ID"

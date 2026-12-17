@@ -32,6 +32,7 @@ PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 RDEPENDS:${PN} = " \
     python3-core \
+    python3-datetime \
     python3-json \
     python3-logging \
     python3-paho-mqtt \
