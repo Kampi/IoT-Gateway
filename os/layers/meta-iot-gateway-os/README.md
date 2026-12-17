@@ -207,7 +207,6 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `TELEMETRY_LORA_DEVICE_NAME` | `IoT-Gateway (LoRa)` | Name of the LoRa gateway device in Home Assistant, parent of all LoRa sensors | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_BLE_DEVICE_NAME` | `IoT-Gateway (Bluetooth)` | Name of the Bluetooth gateway device in Home Assistant, parent of all BLE sensors | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_WMBUS_DEVICE_NAME` | `IoT-Gateway (wM-Bus)` | Name of the wM-Bus gateway device in Home Assistant (wmbusmeters status and version) | `gateway-telemetry_1.0.bb` |
-| `TELEMETRY_HARDWARE_VERSION` | `2.0.0` | Board revision shown as "Hardware" in Home Assistant ("Rev. <value>"), empty = none. Rev 2.0.0 has no revision straps | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE` | `ads1015` | IIO device name of the input voltage ADC (/sys/bus/iio/devices/*/name) | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_INPUT_VOLTAGE_CHANNEL` | `` | ADC channel of the input voltage divider (empty = no Input Voltage sensor) | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_INPUT_VOLTAGE_DIVIDER` | `9.3333` | Ratio of the input voltage divider, (R_top + R_bottom) / R_bottom | `gateway-telemetry_1.0.bb` |
@@ -427,8 +426,10 @@ Size the ride-through with the measured shutdown time: delay + shutdown must
 fit into the hold-up energy of the cell (to be measured on the hardware).
 
 **Hardware version:** rev 2.0.0 has no board revision straps. The revision
-shown as "Hardware" in Home Assistant is the build setting
-`TELEMETRY_HARDWARE_VERSION` (default `2.0.0`, empty on the CM4 IO Board).
+shown as "Hardware" in Home Assistant comes from the devicetree, property
+`kampis-elektroecke,hw-revision` of the root node (`2.0.0`,
+`/proc/device-tree/kampis-elektroecke,hw-revision`). The CM4 IO Board uses
+the same devicetree and shows the same revision.
 
 ### RS485
 
@@ -620,7 +621,7 @@ set up yet) it keeps retrying the broker (5 to 60 s) instead of exiting:
 | --- | --- |
 | Firmware (device card) | `GatewayOS <DISTRO_VERSION> (<layer git revision>)` |
 | Model (device card) | `IoT Gateway (Raspberry Pi CM4)` |
-| Hardware (device card) | `Rev. <TELEMETRY_HARDWARE_VERSION>` (build setting, none on the CM4 IO Board) |
+| Hardware (device card) | `Rev. <hw-revision>` from the devicetree (`kampis-elektroecke,hw-revision`) |
 | Serial number (device card) | CM4 serial number (`GATEWAY_SERIAL`, gateway-id) |
 | Diagnostic entities (one per line; the device card shows no line breaks inside a field) | Linux Kernel, Bootloader (`/proc/device-tree/chosen/u-boot,version`), GatewayOS Layer (`/etc/os-release`: `VERSION_ID` = `DISTRO_VERSION`, `BUILD_ID` = git revision of this layer), Hardware Version |
 | Sensors | CPU temperature/load, memory, disk, uptime, battery (MAX17048), Supply Voltage/Current/Power (INA219, = `V_In`), Input Voltage (optional IIO ADC, off by default) |
@@ -751,6 +752,9 @@ status 5) and all MQTT clients lose the broker.
   `GATEWAY_SSH_AUTHORIZED_KEYS` (default `os/keys/gateway_ed25519.pub`)
 - **Secure element:** ATECC608B at `0x60` on `/dev/i2c-0`, used from
   userspace via `cryptoauthlib` 3.7.4
+- **Root password:** the default `local.conf` sets `debug-tweaks` (empty
+  root password on the serial console). SSH stays key-only. Remove
+  `debug-tweaks` from `EXTRA_IMAGE_FEATURES` for gateways in the field
 
 ### Firewall
 
@@ -877,6 +881,24 @@ signed by a key of this CA (`RAUC_KEYRING_FILE_PATH` → `/etc/rauc/ca.cert.pem`
 - **Diagnostics:** `nvme-cli` / `smartmontools` (`nvme smart-log /dev/nvme0`,
   `smartctl -a /dev/nvme0`, NVMe temperature in hwmon), `mmc-utils`
   (`mmc extcsd read /dev/mmcblk0 | grep -i life` = eMMC wear), `sensors`.
+- **Left out of the image** (`gateway-os.conf`, `gateway-os-image.bb`):
+  - `DISTRO_FEATURES` `nfs` (`rpcbind`), `nfc` (`neard`), `pcmcia`,
+    `pulseaudio`, `ptest`, `debuginfod`; `MACHINE_FEATURES` `keyboard`,
+    `screen`, `touchscreen`
+  - busybox `syslogd` / `klogd`: journald is the only log
+  - `getty@` / `autovt@` on the virtual terminals (masked) and the
+    framebuffer driver of the firmware (`&fb`, `bcm2708-fb`, disabled in
+    the devicetree): no display, the console is the serial port
+    (`serial-getty@` stays). `/dev/fb0` remains: U-Boot adds a
+    `simple-framebuffer` for its own boot screen (about 7 MiB RAM)
+  - `nvme-hostnqn` (NVMe over Fabrics) and `systemd-network-generator`
+    (systemd-networkd) are masked
+  - not all kernel modules (`kernel-modules`), only `GATEWAY_KERNEL_MODULES`
+    in `gateway-os-image.bb`: a new driver as module must be added there
+  - not all Python modules (`python3-modules`): every recipe lists the
+    Python modules it needs in `RDEPENDS`
+  - no package management (opkg): the rootfs is read-only, updates are
+    RAUC bundles
 
 ---
 

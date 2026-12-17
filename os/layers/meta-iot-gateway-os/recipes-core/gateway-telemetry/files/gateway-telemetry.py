@@ -235,9 +235,13 @@ def read_layer_version():
 
 
 def read_hardware_version():
-    # Board revision from the build (TELEMETRY_HARDWARE_VERSION): rev 2.0.0
-    # has no revision straps. Empty = no hardware version.
-    return os.environ.get("HARDWARE_VERSION", "").strip() or None
+    # Board revision from the devicetree (root node property, rev 2.0.0 has
+    # no revision straps). Missing = no hardware version.
+    try:
+        with open("/proc/device-tree/kampis-elektroecke,hw-revision", "rb") as f:
+            return f.read().rstrip(b"\0").decode().strip() or None
+    except (OSError, UnicodeDecodeError):
+        return None
 
 
 def read_gateway_serial():
@@ -497,9 +501,8 @@ class GatewayTelemetry:
         self.client.on_disconnect = self.on_disconnect
         self.client.on_message = self.on_message
         # Without network at boot (Wi-Fi not set up yet) the loop thread keeps
-        # retrying instead of the service exiting; stale states are dropped.
+        # retrying instead of the service exiting (connect_async in run()).
         self.client.reconnect_delay_set(min_delay=5, max_delay=60)
-        self.client.max_queued_messages_set(20)
 
     def device_info(self):
         # Device card in Home Assistant: one line each for Firmware (GatewayOS
@@ -744,6 +747,11 @@ class GatewayTelemetry:
         log.info("Published radio gateway devices")
 
     def publish_state(self):
+        # Not connected: skip, paho would queue every state until the broker
+        # is reachable again (no limit on the queue: the discovery burst
+        # after a connect must not be dropped).
+        if not self.client.is_connected():
+            return
         state = {}
         for sensor in self.sensors:
             try:
