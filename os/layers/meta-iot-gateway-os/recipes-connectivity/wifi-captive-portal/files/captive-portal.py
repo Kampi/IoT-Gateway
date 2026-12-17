@@ -26,7 +26,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
 LISTEN_PORT = 80
-STA_IFACE = "mlan0"
+STA_IFACE = "@GATEWAY_WIFI_IFACE@"
 STA_CON_NAME = "wifi-client"
 SCAN_CACHE = "/run/wifi-scan-cache.json"
 COUNTRY = "DE"
@@ -124,7 +124,7 @@ def _save_credentials(ssid: str, password: str) -> None:
         "wifi-sec.key-mgmt", "wpa-psk",
         "wifi-sec.psk", password,
         "ipv4.method", "auto",
-        # IPv6 is required: mlan0 is the Thread backbone (otbr-agent -B mlan0),
+        # IPv6 is required: the Wi-Fi interface is the Thread backbone (OTBR_INFRA_IFACE),
         # border routing and Matter need IPv6 on it
         "ipv6.method", "auto",
         "connection.autoconnect", "yes",

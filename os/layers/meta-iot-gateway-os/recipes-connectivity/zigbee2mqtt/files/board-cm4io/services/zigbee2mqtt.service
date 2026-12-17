@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+[Unit]
+Description=Zigbee2MQTT
+# CM4 IO Board dev setup: Zigbee coordinator as USB stick (/dev/zigbee, see
+# 99-zigbee.rules). No module reset control (mainboard only). Without the
+# stick the unit is skipped instead of failing, the udev rule starts it as
+# soon as the stick is plugged in.
+ConditionPathExists=/dev/zigbee
+After=network-online.target gateway-id.service dev-zigbee.device
+Wants=network-online.target
+Requires=gateway-id.service
+
+[Service]
+Type=simple
+Environment=ZIGBEE2MQTT_DATA=/var/lib/zigbee2mqtt
+# Memory limits (README "RAM"): reclaim above MemoryHigh, OOM kill of
+# Zigbee2MQTT alone above MemoryMax (then Restart=on-failure). The V8 heap
+# limit keeps Node.js below MemoryMax, it garbage collects instead.
+MemoryHigh=@ZIGBEE2MQTT_MEMORY_HIGH@
+MemoryMax=@ZIGBEE2MQTT_MEMORY_MAX@
+Environment=NODE_OPTIONS=--max-old-space-size=@ZIGBEE2MQTT_NODE_HEAP@
+# Zigbee channel from the image (ZIGBEE2MQTT_CHANNEL), overrides
+# configuration.yaml. A different channel than the coordinator's makes
+# zigbee-herdsman move the network (Mgmt_NWK_Update broadcast).
+Environment=ZIGBEE2MQTT_CONFIG_ADVANCED_CHANNEL=@ZIGBEE2MQTT_CHANNEL@
+# Gateway ID (e.g. iot-gateway-a1b2c3d4) for the default base topic
+# "@GATEWAY_ID@/zigbee", filled in once at the first start.
+EnvironmentFile=/run/gateway-id.env
+ExecStartPre=/bin/sed -i "s|@GATEWAY_ID@|${GATEWAY_ID}|g" /var/lib/zigbee2mqtt/configuration.yaml
+ExecStart=/usr/bin/node /usr/lib/node_modules/zigbee2mqtt/index.js
+WorkingDirectory=/usr/lib/node_modules/zigbee2mqtt
+Restart=on-failure
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

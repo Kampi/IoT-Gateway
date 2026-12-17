@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Daniel Kampert
 
-SUMMARY = "Unique gateway ID from the module serial number"
-DESCRIPTION = "Writes GATEWAY_SERIAL and GATEWAY_ID (e.g. iot-gateway-07219303) \
+SUMMARY = "Unique gateway ID from the CM4 serial number"
+DESCRIPTION = "Writes GATEWAY_SERIAL and GATEWAY_ID (e.g. iot-gateway-a1b2c3d4) \
 to /run/gateway-id.env at boot and uses it as hostname. Services load it \
 with EnvironmentFile= for names that must be unique per gateway, e.g. MQTT \
 topics."
@@ -20,7 +20,7 @@ inherit systemd allarch
 
 # Must match the image hostname (hostname:pn-base-files in gateway-os.conf):
 # only that default is replaced by the gateway ID.
-# @USER_CONFIG: Prefix of the gateway ID (<prefix>-<module serial number>), used as hostname and e.g. in the Zigbee2MQTT base topic
+# @USER_CONFIG: Prefix of the gateway ID (<prefix>-<CM4 serial number>), used as hostname and e.g. in the Zigbee2MQTT base topic
 GATEWAY_ID_PREFIX ?= "iot-gateway"
 
 SYSTEMD_SERVICE:${PN} = "gateway-id.service"

@@ -1,0 +1,72 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# Reset control of the radio modules (lines in /etc/default/module-reset).
+#
+#   module-reset run <module>        reset pulse, then hold the module out of
+#                                    reset (normal boot) until killed
+#   module-reset hold <module>|all   hold the module(s) in reset until killed
+#   module-reset list                configured modules
+#
+# gpioset (libgpiod v2) drives the lines for as long as it runs; when it
+# exits the lines are released and the external pull-ups let the module
+# run (reset and boot high).
+set -eu
+
+CONF=/etc/default/module-reset
+[ -r "${CONF}" ] && . "${CONF}"
+
+var() {
+    # var <module> <RESET|BOOT>: value of MODULE_<MODULE>_<what>
+    name=$(echo "MODULE_$1_$2" | tr 'a-z-' 'A-Z_')
+    eval "printf '%s' \"\${${name}:-}\""
+}
+
+usage() {
+    sed -n '4,10p' "$0" | sed 's/^# \{0,1\}//' >&2
+    exit 1
+}
+
+[ $# -ge 1 ] || usage
+cmd=$1
+shift
+
+case "${cmd}" in
+    run)
+        [ $# -eq 1 ] || usage
+        reset=$(var "$1" RESET)
+        boot=$(var "$1" BOOT)
+        [ -n "${reset}" ] || { echo "module-reset: unknown module '$1'" >&2; exit 1; }
+        normal_boot=""
+        [ -z "${boot}" ] || normal_boot="${boot}=1"
+        # Reset pulse: a restart of the service always starts the module fresh
+        # (rev 1.x did this with a power cycle)
+        # shellcheck disable=SC2086
+        gpioset --consumer "module-$1" "${reset}=0" ${normal_boot} &
+        pid=$!
+        sleep "${MODULE_RESET_PULSE:-0.1}" 2>/dev/null || sleep 1
+        kill "${pid}" 2>/dev/null || true
+        wait "${pid}" 2>/dev/null || true
+        # shellcheck disable=SC2086
+        exec gpioset --consumer "module-$1" "${reset}=1" ${normal_boot}
+        ;;
+    hold)
+        [ $# -ge 1 ] || usage
+        [ "$1" != "all" ] || set -- ${MODULES}
+        lines=""
+        for module in "$@"; do
+            reset=$(var "${module}" RESET)
+            [ -n "${reset}" ] || { echo "module-reset: unknown module '${module}'" >&2; exit 1; }
+            lines="${lines} ${reset}=0"
+        done
+        # shellcheck disable=SC2086
+        exec gpioset --consumer module-hold ${lines}
+        ;;
+    list)
+        echo "${MODULES}"
+        ;;
+    *)
+        usage
+        ;;
+esac

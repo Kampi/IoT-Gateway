@@ -12,7 +12,7 @@
   - [Directory Breakdown](#directory-breakdown)
   - [Building the OS](#building-the-os)
   - [Wi-Fi Configuration (nmcli)](#wi-fi-configuration-nmcli)
-  - [Easy Installer Server (Raspberry Pi)](#easy-installer-server-raspberry-pi)
+  - [Flashing Station (Raspberry Pi)](#flashing-station-raspberry-pi)
   - [Firmware - nRF5340 (OpenThread RCP)](#firmware---nrf5340-openthread-rcp)
   - [Firmware - nRF54L15 (Matter test light)](#firmware---nrf54l15-matter-test-light)
   - [Firmware - ESP32 LoRa (LoRaWAN test sensor)](#firmware---esp32-lora-lorawan-test-sensor)
@@ -52,8 +52,10 @@ Please check the [wiki](https://github.com/Kampi/IoT-Gateway/wiki) for more info
 
 ## Building the OS
 
-The gateway OS is built with Yocto/OpenEmbedded from the `os` directory using
-the provided `Makefile`.
+The gateway OS (GatewayOS 2.x for the Raspberry Pi CM4, IoT-Gateway rev
+2.0.0) is built with Yocto/OpenEmbedded from the `os` directory using the
+provided `Makefile`. Rev 1.x boards with the Toradex Verdin iMX8MM use
+GatewayOS 1.x on the branch `OS_1.0.0`.
 
 ```bash
 cd os
@@ -61,17 +63,21 @@ cd os
 # One-time: install the Yocto/OpenEmbedded build dependencies on this host
 make setup
 
-# Clone the Toradex BSP layers (Scarthgap / 5.0) via `repo`
+# Clone the layers (Scarthgap / 5.0, meta-raspberrypi, meta-rauc) via `repo`
 make repo
 
-# Initialize the Yocto build environment
-source layers/openembedded-core/oe-init-build-env build
+# Initialize the Yocto build environment from the template of the layer
+TEMPLATECONF=$PWD/layers/meta-iot-gateway-os/conf/templates/gateway-os \
+    source layers/openembedded-core/oe-init-build-env build
 
-# Build the gateway image
-bitbake gateway-os-image
+# Build the gateway image and the RAUC update bundle
+bitbake gateway-os-image gateway-os-bundle
+
+# Write the image to a CM4 on the CM4 IO Board (nRPIBOOT jumper fitted)
+make flash
 ```
 
-The resulting image is located in `build/tmp/deploy/images/verdin-imx8mm/`.
+The resulting image is located in `build/deploy/images/raspberrypi4-64/`.
 Use `make clean` to remove the `.repo`/`export` checkout and the `tmp`/`deploy`
 build output.
 
@@ -97,31 +103,33 @@ nmcli connection show
 nmcli radio wifi
 ```
 
-## Easy Installer Server (Raspberry Pi)
+## Flashing Station (Raspberry Pi)
 
-`scripts/raspberry-pi/setup-tezi-server.sh` turns a Raspberry Pi (Raspberry Pi
-OS / Debian 12 with NetworkManager) into the network feed for the Toradex Easy
-Installer and the server for RAUC OTA bundles: a static network on `eth0`
-(no default route), dnsmasq (DHCP + DNS, answers `tezi.toradex.com` with the
-Pi), nginx (`/var/www/html`, bundles in `bundles/`) and an avahi announcement.
-`--with-uuu` also builds `uuu` for USB recovery. It can be run again at any
-time.
+The gateway has no USB device port: the CM4 is programmed on the CM4 IO
+Board and then fitted into the gateway, all later updates run over the air
+with RAUC. `scripts/raspberry-pi/setup-flash-station.sh` turns a Raspberry Pi
+(Raspberry Pi OS / Debian 12 with NetworkManager) with a CM4 IO Board into a
+flashing station and the server for RAUC OTA bundles: `rpiboot` (usbboot),
+`bmap-tools`, `flash-cm4` (bootloader EEPROM configuration + wic image), a
+static network on `eth0` (no default route) and nginx (`/var/www/html`,
+bundles in `bundles/`, images in `images/`). It can be run again at any time.
 
 ```bash
 # on the Pi (uplink via Wi-Fi, gateway on eth0)
-sudo ./setup-tezi-server.sh --with-uuu
+sudo ./setup-flash-station.sh
+# CM4 on the IO Board, nRPIBOOT jumper fitted, USB slave port to the Pi
+flash-cm4 --image /var/www/html/images/gateway-os-image-raspberrypi4-64.rootfs.wic.bz2
 ```
 
-Settings such as `ETH_IFACE` or `TEZI_ADDRESS` via environment variables
+Settings such as `ETH_IFACE` or `GATEWAY_ADDRESS` via environment variables
 (`--help`). See
-[os/layers/meta-iot-gateway-os/docs/tezi-feed-raspberry-pi.md](os/layers/meta-iot-gateway-os/docs/tezi-feed-raspberry-pi.md)
-for the manual steps, copying images and starting the Easy Installer.
+[os/layers/meta-iot-gateway-os/docs/flashing-cm4.md](os/layers/meta-iot-gateway-os/docs/flashing-cm4.md).
 
 ## Firmware - nRF5340 (OpenThread RCP)
 
 `firmware/nRF5340` runs Nordic's OpenThread coprocessor (RCP) sample on the
 nRF5340's network core, talking Spinel over HDLC-over-UART to `otbr-agent`
-on the Verdin (UART_4). The workspace is a self-contained `west` setup -
+on the CM4 (UART2). The workspace is a self-contained `west` setup -
 the nRF Connect SDK is fetched on demand and never vendored into git.
 
 ```bash

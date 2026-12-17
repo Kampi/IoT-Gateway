@@ -11,8 +11,8 @@
 # build that produced MCUboot, see os/keys/README.md).
 #
 # Recovery mode = MCUboot recovery pin P1.15 low at reset:
-#   mainboard: thread-boot / thread-reset GPIOs (74LVC1G07, low = asserted)
-#   dahlia:    nRF5340-DK, by hand: P1.15 to GND, press RESET on the DK
+#   mainboard: thread-boot (GPIO6) / thread-reset (GPIO5), low = asserted
+#   cm4io:     nRF5340-DK, by hand: P1.15 to GND, press RESET on the DK
 set -eu
 
 IMAGE=${1:-@NRF5340_FW_DIR@/rcp.signed.bin}
@@ -29,7 +29,7 @@ log() { echo "[flash-nrf5340] $*"; }
 hold_lines() {
     # gpioset (libgpiod v2) keeps the lines driven while it runs
     [ -n "${GPIO_PID}" ] && kill "${GPIO_PID}" 2>/dev/null && wait "${GPIO_PID}" 2>/dev/null || true
-    gpioset --consumer flash-nrf5340 thread-power-enable=1 thread-reset="$1" thread-boot="$2" &
+    gpioset --consumer flash-nrf5340 thread-reset="$1" thread-boot="$2" &
     GPIO_PID=$!
     sleep 1
 }
@@ -57,7 +57,8 @@ systemctl stop otbr-agent
 
 if [ "${BOARD}" = "mainboard" ]; then
     log "entering MCUboot recovery (thread-boot low, reset pulse)"
-    systemctl stop module-power@thread || true
+    # otbr-agent was the only user: module-reset@thread stops with it
+    systemctl stop module-reset@thread || true
     hold_lines 0 0          # in reset, recovery pin asserted
     hold_lines 1 0          # out of reset, MCUboot sees P1.15 low
     wait_for_bootloader 10 || { log "MCUboot does not answer on ${DEV} at ${BAUD} baud"; exit 1; }
@@ -76,7 +77,7 @@ if [ "${BOARD}" = "mainboard" ]; then
     hold_lines 0 1          # reset with recovery pin released
     kill "${GPIO_PID}" 2>/dev/null || true
     GPIO_PID=""
-    # otbr-agent pulls module-power@thread in again (normal boot)
+    # otbr-agent pulls module-reset@thread in again (normal boot)
 else
     mcumgr --conntype serial --connstring "${CONN}" reset || true
     log "release P1.15 if it is still connected to GND"

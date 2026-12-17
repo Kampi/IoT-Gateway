@@ -1,0 +1,365 @@
+// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
+/*
+ * Copyright 2026 Daniel Kampert
+ *
+ * IoT-Gateway rev 2.0.0 with the Raspberry Pi Compute Module 4.
+ *
+ * Pin assignment: issue #41 ("Pin assignment") and #42 (module reset lines).
+ * The GPIO bank runs at 3.3 V (VREF_GPIO = +3.3V of the CM4). All signals
+ * have a gpio-line-names label; the services only use these names (libgpiod),
+ * never chip and offset.
+ *
+ * BCM GPIO   Function                       Line name / peripheral
+ *  0 /  1    Thread nRF5340 TxD / RxD       uart2
+ *  2 /  3    Thread nRF5340 CTS / RTS       uart2
+ *  4         LoRa-Reset                     lora-reset
+ *  5 /  6    Thread.Reset / Thread.Boot     thread-reset / thread-boot
+ *  7         PowerMux-Status                powermux-status
+ *  8 /  9    Zigbee CC2652P TxD / RxD       uart4
+ * 10         board revision strap bit 0     version-bit0
+ * 11         wM-Bus.Reset                   wmbus-reset
+ * 12 / 13    wM-Bus iM871A TxD / RxD        uart5
+ * 14 / 15    debug console X901             uart1 (mini UART, ttyS0)
+ * 16         Battery-Backup-Enable          battery-backup-enable
+ * 17         board revision strap bit 1     version-bit1
+ * 18         ~{Battery-Charge}              battery-charge
+ * 19         Zigbee.Reset                   zigbee-reset
+ * 20         Battery-Wake                   battery-wake
+ * 21         Input-Status                   input-status
+ * 22         board revision strap bit 2     version-bit2
+ * 23         ~{Battery-Alert}               battery-alert
+ * 24         Zigbee.Boot                    zigbee-boot
+ * 25         Battery-Charge-Enable          battery-charge-enable
+ * 26         SSD-Power-Enable               ssd-power-enable
+ * 27         board revision strap bit 3     version-bit3
+ * 30 - 33    Bluetooth (on the module)      uart0
+ * 44 / 45    I2C (SDA0 / SCL0, pins 82/80)  i2c0if
+ *
+ * I2C GPIO expander IC902 (PCF8574A, 0x39): P0 at-det, P2 esp-enable
+ * I2C GPIO expander IC1404 (PCF8574A, 0x38): GPIO header X1402, gpio-num0..7
+ */
+
+/dts-v1/;
+
+#include "arm/broadcom/bcm2711-rpi-cm4.dts"
+
+/ {
+	model = "IoT-Gateway rev 2.0.0 (Raspberry Pi Compute Module 4)";
+	compatible = "kampis-elektroecke,iot-gateway-cm4",
+		     "raspberrypi,4-compute-module",
+		     "brcm,bcm2711";
+
+	chosen {
+		/* Debug console X901 on the mini UART (serial0 = uart1, ttyS0) */
+		stdout-path = "serial0:115200n8";
+	};
+
+	aliases {
+		/* Board I2C bus = /dev/i2c-0 (i2c0 was bus 0 of the disabled i2c0mux) */
+		i2c0 = &i2c0if;
+	};
+};
+
+/*
+ * Pin muxing of the GPIO bank. Function and pull of every used pin are set
+ * here, independent of what the firmware (config.txt) did before.
+ */
+&gpio {
+	gpio-line-names = "", "", "", "",
+			  "lora-reset",
+			  "thread-reset",
+			  "thread-boot",
+			  "powermux-status",
+			  "", "",
+			  "version-bit0",
+			  "wmbus-reset",
+			  "", "", "", "",
+			  "battery-backup-enable",
+			  "version-bit1",
+			  "battery-charge",
+			  "zigbee-reset",
+			  "battery-wake",
+			  "input-status",
+			  "version-bit2",
+			  "battery-alert",
+			  "zigbee-boot",
+			  "battery-charge-enable",
+			  "ssd-power-enable",
+			  "version-bit3",
+			  /* 28 - 57 as in bcm2711-rpi-cm4.dts */
+			  "RGMII_MDIO",
+			  "RGMIO_MDC",
+			  "CTS0",
+			  "RTS0",
+			  "TXD0",
+			  "RXD0",
+			  "SD1_CLK",
+			  "SD1_CMD",
+			  "SD1_DATA0",
+			  "SD1_DATA1",
+			  "SD1_DATA2",
+			  "SD1_DATA3",
+			  "PWM0_MISO",
+			  "PWM1_MOSI",
+			  "STATUS_LED_G_CLK",
+			  "SPIFLASH_CE_N",
+			  "SDA0",
+			  "SCL0",
+			  "RGMII_RXCLK",
+			  "RGMII_RXCTL",
+			  "RGMII_RXD0",
+			  "RGMII_RXD1",
+			  "RGMII_RXD2",
+			  "RGMII_RXD3",
+			  "RGMII_TXCLK",
+			  "RGMII_TXCTL",
+			  "RGMII_TXD0",
+			  "RGMII_TXD1",
+			  "RGMII_TXD2",
+			  "RGMII_TXD3";
+
+	pinctrl-names = "default";
+	pinctrl-0 = <&gateway_outputs &gateway_inputs &gateway_straps>;
+
+	/*
+	 * Outputs, inputs with pull-down until a service drives them (and again
+	 * after the halt). The reset and boot lines of the modules are low
+	 * active (low = reset / bootloader) and have external 10k pull-ups to
+	 * +3V3: a released line is high and the module runs. Holding a module
+	 * in reset needs an active low (module-reset hold, gateway-module-reset).
+	 * Battery-Backup-Enable, Battery-Charge-Enable (~EN of the BQ25300: low
+	 * = charging) and Battery-Wake have external 100k pull-downs, so they
+	 * are low after the halt too.
+	 */
+	gateway_outputs: gateway_outputs {
+		brcm,pins = <4 5 6 11 16 19 20 24 25 26>;
+		brcm,function = <BCM2835_FSEL_GPIO_IN>;
+		brcm,pull = <BCM2835_PUD_DOWN>;
+	};
+
+	/*
+	 * Battery-Backup-Enable (ON of the load switch IC802 between the cell
+	 * and the boost converter) is held by the kernel from the GPIO probe
+	 * until the halt: the battery bridges mains dropouts during the whole
+	 * runtime, including the shutdown. In the halt the CM4 switches its
+	 * PMIC off (POWER_OFF_ON_HALT=1, scripts/cm4/boot.conf), the pull-down
+	 * opens IC802 and a gateway on battery really switches off.
+	 */
+	battery_backup_hog: battery-backup-hog {
+		gpio-hog;
+		gpios = <16 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "battery-backup-enable";
+	};
+
+	/*
+	 * SSD-Power-Enable: the NVMe SSD must be powered before the PCIe link
+	 * of the BCM2711 is trained (pcie-brcmstb probes after the GPIO
+	 * controller). It runs from V_In and is off on battery anyway.
+	 */
+	ssd_power_hog: ssd-power-hog {
+		gpio-hog;
+		gpios = <26 GPIO_ACTIVE_HIGH>;
+		output-high;
+		line-name = "ssd-power-enable";
+	};
+
+	/* Status inputs with pull-up (open drain or inverting stages) */
+	gateway_inputs: gateway_inputs {
+		brcm,pins = <7 18 21 23>;
+		brcm,function = <BCM2835_FSEL_GPIO_IN>;
+		brcm,pull = <BCM2835_PUD_UP>;
+	};
+
+	/* Board revision straps: open = 0 (pull-down), bridged to +3.3V = 1 */
+	gateway_straps: gateway_straps {
+		brcm,pins = <10 17 22 27>;
+		brcm,function = <BCM2835_FSEL_GPIO_IN>;
+		brcm,pull = <BCM2835_PUD_DOWN>;
+	};
+
+	gateway_uart1_pins: gateway_uart1_pins {
+		brcm,pins = <14 15>;
+		brcm,function = <BCM2835_FSEL_ALT5>;
+		brcm,pull = <BCM2835_PUD_OFF BCM2835_PUD_UP>;
+	};
+
+	gateway_uart2_pins: gateway_uart2_pins {
+		brcm,pins = <0 1 2 3>;
+		brcm,function = <BCM2835_FSEL_ALT4>;
+		brcm,pull = <BCM2835_PUD_OFF BCM2835_PUD_UP BCM2835_PUD_UP BCM2835_PUD_OFF>;
+	};
+
+	gateway_uart4_pins: gateway_uart4_pins {
+		brcm,pins = <8 9>;
+		brcm,function = <BCM2835_FSEL_ALT4>;
+		brcm,pull = <BCM2835_PUD_OFF BCM2835_PUD_UP>;
+	};
+
+	gateway_uart5_pins: gateway_uart5_pins {
+		brcm,pins = <12 13>;
+		brcm,function = <BCM2835_FSEL_ALT4>;
+		brcm,pull = <BCM2835_PUD_OFF BCM2835_PUD_UP>;
+	};
+
+	gateway_i2c0_pins: gateway_i2c0_pins {
+		brcm,pins = <44 45>;
+		brcm,function = <BCM2835_FSEL_ALT1>;
+		brcm,pull = <BCM2835_PUD_OFF>;
+	};
+};
+
+/*
+ * Wi-Fi / BT antenna: U.FL connector of the CM4 to the enclosure antenna
+ * (#41) instead of the PCB antenna ("dtparam=ant2" of the firmware).
+ */
+&ant1 {
+	/delete-property/ output-high;
+	output-low;
+};
+
+&ant2 {
+	/delete-property/ output-low;
+	output-high;
+};
+
+/* Bluetooth: uart0 (PL011) on GPIO30-33, as in bcm2711-rpi-cm4.dts */
+
+/* Debug console, header X901: mini UART on GPIO14/15 (/dev/ttyS0) */
+&uart1 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&gateway_uart1_pins>;
+	status = "okay";
+};
+
+/* Thread RCP Fanstel BT40 (nRF5340) with RTS/CTS -> /dev/thread (99-thread.rules) */
+&uart2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&gateway_uart2_pins>;
+	uart-has-rtscts;
+	status = "okay";
+};
+
+/* GPIO4-7 are GPIOs (LoRa reset, Thread reset/boot, power mux status) */
+&uart3 {
+	status = "disabled";
+};
+
+/* Zigbee CC2652P -> /dev/zigbee (99-zigbee.rules) */
+&uart4 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&gateway_uart4_pins>;
+	status = "okay";
+};
+
+/* wM-Bus iM871A -> /dev/wmbus (99-wmbus.rules) */
+&uart5 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&gateway_uart5_pins>;
+	status = "okay";
+};
+
+/*
+ * I2C bus of the board on SDA0 / SCL0 (CM4 pins 82 / 80, GPIO44/45). The
+ * controller is used directly: the pinctrl mux i2c0mux of the Raspberry Pi
+ * devicetree would also switch GPIO0/1 to I2C (bus 0), which are the Thread
+ * UART here.
+ */
+&i2c0mux {
+	status = "disabled";
+};
+
+&i2c0if {
+	#address-cells = <1>;
+	#size-cells = <0>;
+	pinctrl-names = "default";
+	pinctrl-0 = <&gateway_i2c0_pins>;
+	clock-frequency = <100000>;
+	status = "okay";
+
+	/* IC803, battery fuel gauge, ALERT on GPIO23 (battery-alert) */
+	max17048: fuel-gauge@36 {
+		compatible = "maxim,max17048";
+		reg = <0x36>;
+	};
+
+	/* IC1404, GPIO header X1402 through the TXS0108E IC1407. INT not connected */
+	gpio_header: gpio@38 {
+		compatible = "nxp,pcf8574a";
+		reg = <0x38>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-line-names = "gpio-num0", "gpio-num1", "gpio-num2", "gpio-num3",
+				  "gpio-num4", "gpio-num5", "gpio-num6", "gpio-num7";
+	};
+
+	/*
+	 * IC902, control signals that do not fit on the CM4. INT not connected.
+	 * P1, P3 - P7 are not connected (the module power enables of rev 1.x
+	 * are gone, the modules run from the global 3.3 V rail).
+	 */
+	gpio_control: gpio@39 {
+		compatible = "nxp,pcf8574a";
+		reg = <0x39>;
+		gpio-controller;
+		#gpio-cells = <2>;
+		gpio-line-names = "at-det", "", "esp-enable", "",
+				  "", "", "", "";
+	};
+
+	/* IC602, supply monitor: shunt R606 = 10 mOhm, bus voltage = V_In */
+	ina219: power-monitor@40 {
+		compatible = "ti,ina219";
+		reg = <0x40>;
+		shunt-resistor = <10000>;
+	};
+
+	/* IC1402, RTC with backup supply */
+	rtc: rtc@51 {
+		compatible = "nxp,pcf85063a";
+		reg = <0x51>;
+		quartz-load-femtofarads = <7000>;
+	};
+
+	/*
+	 * IC1401, ATECC608B. Deliberately without a matching kernel driver:
+	 * cryptoauthlib uses the chip through /dev/i2c-0.
+	 */
+	atecc608b: crypto@60 {
+		compatible = "microchip,atecc608b";
+		reg = <0x60>;
+	};
+};
+
+/*
+ * The single USB 2.0 port of the CM4 goes to the hub IC1701 (LoRa RAK5146,
+ * ESP32-C3, RS485 FT230XQ). The OTG controller runs as host (dwc2, same as
+ * "dtoverlay=dwc2,dr_mode=host").
+ */
+&usb {
+	compatible = "brcm,bcm2835-usb";
+	dr_mode = "host";
+	status = "okay";
+};
+
+/* Unused interfaces of the CM4 */
+&i2c1 {
+	status = "disabled";
+};
+
+&spi0 {
+	status = "disabled";
+};
+
+&i2s {
+	status = "disabled";
+};
+
+
+&ddc0 {
+	status = "disabled";
+};
+
+&ddc1 {
+	status = "disabled";
+};

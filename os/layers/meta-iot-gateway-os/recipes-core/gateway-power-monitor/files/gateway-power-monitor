@@ -2,20 +2,29 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Daniel Kampert
 
-"""Mains / battery supervision of the IoT-Gateway mainboard.
+"""Mains / battery supervision of the IoT-Gateway mainboard (rev 2.0.0).
 
-The TPS2121 power mux (IC704) switches between mains (IN1, LM62460 buck) and
-the battery (IN2, ADP1614 boost). Its ST output reaches SODIMM pin 210
-(GPIO5_IO26, gpio-line-names "powermux-status") through an inverting BSS138:
-low = mains, high = battery (POWER_BATTERY_LEVEL).
+The TPS2121 power mux switches between mains (IN1) and the battery (IN2).
+Its ST output reaches GPIO7 of the CM4 (gpio-line-names "powermux-status"):
+POWER_BATTERY_LEVEL is the level on battery.
 
-- writes the power source to /run/gateway-power/state ("mains" / "battery"),
-  read by gateway-telemetry (Home Assistant binary sensor "Mains Power")
-- sends Home Assistant events (gateway-telemetry "Power Event" entity) when
-  the source changes and before a shutdown
-- shuts the gateway down cleanly when it runs on battery and the battery
-  (MAX17048 fuel gauge) drops to POWER_SHUTDOWN_PERCENT, or after
-  POWER_SHUTDOWN_DELAY seconds on battery (0 = off)
+The battery only bridges short mains dropouts and gives the gateway time for
+a clean shutdown, it does not run the gateway:
+
+- on a switch to battery all radio modules (LoRa, ESP32-C3, Zigbee, Thread,
+  wM-Bus) are held in reset at once: their services are stopped and
+  "module-reset hold all" drives the reset lines low (gateway-module-reset)
+- if mains returns within POWER_SHUTDOWN_DELAY seconds (ride-through), the
+  modules are released and their services started again
+- otherwise the offline status of the gateway is published (retained
+  "offline" on POWER_OFFLINE_TOPICS: a clean MQTT disconnect of a dying
+  gateway does not trigger the broker's last will) and the gateway powers off
+- independent of the delay: power off when the battery (MAX17048) drops to
+  POWER_SHUTDOWN_PERCENT
+
+Also writes the power source to /run/gateway-power/state ("mains" /
+"battery", read by gateway-telemetry, Home Assistant binary sensor "Mains
+Power") and sends Home Assistant events ("Power Event" entity).
 
 Works without MQTT: the events are best effort, the shutdown does not depend
 on the broker.
@@ -47,10 +56,20 @@ def env_int(name, default):
 LINE = os.environ.get("POWER_GPIO_LINE", "powermux-status")
 BATTERY_LEVEL = env_int("POWER_BATTERY_LEVEL", 1)
 SHUTDOWN_PERCENT = env_int("POWER_SHUTDOWN_PERCENT", 10)
-SHUTDOWN_DELAY = env_int("POWER_SHUTDOWN_DELAY", 0)
-INTERVAL = env_int("POWER_POLL_INTERVAL", 5)
+SHUTDOWN_DELAY = env_int("POWER_SHUTDOWN_DELAY", 5)
+INTERVAL = env_int("POWER_POLL_INTERVAL", 1)
 # A source change must be seen this many times in a row (debounce)
 DEBOUNCE = 2
+# Services of the radio modules, stopped on battery (systemd units)
+MODULE_SERVICES = os.environ.get("POWER_MODULE_SERVICES", "").split()
+# Retained "offline" before the power off, {id} = /etc/machine-id
+OFFLINE_TOPICS = os.environ.get(
+    "POWER_OFFLINE_TOPICS",
+    "gateway/{id}/telemetry/availability gateway/{id}/io/availability").split()
+MODULE_RESET = "/usr/libexec/gateway-os/module-reset"
+# Pulse after the boot that switches on the battery protection BQ29704 after
+# a cell was connected (issue #12), empty = none
+WAKE_LINE = os.environ.get("POWER_WAKE_LINE", "battery-wake")
 
 
 def read_source():
@@ -99,36 +118,109 @@ def machine_id():
         return f.read().strip()
 
 
-def send_event(event_type, **extra):
-    """Home Assistant MQTT event (best effort, never blocks the shutdown)."""
+def publish(topic, payload, retain=False):
+    """mosquitto_pub with the broker of gateway-telemetry (best effort, short
+    timeout: never blocks the shutdown)."""
     conf = mqtt_settings()
     host = conf.get("MQTT_HOST")
     if not host:
         return
-    payload = json.dumps({"event_type": event_type, **extra})
     cmd = ["mosquitto_pub", "-h", host, "-p", conf.get("MQTT_PORT", "1883") or "1883",
-           "-q", "1", "-t", f"gateway/{machine_id()}/power/event", "-m", payload]
+           "-q", "1", "-t", topic, "-m", payload]
+    if retain:
+        cmd.append("-r")
     if conf.get("MQTT_USERNAME"):
         cmd += ["-u", conf["MQTT_USERNAME"], "-P", conf.get("MQTT_PASSWORD", "")]
     try:
-        subprocess.run(cmd, timeout=5, capture_output=True)
+        subprocess.run(cmd, timeout=3, capture_output=True)
     except (OSError, subprocess.TimeoutExpired) as exc:
-        log.warning("Could not send event %s: %s", event_type, exc)
+        log.warning("Could not publish to %s: %s", topic, exc)
+
+
+def send_event(event_type, **extra):
+    """Home Assistant MQTT event."""
+    publish(f"gateway/{machine_id()}/power/event", json.dumps({"event_type": event_type, **extra}))
+
+
+class Modules:
+    """Holds all radio modules in reset while the gateway runs on battery."""
+
+    def __init__(self):
+        self.hold = None
+        self.stopped = []
+
+    def stop(self):
+        if self.hold is not None:
+            return
+        self.stopped = [unit for unit in MODULE_SERVICES
+                        if subprocess.run(["systemctl", "is-active", "--quiet", unit]).returncode == 0]
+        # --no-block: the reset below must not wait for slow services
+        if self.stopped:
+            subprocess.run(["systemctl", "stop", "--no-block", *self.stopped])
+        # Also stops the boot-time instances (LoRa, ESP32-C3) and frees the
+        # reset lines for the hold below
+        subprocess.run(["systemctl", "stop", "module-reset@*.service"])
+        try:
+            self.hold = subprocess.Popen([MODULE_RESET, "hold", "all"])
+        except OSError as exc:
+            log.error("Cannot hold the modules in reset: %s", exc)
+            self.hold = None
+            return
+        log.warning("Radio modules held in reset (stopped: %s)", " ".join(self.stopped) or "-")
+
+    def start(self):
+        if self.hold is None:
+            return
+        self.hold.terminate()
+        try:
+            self.hold.wait(timeout=5)
+        except subprocess.TimeoutExpired:
+            self.hold.kill()
+        self.hold = None
+        # Boot-time instances (multi-user.target.wants) and the module services
+        boot = [os.path.basename(p) for p in glob.glob(
+            "/etc/systemd/system/multi-user.target.wants/module-reset@*.service")]
+        units = boot + self.stopped
+        if units:
+            subprocess.run(["systemctl", "start", "--no-block", *units])
+        log.info("Radio modules released (started: %s)", " ".join(units) or "-")
+        self.stopped = []
 
 
 def shutdown(reason, percent):
     log.warning("Shutting down: %s", reason)
     send_event("shutdown", reason=reason, battery=percent)
+    mid = machine_id()
+    for topic in OFFLINE_TOPICS:
+        publish(topic.replace("{id}", mid), "offline", retain=True)
     subprocess.run(["systemctl", "poweroff"])
     # systemd stops this service now
     time.sleep(60)
 
 
+def battery_wake():
+    """~100 ms high on Battery-Wake: pulls V- of the BQ29704 to BAT- so the
+    protection FETs switch on after a cell was connected. Must not stay on
+    (it raises the overcurrent threshold of the protection)."""
+    if not WAKE_LINE:
+        return
+    try:
+        pulse = subprocess.Popen(["gpioset", "--consumer", "battery-wake", f"{WAKE_LINE}=1"])
+        time.sleep(0.1)
+        pulse.terminate()
+        pulse.wait(timeout=5)
+        log.info("Battery wake pulse on %s", WAKE_LINE)
+    except (OSError, subprocess.SubprocessError) as exc:
+        log.warning("Battery wake pulse on %s failed: %s", WAKE_LINE, exc)
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout)
+    battery_wake()
     log.info("Line %s, battery level %d, shutdown at %d %% or after %d s on battery",
              LINE, BATTERY_LEVEL, SHUTDOWN_PERCENT, SHUTDOWN_DELAY)
 
+    modules = Modules()
     source = None
     candidate, seen = None, 0
     on_battery_since = None
@@ -154,6 +246,10 @@ def main():
                 source = current
                 write_state(source)
                 on_battery_since = time.monotonic() if source == "battery" else None
+                if source == "battery":
+                    modules.stop()
+                else:
+                    modules.start()
         else:
             candidate, seen = None, 0
 

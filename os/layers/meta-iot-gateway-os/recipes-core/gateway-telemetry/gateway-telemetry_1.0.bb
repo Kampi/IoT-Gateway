@@ -35,24 +35,27 @@ TELEMETRY_BLE_DEVICE_NAME ?= "IoT-Gateway (Bluetooth)"
 # @USER_CONFIG: Name of the wM-Bus gateway device in Home Assistant (wmbusmeters status and version)
 TELEMETRY_WMBUS_DEVICE_NAME ?= "IoT-Gateway (wM-Bus)"
 
-# Board revision straps SODIMM 212/216/218 (version-bit0..2, bit 0 = LSB),
-# shown as "Hardware" in Home Assistant. Dahlia: GPIO_4/GPIO_5_R/GPIO_6_R on
-# extension header X20 pins 30/32/33, open = 0 (pad pull-down), bridge to
-# +1V8 (X20 pin 26) to set a revision. Empty = no hardware version.
-TELEMETRY_HARDWARE_VERSION_LINES ?= "version-bit0 version-bit1 version-bit2"
+# Board revision straps GPIO10/17/22/27 (version-bit0..3, bit 0 = LSB),
+# shown as "Hardware" in Home Assistant. CM4 IO Board: 40-pin header pins
+# 19/11/15/13, open = 0 (pull-down of the devicetree), bridge to +3V3 (pin 1)
+# to set a revision. Empty = no hardware version.
+TELEMETRY_HARDWARE_VERSION_LINES ?= "version-bit0 version-bit1 version-bit2 version-bit3"
 
 # Supply source sensor "Power Source" (DC / PoE / Battery): status lines of
-# the TPS2121 power muxes, SODIMM 210 powermux-status (1 = battery) and
-# SODIMM 38 input-status (1 = PoE). Dahlia: not wired, no sensor.
+# the TPS2121 power muxes, GPIO7 powermux-status (1 = battery) and GPIO21
+# input-status (1 = PoE). CM4 IO Board: not wired, no sensor.
 TELEMETRY_POWER_SOURCE_LINES ?= "powermux-status input-status"
-TELEMETRY_POWER_SOURCE_LINES:board-dahlia = ""
+TELEMETRY_POWER_SOURCE_LINES:board-cm4io = ""
 
-# Input voltage sensor "Input Voltage": module ADC (ads1015) channel and
-# divider ratio. Mainboard: ADC_1 = in_voltage3, R611 100k / R612 12k.
-# Dahlia: ADC_1 not wired, no sensor.
-# @USER_CONFIG: ads1015 channel of the input voltage divider (empty = no Input Voltage sensor)
-TELEMETRY_INPUT_VOLTAGE_CHANNEL ?= "3"
-TELEMETRY_INPUT_VOLTAGE_CHANNEL:board-dahlia = ""
+# Input voltage sensor "Input Voltage": channel of an IIO ADC and divider
+# ratio. Rev 2.0.0 has no ADC (the CM4 has none either): V_In is measured by
+# the INA219 ("Supply Voltage" sensor), so the sensor is off by default. For
+# an ADC added later (e.g. ADS1015, kernel module enabled in peripherals.cfg)
+# set its IIO name, channel and divider.
+# @USER_CONFIG: IIO device name of the input voltage ADC (/sys/bus/iio/devices/*/name)
+TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE ?= "ads1015"
+# @USER_CONFIG: ADC channel of the input voltage divider (empty = no Input Voltage sensor)
+TELEMETRY_INPUT_VOLTAGE_CHANNEL ?= ""
 # @USER_CONFIG: Ratio of the input voltage divider, (R_top + R_bottom) / R_bottom
 TELEMETRY_INPUT_VOLTAGE_DIVIDER ?= "9.3333"
 
@@ -86,6 +89,7 @@ do_install() {
         -e 's|@TELEMETRY_WMBUS_DEVICE_NAME@|${TELEMETRY_WMBUS_DEVICE_NAME}|g' \
         -e 's|@TELEMETRY_HARDWARE_VERSION_LINES@|${TELEMETRY_HARDWARE_VERSION_LINES}|g' \
         -e 's|@TELEMETRY_POWER_SOURCE_LINES@|${TELEMETRY_POWER_SOURCE_LINES}|g' \
+        -e 's|@TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE@|${TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE}|g' \
         -e 's|@TELEMETRY_INPUT_VOLTAGE_CHANNEL@|${TELEMETRY_INPUT_VOLTAGE_CHANNEL}|g' \
         -e 's|@TELEMETRY_INPUT_VOLTAGE_DIVIDER@|${TELEMETRY_INPUT_VOLTAGE_DIVIDER}|g' \
         -e 's|@GATEWAY_UPDATE_URL@|${GATEWAY_UPDATE_URL}|g' \

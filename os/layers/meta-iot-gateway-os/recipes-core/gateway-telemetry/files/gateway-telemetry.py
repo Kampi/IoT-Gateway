@@ -18,7 +18,7 @@ import paho.mqtt.client as mqtt
 log = logging.getLogger("gateway-telemetry")
 
 DEVICE_MANUFACTURER = "Daniel Kampert"
-DEVICE_MODEL = "IoT Gateway (Verdin iMX8MM)"
+DEVICE_MODEL = "IoT Gateway (Raspberry Pi CM4)"
 
 # Restart buttons in Home Assistant: key -> (button name, systemd units).
 # Only these units can be restarted via MQTT. A button is only offered if its
@@ -60,7 +60,7 @@ SYSTEMD_UNIT_DIRS = ("/etc/systemd/system", "/usr/lib/systemd/system", "/lib/sys
 
 def unit_installed(unit):
     """Installed and not disabled/masked. A disabled service (e.g. wmbusmeters
-    on the Dahlia dev setup, where its UART carries the Thread RCP) gets no
+    on the CM4 IO Board dev setup, which has no wM-Bus receiver) gets no
     status sensor, restart button or gateway device - pressing "restart"
     would start it."""
     if not any(os.path.exists(os.path.join(d, unit)) for d in SYSTEMD_UNIT_DIRS):
@@ -235,8 +235,8 @@ def read_layer_version():
 
 
 def read_hardware_version():
-    # Board revision strapped on SODIMM 212/216/218 (version-bit0..2,
-    # bit 0 = LSB; Dahlia: X20 pins 30/32/33). Empty HARDWARE_VERSION_LINES = none.
+    # Board revision strapped on GPIO10/17/22/27 (version-bit0..3, bit 0 =
+    # LSB, pull-down = 0). Empty HARDWARE_VERSION_LINES = none.
     lines = os.environ.get("HARDWARE_VERSION_LINES", "").split()
     if not lines:
         return None
@@ -251,7 +251,7 @@ def read_hardware_version():
 
 
 def read_gateway_serial():
-    # Module serial number, from gateway-id.service (/run/gateway-id.env)
+    # CM4 serial number, from gateway-id.service (/run/gateway-id.env)
     try:
         with open("/run/gateway-id.env") as f:
             for line in f:
@@ -294,7 +294,7 @@ def bundle_version(bundle):
 
 def read_installed_bundle():
     """Bundle of the booted slot (rauc status), fallback /etc/os-release for a
-    slot written by the Easy Installer (no bundle information)."""
+    slot written by flash-cm4 (no bundle information)."""
     try:
         status = rauc_json(["status", "--detailed"], timeout=60)
         for entry in status.get("slots", []):
@@ -435,10 +435,12 @@ def build_sensors():
     else:
         log.info("No INA219 power monitor found under /sys/class/hwmon, skipping supply sensors")
 
-    # Input voltage: ADC channel of the module ADC (TLA2024, ads1015 driver)
-    # behind a resistor divider (mainboard: ADC_1 = in_voltage3, 100k/12k)
+    # Input voltage: channel of an IIO ADC (INPUT_VOLTAGE_IIO_DEVICE, e.g.
+    # ads1015) behind a resistor divider. Rev 2.0.0 has no ADC: V_In is the
+    # bus voltage of the INA219 ("Supply Voltage") and the channel is empty.
     channel = os.environ.get("INPUT_VOLTAGE_CHANNEL", "")
-    adc = find_iio("ads1015") if channel else None
+    iio_name = os.environ.get("INPUT_VOLTAGE_IIO_DEVICE", "ads1015")
+    adc = find_iio(iio_name) if channel else None
     if adc:
         divider = float(os.environ.get("INPUT_VOLTAGE_DIVIDER", "1"))
         raw = os.path.join(adc, f"in_voltage{channel}_raw")
@@ -451,7 +453,7 @@ def build_sensors():
         sensors.append(Sensor("input_voltage", "Input Voltage", "V", read_input_voltage,
                               device_class="voltage", precision=2))
     elif channel:
-        log.info("No ads1015 ADC found under /sys/bus/iio, skipping input voltage sensor")
+        log.info("No %s ADC found under /sys/bus/iio, skipping input voltage sensor", iio_name)
 
     battery_path = find_battery_capacity_path()
     if battery_path:

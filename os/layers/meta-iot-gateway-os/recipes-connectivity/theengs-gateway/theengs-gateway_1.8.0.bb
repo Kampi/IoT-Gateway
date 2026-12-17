@@ -26,12 +26,22 @@ DEPENDS += "python3-setuptools-scm-native"
 # @USER_CONFIG: MQTT broker host for Theengs Gateway (Bluetooth LE to MQTT, e.g. 192.168.1.10)
 THEENGS_MQTT_HOST ?= "localhost"
 
+# Memory limits for a CM4 with 1-2 GB RAM (README "RAM"), TheengsGateway
+# (Python, bleak, decoder) uses about 60-100 MB.
+# @USER_CONFIG: systemd MemoryHigh= of TheengsGateway (memory is reclaimed above it)
+THEENGS_MEMORY_HIGH ?= "160M"
+# @USER_CONFIG: systemd MemoryMax= of TheengsGateway (OOM kill and restart above it)
+THEENGS_MEMORY_MAX ?= "256M"
+
 SYSTEMD_SERVICE:${PN} = "theengs-gateway.service"
 SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 
 do_install:append() {
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/services/theengs-gateway.service ${D}${systemd_system_unitdir}/
+    sed -i -e 's|@THEENGS_MEMORY_HIGH@|${THEENGS_MEMORY_HIGH}|' \
+        -e 's|@THEENGS_MEMORY_MAX@|${THEENGS_MEMORY_MAX}|' \
+        ${D}${systemd_system_unitdir}/theengs-gateway.service
 
     # Theengs Gateway rewrites its configuration on every start, so it lives
     # in /var/lib instead of the (read-only) /etc.

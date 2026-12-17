@@ -1,15 +1,14 @@
 SHELL := /bin/bash
 
-.PHONY: clean repo setup dtb tezi-feed tezi-usb
+.PHONY: clean repo setup dtb flash
 
-CONFIG_FILE := ${PWD}/build/conf/auto.conf
 LAYERS_DIR := ${PWD}/layers/
-KERNEL_PV := 6.6.142+git
-KERNEL_SRC := ${PWD}/build/tmp/work-shared/verdin-imx8mm/kernel-source
-KERNEL_BUILD := ${PWD}/build/tmp/work/verdin_imx8mm-poky-linux/linux-toradex/${KERNEL_PV}/build
-DTS_FILE := iot-gateway-imx8mm.dts
-DTS_LAYER_PATH := ${PWD}/layers/meta-iot-gateway-os/recipes-kernel/linux/linux-toradex/${DTS_FILE}
-DTB_TARGET := freescale/iot-gateway-imx8mm.dtb
+MACHINE ?= raspberrypi4-64
+KERNEL_SRC := ${PWD}/build/tmp/work-shared/${MACHINE}/kernel-source
+KERNEL_BUILD = $(firstword $(wildcard ${PWD}/build/tmp/work/raspberrypi4_64-poky-linux/linux-raspberrypi/*/linux-raspberrypi4_64-standard-build))
+DTS_FILE := iot-gateway-cm4.dts
+DTS_LAYER_PATH := ${PWD}/layers/meta-iot-gateway-os/recipes-kernel/linux/linux-raspberrypi/${DTS_FILE}
+DTB_TARGET := broadcom/iot-gateway-cm4.dtb
 
 setup:
 	@echo "Installing Yocto/OpenEmbedded (Scarthgap) build dependencies..." && \
@@ -18,7 +17,8 @@ setup:
 		gawk wget git diffstat unzip texinfo gcc build-essential chrpath \
 		socat cpio python3 python3-pip python3-pexpect python3-git \
 		python3-jinja2 python3-subunit xz-utils debianutils iputils-ping \
-		zstd liblz4-tool lz4 file locales libacl1 gettext-base; \
+		zstd liblz4-tool lz4 file locales libacl1 gettext-base \
+		bmap-tools; \
 	echo "Enabling en_US.UTF-8 locale (required by BitBake)..." && \
 	sudo locale-gen en_US.UTF-8; \
 	if ! command -v repo >/dev/null 2>&1; then \
@@ -37,31 +37,25 @@ clean:
 		rm -rf ./build/deploy*;\
 	fi
 
+# Rebuild only the gateway devicetree in the kernel tree of the last build
 dtb:
-	@echo "Syncing ${DTS_FILE} into the kernel source tree..." && \
-	cp ${DTS_LAYER_PATH} ${KERNEL_SRC}/arch/arm64/boot/dts/freescale/ && \
+	@[ -n "${KERNEL_BUILD}" ] || { echo "Kernel build directory not found, run 'bitbake virtual/kernel' first"; exit 1; } && \
+	echo "Syncing ${DTS_FILE} into the kernel source tree..." && \
+	cp ${DTS_LAYER_PATH} ${KERNEL_SRC}/arch/arm64/boot/dts/broadcom/ && \
 	echo "Building ${DTB_TARGET}..." && \
 	DTC_FLAGS=-@ $(MAKE) -C ${KERNEL_SRC} ARCH=arm64 O=${KERNEL_BUILD} ${DTB_TARGET} && \
 	echo "Done: ${KERNEL_BUILD}/arch/arm64/boot/dts/${DTB_TARGET}"
 
+# All layers from local_manifest.xml (standalone manifest, no manifest repository).
+# The meta-iot-gateway-os layer is part of this repository and not fetched.
 repo:
-	@echo "Cloning Toradex BSP..." && \
-	repo init -u https://git.toradex.com/toradex-manifest.git  -b scarthgap-7.x.y -m tdxref/default.xml && \
-	mkdir -p .repo/local_manifests && \
-	envsubst < local_manifest.xml > .repo/local_manifests/local_manifest.xml && \
+	@echo "Initializing the layers of local_manifest.xml..." && \
+	repo init --standalone-manifest -u file://${PWD}/local_manifest.xml && \
 	echo "Syncing repo..." && \
-	repo sync; \
-	echo "Removing local manifest file..."; \
-	rm -f .repo/local_manifests/local_manifest.xml
+	repo sync
 
-# Easy Installer network feed of the latest gateway-os-image (scripts/tezi-feed.sh).
-# Easy Installer: Feeds -> add $(TEZI_FEED_URL)/image_list.json
-TEZI_FEED_PORT ?= 8080
-TEZI_FEED_URL ?= http://192.168.0.1:$(TEZI_FEED_PORT)
-tezi-feed:
-	@TEZI_FEED_PORT=$(TEZI_FEED_PORT) ./scripts/tezi-feed.sh serve $(TEZI_FEED_URL)
-
-# Unpack the latest gateway-os-image onto a USB stick: make tezi-usb USB=/media/<user>/<stick>
-tezi-usb:
-	@./scripts/tezi-feed.sh usb "$(USB)"
-
+# Write gateway-os-image and the bootloader EEPROM configuration to a CM4 on
+# the CM4 IO Board (nRPIBOOT jumper fitted, USB slave port to this host):
+#   make flash [IMAGE=<.wic.bz2>] [DEVICE=/dev/sdX]
+flash:
+	@IMAGE="$(IMAGE)" DEVICE="$(DEVICE)" MACHINE="$(MACHINE)" ./scripts/flash-cm4.sh

@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+#
+# GatewayOS boot script for the Raspberry Pi CM4 with A/B slot selection for
+# RAUC (rpi-u-boot-scr.bbappend). Runs from the BOOT partition.
+#
+# eMMC layout (wic/gateway-os-cm4.wks.in):
+#   1 BOOT (FAT: firmware, U-Boot, this script, uboot.env), 2 rootfs slot A,
+#   3 rootfs slot B, 4 DATA
+# Each slot carries its own kernel and devicetree in /boot.
+#
+# Slot selection (RAUC U-Boot bootchooser convention):
+#   BOOT_ORDER   slots in priority order, e.g. "A B"
+#   BOOT_A_LEFT  remaining boot attempts of slot A (same for B)
+# Each boot takes one attempt from the first slot that has attempts left.
+# rauc-mark-good.service resets the counter once the system is up. A slot
+# that fails 3 times in a row is skipped, so the gateway falls back to the
+# other slot. "rauc install" writes the inactive slot and puts it first in
+# BOOT_ORDER. The environment is uboot.env on BOOT (fw_env.config).
+#
+# Devicetree: the kernel gets @@GATEWAY_DTB@@ of the slot, not the
+# devicetree of the firmware (fdt_addr). U-Boot copies the firmware's model,
+# memreserve, dma-ranges and kaslr-seed (ft_board_setup) and the Ethernet MAC
+# (ethaddr). This script adds what the firmware sets on top: the kernel
+# command line (cmdline.txt + firmware arguments), the serial number and the
+# Bluetooth address.
+
+test -n "${devtype}" || env set devtype @@BOOT_MEDIA@@
+test -n "${devnum}" || env set devnum 0
+
+test -n "${BOOT_ORDER}" || env set BOOT_ORDER "A B"
+test -n "${BOOT_A_LEFT}" || env set BOOT_A_LEFT 3
+test -n "${BOOT_B_LEFT}" || env set BOOT_B_LEFT 3
+
+env set rauc_part
+env set rauc_slot
+for BOOT_SLOT in "${BOOT_ORDER}"; do
+    if test "x${rauc_part}" != "x"; then
+        true
+    elif test "x${BOOT_SLOT}" = "xA"; then
+        if test ${BOOT_A_LEFT} -gt 0; then
+            setexpr BOOT_A_LEFT ${BOOT_A_LEFT} - 1
+            echo "GatewayOS: booting slot A, ${BOOT_A_LEFT} attempts left"
+            env set rauc_part 2
+            env set rauc_slot A
+        fi
+    elif test "x${BOOT_SLOT}" = "xB"; then
+        if test ${BOOT_B_LEFT} -gt 0; then
+            setexpr BOOT_B_LEFT ${BOOT_B_LEFT} - 1
+            echo "GatewayOS: booting slot B, ${BOOT_B_LEFT} attempts left"
+            env set rauc_part 3
+            env set rauc_slot B
+        fi
+    fi
+done
+
+# No slot with attempts left: give both slots 3 new attempts and reset.
+if test -n "${rauc_part}"; then
+    saveenv
+else
+    echo "GatewayOS: no bootable slot left, resetting the attempt counters"
+    env set BOOT_A_LEFT 3
+    env set BOOT_B_LEFT 3
+    saveenv
+    reset
+fi
+
+# Values of the firmware devicetree: kernel command line and Bluetooth
+# address (6 bytes, copied in memory: "fdt get value" cannot print them)
+env set fw_bootargs
+env set fw_bdaddr
+if fdt addr ${fdt_addr}; then
+    fdt get value fw_bootargs /chosen bootargs
+    fdt get addr fw_bdaddr /soc/serial@7e201000/bluetooth local-bd-address
+fi
+
+env set load_dtb "load ${devtype} ${devnum}:${rauc_part} ${fdt_addr_r} boot/@@GATEWAY_DTB@@"
+env set load_kernel "load ${devtype} ${devnum}:${rauc_part} ${kernel_addr_r} boot/@@KERNEL_IMAGETYPE@@"
+
+echo "GatewayOS: loading boot/@@GATEWAY_DTB@@ and boot/@@KERNEL_IMAGETYPE@@ from slot ${rauc_slot}"
+if run load_dtb && run load_kernel; then
+    fdt addr ${fdt_addr_r}
+    fdt resize 0x1000
+    if test -n "${serial#}"; then
+        fdt set / serial-number "${serial#}"
+    fi
+    if test -n "${fw_bdaddr}"; then
+        fdt set /soc/serial@7e201000/bluetooth local-bd-address [00 00 00 00 00 00]
+        fdt get addr bdaddr /soc/serial@7e201000/bluetooth local-bd-address
+        cp.b ${fw_bdaddr} ${bdaddr} 6
+    fi
+
+    env set bootargs "${fw_bootargs} root=/dev/mmcblk0p${rauc_part} ro rootwait rauc.slot=${rauc_slot} init=/sbin/preinit"
+    echo "Bootargs: ${bootargs}"
+    @@KERNEL_BOOTCMD@@ ${kernel_addr_r} - ${fdt_addr_r}
+fi
+
+echo "GatewayOS: booting slot ${rauc_slot} failed!"

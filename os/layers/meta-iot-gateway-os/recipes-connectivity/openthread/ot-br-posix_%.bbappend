@@ -47,20 +47,20 @@ CXXFLAGS:append = " ${OTBR_PORT_FLAGS}"
 # Wi-Fi LAN on both boards: the LAN with Home Assistant (Matter server) is
 # reached via Wi-Fi. Border routing (OMR prefix) and the SRP server stay
 # stopped without IPv6 on the infra interface, so Matter controllers could
-# not reach Thread devices (on Dahlia end0 is only a point-to-point link to
-# the build host).
+# not reach Thread devices (eth0 is often only a point-to-point link to the
+# build host or the flashing station).
 # @USER_CONFIG: Network interface connected to the backbone (IP) network with IPv6
-OTBR_INFRA_IFACE ?= "mlan0"
+OTBR_INFRA_IFACE ?= "${GATEWAY_WIFI_IFACE}"
 
 # Next hop of the LAN router's static IPv6 route to the Thread network:
 #   route OTBR_OMR_PREFIX (thread-network-init) via OTBR_INFRA_IPV6_ADDRESS
 # Set as fixed address on OTBR_INFRA_IFACE by a NetworkManager dispatcher
 # script, so the route survives a re-flash. Must be inside the LAN's IPv6
-# prefix (FritzBox ULA). Default: the Dahlia dev setup's current address.
+# prefix (FritzBox ULA). Default: the address of the 1.x dev setup.
 # @USER_CONFIG: Fixed IPv6 address/prefix length of the gateway on OTBR_INFRA_IFACE, next hop of the LAN router's route to OTBR_OMR_PREFIX (empty = none)
 OTBR_INFRA_IPV6_ADDRESS ?= "fd8f:e72d:8065:0:3f1e:f55:3464:19db/64"
 
-# @USER_CONFIG: Thread RCP device path (nRF5340 flashed with OpenThread RCP firmware, connected via UART_4)
+# @USER_CONFIG: Thread RCP device path (nRF5340 flashed with OpenThread RCP firmware, connected via UART2 of the CM4)
 OTBR_RCP_DEVICE ?= "/dev/thread"
 
 # Override infra interface (upstream defaults to eth0)
@@ -70,13 +70,13 @@ EXTRA_OECMAKE:append = " -DOTBR_INFRA_IF_NAME=${OTBR_INFRA_IFACE}"
 SRC_URI:append = " \
     file://otbr-agent-gateway.conf \
     file://99-thread.rules \
-    file://10-module-power.conf \
+    file://10-module-reset.conf \
     file://60-otbr-ipv6-forwarding.conf \
     file://50-otbr-infra-ipv6 \
 "
 
-# Powers the nRF5340 before otbr-agent starts (see 10-module-power.conf)
-RDEPENDS:${PN} += "gateway-module-power"
+# Releases the nRF5340 from reset before otbr-agent starts (see 10-module-reset.conf)
+RDEPENDS:${PN} += "gateway-module-reset"
 
 do_install:append() {
     # Upstream unit aliases itself (Alias=otbr-agent.service): systemctl
@@ -93,7 +93,7 @@ do_install:append() {
     install -m 0644 ${WORKDIR}/99-thread.rules ${D}${nonarch_base_libdir}/udev/rules.d/99-thread.rules
 
     install -d ${D}${systemd_system_unitdir}/otbr-agent.service.d
-    install -m 0644 ${WORKDIR}/10-module-power.conf ${D}${systemd_system_unitdir}/otbr-agent.service.d/
+    install -m 0644 ${WORKDIR}/10-module-reset.conf ${D}${systemd_system_unitdir}/otbr-agent.service.d/
 
     install -d ${D}${sysconfdir}/sysctl.d
     install -m 0644 ${WORKDIR}/60-otbr-ipv6-forwarding.conf ${D}${sysconfdir}/sysctl.d/
@@ -108,7 +108,7 @@ do_install:append() {
 FILES:${PN} += " \
     ${sysconfdir}/default/otbr-agent \
     ${nonarch_base_libdir}/udev/rules.d/99-thread.rules \
-    ${systemd_system_unitdir}/otbr-agent.service.d/10-module-power.conf \
+    ${systemd_system_unitdir}/otbr-agent.service.d/10-module-reset.conf \
     ${sysconfdir}/sysctl.d/60-otbr-ipv6-forwarding.conf \
     ${sysconfdir}/NetworkManager/dispatcher.d/50-otbr-infra-ipv6 \
 "

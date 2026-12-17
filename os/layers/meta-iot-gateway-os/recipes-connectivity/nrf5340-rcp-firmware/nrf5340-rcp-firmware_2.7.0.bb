@@ -35,17 +35,17 @@ NRF5340_FW_SRC ?= "${TOPDIR}/../../firmware/nRF5340"
 # @USER_CONFIG: MCUboot signing key of the nRF5340 (Ed25519, see os/keys/README.md)
 NRF5340_DFU_KEY ?= "${GATEWAY_KEYS_DIR}/nrf5340/dfu_signing_key.pem"
 
-# Firmware variant: "dk" = nRF5340-DK (Dahlia dev setup, plus the app-core
-# companion image), "gateway" = module on the IoT-Gateway mainboard
+# Firmware variant: "dk" = nRF5340-DK (CM4 IO Board dev setup, plus the
+# app-core companion image), "gateway" = module on the IoT-Gateway mainboard
 NRF5340_TARGET ?= "gateway"
-NRF5340_TARGET:board-dahlia ?= "dk"
+NRF5340_TARGET:board-cm4io ?= "dk"
 NRF5340_BOARD ?= "nrf5340dk/nrf5340/cpunet"
 
 # UART of MCUboot's serial recovery (same UART as Spinel, same settings as
 # app/boards/<target>.overlay)
 NRF5340_DFU_DEVICE ?= "/dev/thread"
 NRF5340_DFU_BAUD ?= "1000000"
-NRF5340_DFU_BAUD:board-dahlia ?= "115200"
+NRF5340_DFU_BAUD:board-cm4io ?= "115200"
 
 # nRF Connect SDK projects of the west workspace (west manifest.project-filter).
 # sdk-nrf-802154 is not public and not needed (802.15.4 driver from hal_nordic).

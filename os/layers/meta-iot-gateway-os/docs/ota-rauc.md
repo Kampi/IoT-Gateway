@@ -8,9 +8,9 @@ network with [RAUC](https://rauc.io): a signed bundle is written to the slot
 that is not running, the gateway boots it once on trial and keeps it only if
 it comes up. Settings and data on the `DATA` partition are not touched.
 
-The first installation of the A/B layout needs the Toradex Easy Installer
-([tezi-feed-raspberry-pi.md](tezi-feed-raspberry-pi.md)), every later update
-is an OTA update.
+The first installation is the wic image, written to the eMMC of the CM4 on
+the CM4 IO Board ([flashing-cm4.md](flashing-cm4.md)), every later update is
+an OTA update.
 
 ---
 
@@ -21,7 +21,7 @@ build host                              gateway
 ──────────                              ─────────────────────────────────────────
 bitbake gateway-os-bundle               rauc install <bundle | URL>
   └─ .raucb (signed, verity) ──HTTP/scp──>  ├─ check signature (CA /etc/rauc/ca.cert.pem)
-                                            ├─ check compatible (iot-gateway-<board>)
+                                            ├─ check compatible (iot-gateway-cm4-<board>)
                                             ├─ write rootfs to inactive slot (A → B, B → A)
                                             └─ U-Boot: BOOT_ORDER = "<new> <old>"
                                         reboot
@@ -31,15 +31,16 @@ bitbake gateway-os-bundle               rauc install <bundle | URL>
 
 | eMMC partition | Content | Updated by |
 | --- | --- | --- |
-| `mmcblk0boot0` | U-Boot (`imx-boot`), U-Boot environment | Easy Installer only |
-| `mmcblk0p1` `BOOT` | boot script (slot selection) | Easy Installer only |
+| SPI EEPROM of the CM4 | bootloader, `boot.conf` (`os/scripts/cm4/boot.conf`) | `flash-cm4` only |
+| `mmcblk0p1` `BOOT` | Raspberry Pi firmware, U-Boot, boot script (slot selection), `uboot.env` | `flash-cm4` only |
 | `mmcblk0p2` `RFS_A` | rootfs slot A incl. `/boot` (kernel, devicetree) | RAUC |
 | `mmcblk0p3` `RFS_B` | rootfs slot B | RAUC |
 | `mmcblk0p4` `DATA` | `/data`: overlays of `/etc`, `/var/lib`, `/home`, `/root`, RAUC state | never (only by the gateway itself) |
 
 Configuration: `recipes-core/rauc/files/system.conf` (slots, bootloader
 `uboot`, keyring), bundle recipe `recipes-core/bundles/gateway-os-bundle.bb`,
-boot script `recipes-bsp/u-boot/u-boot-distro-boot/boot.cmd.in`.
+boot script `recipes-bsp/rpi-u-boot-scr/files/boot.cmd.in`, partition layout
+`wic/gateway-os-cm4.wks.in`.
 
 ---
 
@@ -47,7 +48,7 @@ boot script `recipes-bsp/u-boot/u-boot-distro-boot/boot.cmd.in`.
 
 1. Set the new version in `conf/distro/gateway-os.conf` (`DISTRO_VERSION`).
    It becomes the bundle version (`rauc info`, `rauc status`) and the
-   Easy Installer image version. RAUC does not block older versions, so the
+   version in `/etc/os-release` of the image. RAUC does not block older versions, so the
    version is only for tracking.
 2. Build:
 
@@ -56,13 +57,13 @@ boot script `recipes-bsp/u-boot/u-boot-distro-boot/boot.cmd.in`.
    bitbake gateway-os-bundle
    ```
 
-   Result: `build/deploy/images/verdin-imx8mm/gateway-os-bundle-verdin-imx8mm.raucb`
+   Result: `build/deploy/images/raspberrypi4-64/gateway-os-bundle-raspberrypi4-64.raucb`
    (link to the file with the build timestamp).
 3. Check:
 
    ```bash
    rauc info --keyring=keys/rauc/ca.cert.pem \
-       build/deploy/images/verdin-imx8mm/gateway-os-bundle-verdin-imx8mm.raucb
+       build/deploy/images/raspberrypi4-64/gateway-os-bundle-raspberrypi4-64.raucb
    ```
 
    (`rauc` from the build: `build/tmp/sysroots-components/x86_64/rauc-native/usr/bin/rauc`)
@@ -71,7 +72,7 @@ boot script `recipes-bsp/u-boot/u-boot-distro-boot/boot.cmd.in`.
 | --- | --- |
 | Format | `verity` (dm-verity, needed for streaming, checked block by block) |
 | Adaptive | `block-hash-index`: when streaming, the gateway only downloads the 4 KiB blocks it does not already have in one of its slots (hash index per slot under `/data/rauc`). The first update into a slot downloads everything, later ones mostly the changed files |
-| Compatible | `iot-gateway-<GATEWAY_BOARD>`: a Dahlia bundle is rejected by a mainboard gateway and vice versa |
+| Compatible | `iot-gateway-cm4-<GATEWAY_BOARD>` (`GATEWAY_RAUC_COMPATIBLE`): a CM4 IO Board bundle is rejected by a mainboard gateway and vice versa, rev 1.x bundles (`iot-gateway-<board>`, Verdin) by every CM4 gateway |
 | Content | ext4 image of `gateway-os-image` (`rootfs` slot class) |
 | Signature | `RAUC_KEY_FILE` / `RAUC_CERT_FILE` (default `os/keys/rauc/development-1.*`, public debug key) |
 
@@ -86,15 +87,15 @@ the gateway. Any server with HTTP range requests works (nginx, Apache,
 `python3 -m http.server` does **not** support ranges).
 
 ```bash
-# web server, e.g. the Raspberry Pi of the Easy Installer feed
-scp build/deploy/images/verdin-imx8mm/gateway-os-bundle-verdin-imx8mm.raucb \
+# web server, e.g. the flashing station (scripts/raspberry-pi/setup-flash-station.sh)
+scp build/deploy/images/raspberrypi4-64/gateway-os-bundle-raspberrypi4-64.raucb \
     <user>@<server>:/var/www/html/bundles/
 
 # gateway
-rauc install http://<server>/bundles/gateway-os-bundle-verdin-imx8mm.raucb
+rauc install http://<server>/bundles/gateway-os-bundle-raspberrypi4-64.raucb
 ```
 
-Dahlia setup with the Raspberry Pi: `http://192.168.0.1/bundles/...`
+CM4 IO Board setup with the flashing station: `http://192.168.0.1/bundles/...`
 (gateway Ethernet `192.168.0.2`) or the Pi's LAN/Wi-Fi address.
 
 ### b) Local file
@@ -102,8 +103,8 @@ Dahlia setup with the Raspberry Pi: `http://192.168.0.1/bundles/...`
 Needs free space for the whole bundle (~800 MB) on `/data`:
 
 ```bash
-scp build/deploy/images/verdin-imx8mm/gateway-os-bundle-verdin-imx8mm.raucb root@<gateway>:/data/
-ssh root@<gateway> 'rauc install /data/gateway-os-bundle-verdin-imx8mm.raucb && rm /data/gateway-os-bundle-verdin-imx8mm.raucb'
+scp build/deploy/images/raspberrypi4-64/gateway-os-bundle-raspberrypi4-64.raucb root@<gateway>:/data/
+ssh root@<gateway> 'rauc install /data/gateway-os-bundle-raspberrypi4-64.raucb && rm /data/gateway-os-bundle-raspberrypi4-64.raucb'
 ```
 
 `rauc install` prints the progress and ends with
@@ -162,13 +163,13 @@ system that has worked. Log: `journalctl -u gateway-health-check`.
 ## 4. Updates from Home Assistant
 
 With `GATEWAY_UPDATE_SERVER` (base URL of the update server, e.g.
-`http://192.168.0.1` for the Raspberry Pi feed server) `gateway-telemetry` uses
+`http://192.168.0.1` for the flashing station) `gateway-telemetry` uses
 the bundle `<server>/bundles/gateway-os-bundle-<MACHINE>.raucb` and adds the update entity **GatewayOS** to the
 "IoT-Gateway" device:
 
 - **Installed version:** bundle version and build of the booted slot
-  (`rauc status --detailed`), e.g. `1.0.0 (20261114194300)`; a slot written by
-  the Easy Installer shows `/etc/os-release`.
+  (`rauc status --detailed`), e.g. `2.0.0 (20261114194300)`; a slot written by
+  `flash-cm4` shows `/etc/os-release`.
 - **Latest version:** `rauc info <URL>` at start and every
   `GATEWAY_UPDATE_CHECK_INTERVAL` seconds (default 3600). Reads only the
   manifest, no download. Same bundle hash as the booted slot = up to date.
@@ -186,7 +187,7 @@ file name), Home Assistant shows it within the check interval.
 
 **Automatic:** a failed health check marks the new slot bad and reboots
 into the previous one right away. A slot that does not even get there
-(kernel panic, hang → watchdog reset after 30 s, boot loop) loses one attempt
+(kernel panic, hang → watchdog reset after 15 s, boot loop) loses one attempt
 per boot; after 3 failed attempts U-Boot skips it and boots the previous slot
 again.
 `rauc status` then shows the new slot with attempts used up, the gateway runs
@@ -254,7 +255,7 @@ the field need their own keys outside git (`GATEWAY_KEYS_DIR`).
 
 - The gateway accepts every bundle signed by a certificate of this CA. With
   own keys: losing the CA key and the signing key means no more OTA updates,
-  only the Easy Installer. Back them up offline.
+  only a new flash on the CM4 IO Board. Back them up offline.
 - New signing key (e.g. per person or CI), issued by the same CA, gateways
   need no change:
 
@@ -276,10 +277,13 @@ the field need their own keys outside git (`GATEWAY_KEYS_DIR`).
 
 ## 8. Limits
 
-- U-Boot, its environment and the boot script are not part of the bundle.
-  Changes there (e.g. `boot.cmd.in`, `imx-boot`) need the Easy Installer.
-- Changes of the partition layout (`GATEWAY_ROOTFS_SLOT_SIZE`) need the Easy
-  Installer, `DATA` is formatted then (backup/restore, README "Backup").
+- `BOOT` (firmware, `config.txt`, U-Boot, boot script) and the bootloader
+  EEPROM are not part of the bundle. Changes there (e.g. `boot.cmd.in`,
+  `boot.conf`, a new firmware of `meta-raspberrypi`) need a new flash with
+  `flash-cm4`. The kernel and the devicetree come from the slot and are
+  updated.
+- Changes of the partition layout (`GATEWAY_ROOTFS_SLOT_SIZE`) need a new
+  flash, `DATA` is formatted then (backup/restore, README "Backup").
 - The rootfs must fit into a slot (`GATEWAY_ROOTFS_SLOT_SIZE`, the build fails
   above 80 %). RAUC grows the ext4 file system to the slot size after writing
   (`resize=true`).
@@ -296,6 +300,6 @@ the field need their own keys outside git (`GATEWAY_KEYS_DIR`).
 | `signature verification failed` / `unable to get local issuer certificate` | bundle signed with a key of another CA, or keyring on the gateway replaced |
 | `Failed mounting bundle: ... verity` / `squashfs` | kernel without `rauc.cfg` options (dm-verity, squashfs, loop) |
 | streaming: `Failed to start nbd` / HTTP errors | server without range requests, or not reachable from the gateway |
-| `fw_setenv`/`Failed to set bootloader` | `/etc/fw_env.config` must point to `/dev/mmcblk0boot0 -0x2200 0x2000` |
+| `fw_setenv`/`Failed to set bootloader` | `/etc/fw_env.config` must point to `/boot/firmware/uboot.env 0x0000 0x4000` and `BOOT` must be mounted (`/boot/firmware`, fstab) |
 | gateway always back on the old slot after an update | new slot did not reach `rauc-mark-good`: serial console (U-Boot prints the selected slot, preinit its mounts), `journalctl -b -1` is not available (journal in RAM) |
 | update does not change a config file | file has a copy in `/data/overlay-*/upper`, see "Persistent data" |

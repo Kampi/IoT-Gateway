@@ -28,6 +28,28 @@ fi
 mount -t proc proc /proc
 mount -t sysfs sysfs /sys
 
+# First boot after the flash: the wic image has a small DATA partition (last
+# partition), grow it and its file system to the end of the eMMC. Runs again
+# only if there is free space behind DATA (more than 64 MiB).
+part=$(basename {OVERLAYFS_ETC_DEVICE})
+if [ -r /sys/class/block/$part/partition ]; then
+    disk=$(basename "$(readlink -f /sys/class/block/$part/..)")
+    num=$(cat /sys/class/block/$part/partition)
+    start=$(cat /sys/class/block/$part/start)
+    size=$(cat /sys/class/block/$part/size)
+    total=$(cat /sys/class/block/$disk/size)
+    if [ $((total - start - size)) -gt 131072 ]; then
+        echo "PREINIT: Growing {OVERLAYFS_ETC_DEVICE} to the end of /dev/$disk"
+        if echo ", +" | sfdisk --no-reread --no-tell-kernel -N "$num" "/dev/$disk" && \
+           partx -u -n "$num" "/dev/$disk"; then
+            e2fsck -fy {OVERLAYFS_ETC_DEVICE}
+            resize2fs {OVERLAYFS_ETC_DEVICE} || echo "PREINIT: resize2fs failed!"
+        else
+            echo "PREINIT: Growing the partition failed!"
+        fi
+    fi
+fi
+
 if mount -n -t {OVERLAYFS_ETC_FSTYPE} \
     -o {OVERLAYFS_ETC_MOUNT_OPTIONS} \
     {OVERLAYFS_ETC_DEVICE} {OVERLAYFS_ETC_MOUNT_POINT}

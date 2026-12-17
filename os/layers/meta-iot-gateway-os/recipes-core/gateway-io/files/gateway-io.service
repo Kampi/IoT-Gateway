@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Daniel Kampert
 
 [Unit]
-Description=GPIO header and CAN bus to MQTT / Home Assistant
+Description=GPIO header to MQTT / Home Assistant
 After=network-online.target gateway-telemetry.service
 Wants=network-online.target
 

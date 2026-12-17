@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+[Unit]
+Description=Release the %i module from reset
+# Pulled in by the module's own service (Requires=module-reset@<name>.service),
+# LoRa and ESP32-C3 at boot (gateway-module-reset_1.0.bb). Stopping this unit
+# stops the module's service too and releases the lines: the external
+# pull-ups on the module side then let the module run (unused). Only
+# "module-reset hold" keeps a module in reset.
+StopWhenUnneeded=yes
+
+[Service]
+Type=simple
+# Reset pulse, then reset (and boot) high for a normal boot, see
+# /etc/default/module-reset for the lines of each module
+ExecStart=/usr/libexec/gateway-os/module-reset run %i
+Restart=on-failure
+RestartSec=5s

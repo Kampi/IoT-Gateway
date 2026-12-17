@@ -14,7 +14,7 @@
 # the next boot) brings the gateway back to exactly this state - also on a
 # replacement gateway.
 #
-# Archive: <GATEWAY_ID>-<timestamp>.tar.gz, e.g. iot-gateway-07219303-20261113-000030.tar.gz
+# Archive: <GATEWAY_ID>-<timestamp>.tar.gz, e.g. iot-gateway-a1b2c3d4-20261113-000030.tar.gz
 set -e
 
 CONF=/etc/default/gateway-backup

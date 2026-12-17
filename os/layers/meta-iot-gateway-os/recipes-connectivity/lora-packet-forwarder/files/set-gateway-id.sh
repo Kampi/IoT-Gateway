@@ -7,7 +7,7 @@
 # gateway EUI-64 derived from the Ethernet MAC address.
 # EUI-64 format: first 3 MAC bytes + FFFE + last 3 MAC bytes.
 
-IFACE="end0"
+IFACE="eth0"
 TEMPLATE="/opt/lora-packet-forwarder/config/global_conf.json"
 RUNDIR="/run/lora-packet-forwarder"
 CONFIG="${RUNDIR}/global_conf.json"
