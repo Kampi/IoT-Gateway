@@ -201,7 +201,7 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `POWER_MODULE_SERVICES` | `zigbee2mqtt.service otbr-agent.service wmbusmeters.service` | Services of the radio modules, stopped on battery and started again when mains returns in time | `gateway-power-monitor_1.0.bb` |
 | `GATEWAY_RS485_PRODUCT` | `IoT-Gateway RS485` | USB product string written to the EEPROM of the FT230X (RS485 port), matched by the udev rule for /dev/rs485 | `gateway-rs485_1.0.bb` |
 | `GATEWAY_RS485_MANUFACTURER` | `Kampis Elektroecke` | USB manufacturer string written to the EEPROM of the FT230X (RS485 port) | `gateway-rs485_1.0.bb` |
-| `GATEWAY_RS485_USB_PATH` | `1-1.3` | sysfs name of the USB device of the RS485 FT230X (empty = never program an EEPROM) | `gateway-rs485_1.0.bb` |
+| `GATEWAY_RS485_USB_PATH` | `1-1.1` | sysfs name of the USB device of the RS485 FT230X (empty = never program an EEPROM) | `gateway-rs485_1.0.bb` |
 | `TELEMETRY_MQTT_HOST` | `localhost` | MQTT broker host for the gateway telemetry (Home Assistant device "IoT-Gateway") | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_DEVICE_NAME` | `IoT-Gateway` | Name of the gateway device in Home Assistant (CPU, memory, disk, battery, uptime) | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_LORA_DEVICE_NAME` | `IoT-Gateway (LoRa)` | Name of the LoRa gateway device in Home Assistant, parent of all LoRa sensors | `gateway-telemetry_1.0.bb` |
@@ -233,11 +233,11 @@ default ones.
 | Hardware | IoT-Gateway PCB rev 2.0.0 (`gateway/`) | Raspberry Pi CM4 IO Board + dev kits / USB sticks |
 | Module reset/boot GPIOs | `module-reset@<module>.service` releases LoRa, ESP32-C3, Zigbee, Thread and wM-Bus from reset ([Module reset](#module-reset)) | no-op unit (dev kits and USB sticks have their own reset) |
 | `eth0` (Ethernet) | DHCP plus static `192.168.0.2/24` | static `192.168.0.2/24` only, point-to-point link to the build host or flashing station, no default route |
-| LoRa | RAK5146 USB concentrator (`0483:5740`) on hub port 1, `/dev/lora`, reset `lora-reset` | RAK5146 USB concentrator on a USB port of the IO Board |
+| LoRa | RAK5146 USB concentrator (`0483:5740`) on hub port 3, `/dev/lora`, reset `lora-reset` | RAK5146 USB concentrator on a USB port of the IO Board |
 | Zigbee | CC2652P module on UART4, `/dev/zigbee` | USB stick, `/dev/zigbee` by VID/PID (`ZIGBEE2MQTT_USB_VID`/`_PID`, default `10c4:ea60`). `zigbee2mqtt` starts when it is plugged in, skipped without it |
 | Thread RCP | Fanstel BT40 (nRF5340) on UART2, `/dev/thread` | nRF5340-DK on UART2 (40-pin header pin 27 TxD / 28 RxD), `/dev/thread` |
 | wM-Bus | iM871A on UART5, `/dev/wmbus` | none, wmbusmeters disabled |
-| RS485 | FT230XQ on hub port 3, `/dev/rs485` | none |
+| RS485 | FT230XQ on hub port 1, `/dev/rs485` | none |
 | Power monitor, power source, GPIO header | yes | none (no power muxes, no expander) |
 | Debug console | mini UART (`ttyS0`, GPIO14/15), header X901 | mini UART (`ttyS0`), 40-pin header pins 8/10 |
 
@@ -353,8 +353,8 @@ low keeps a module in reset.
 
 | Module | Reset | Boot (bootloader) | Unit | Pulled in by |
 | --- | --- | --- | --- | --- |
-| LoRa (RAK5146, USB hub port 1) | GPIO25 `lora-reset` | – | `module-reset@lora` | `multi-user.target` at boot; `lora-packet-forwarder` starts when the concentrator enumerates (udev) |
-| ESP32-C3 (USB hub port 2) | GPIO16 `esp-enable` | – | `module-reset@esp` | `multi-user.target` at boot |
+| LoRa (RAK5146, USB hub port 3) | GPIO25 `lora-reset` | – | `module-reset@lora` | `multi-user.target` at boot; `lora-packet-forwarder` starts when the concentrator enumerates (udev) |
+| ESP32-C3 (USB hub port 4) | GPIO16 `esp-enable` | – | `module-reset@esp` | `multi-user.target` at boot |
 | Zigbee (CC2652P) | GPIO19 `zigbee-reset` | GPIO24 `zigbee-boot` (BSL) | `module-reset@zigbee` | `zigbee2mqtt.service` (`Requires=`) |
 | Thread (nRF5340, Fanstel BT40) | GPIO5 `thread-reset` | GPIO6 `thread-boot` (MCUboot serial recovery) | `module-reset@thread` | `otbr-agent.service` (drop-in `10-module-reset.conf`) |
 | wM-Bus (iM871A) | GPIO11 `wmbus-reset` | – | `module-reset@wmbus` | `wmbusmeters.service` (`Requires=`) |
@@ -433,7 +433,7 @@ the same devicetree and shows the same revision.
 
 ### RS485
 
-FT230XQ (IC1403, USB hub port 3) with a THVD1400 transceiver (issue #38).
+FT230XQ (IC1403, USB hub port 1) with a THVD1400 transceiver (issue #38).
 `CBUS0` of the FT230X drives `DE` / `~RE`: it must be `TXDEN` in the EEPROM
 of the FT230X, then the driver is switched in hardware for exactly the frame
 and `ftdi_sio` needs no RS485 settings.
@@ -441,7 +441,7 @@ and `ftdi_sio` needs no RS485 settings.
 `gateway-rs485`:
 
 - `rs485-provision@<usb device>.service`, started by udev when the FT230X
-  on `GATEWAY_RS485_USB_PATH` (default `1-1.3`) appears: reads the EEPROM
+  on `GATEWAY_RS485_USB_PATH` (default `1-1.1`) appears: reads the EEPROM
   back with `ftdi_eeprom` (libftdi) and only writes it when `CBUS0` or the
   product string differ (limited MTP write cycles): `CBUS0 = TXDEN`,
   `CBUS1..3 = TRISTATE`, manufacturer / product `IoT-Gateway RS485`
