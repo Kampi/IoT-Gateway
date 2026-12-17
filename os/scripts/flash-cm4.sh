@@ -93,7 +93,8 @@ if [ "${WITH_EEPROM}" -eq 1 ]; then
     log "Bootloader EEPROM: ${SCRIPT_DIR}/cm4/boot.conf"
     [ -d "${USBBOOT_DIR}/recovery" ] && [ -d "${USBBOOT_DIR}/tools" ] || \
         die "${USBBOOT_DIR} has no recovery/ and tools/ (usbboot checkout, USBBOOT_DIR)"
-    cp -r "${USBBOOT_DIR}/recovery" "${TMP}/recovery"
+    # -L: recovery/ links to ../firmware/2711/ (usbboot, Debian rpiboot)
+    cp -rL "${USBBOOT_DIR}/recovery" "${TMP}/recovery"
     ln -s "${USBBOOT_DIR}/tools" "${TMP}/tools"
     cp "${SCRIPT_DIR}/cm4/boot.conf" "${TMP}/recovery/boot.conf"
     # Reboot after the EEPROM is written: with nRPIBOOT still fitted the CM4
@@ -128,8 +129,14 @@ fi
 
 size=$(lsblk -dnbo SIZE "${DEVICE}")
 log "Target ${DEVICE}: $(lsblk -dno VENDOR,MODEL "${DEVICE}" | xargs) $((size / 1000000000)) GB"
-# 2 rootfs slots + BOOT + DATA: 8 GB eMMC is too small (README)
-[ "${size}" -ge 12000000000 ] || die "${DEVICE} is smaller than 12 GB, a CM4 with 16 or 32 GB eMMC is needed"
+# The image (BOOT + 2 rootfs slots + DATA) must fit; minimum is a CM4 with
+# 8 GB eMMC (README). Size from the bmap, else at least 7 GB.
+need=7000000000
+if [ -f "${BMAP}" ]; then
+    need=$(sed -n 's|.*<ImageSize> *\([0-9]*\) *</ImageSize>.*|\1|p' "${BMAP}")
+    [ -n "${need}" ] || need=7000000000
+fi
+[ "${size}" -ge "${need}" ] || die "${DEVICE} ($((size / 1000000)) MB) is smaller than the image ($((need / 1000000)) MB), a CM4 with at least 8 GB eMMC is needed"
 if [ "${ASSUME_YES}" -ne 1 ]; then
     read -r -p "Write $(basename "${IMAGE}") to ${DEVICE}? All data on it is lost [y/N] " answer
     [ "${answer}" = "y" ] || exit 1

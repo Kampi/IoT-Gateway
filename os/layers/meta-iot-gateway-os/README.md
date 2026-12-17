@@ -19,9 +19,10 @@ Rev 1.x boards with the Toradex Verdin iMX8MM stay on GatewayOS 1.x (branch
 - **Image:** `gateway-os-image` (`recipes-core/images/gateway-os-image.bb`)
 
 **CM4 variant:** with wireless (Wi-Fi/BT for the LAN uplink, Theengs and the
-captive portal) and at least 16 GB eMMC (two 4 GiB rootfs slots plus DATA, 8
-GB is too small). RAM: the services need about 500-700 MB (estimate), 1 GB
-works with little headroom, 2 GB is recommended (e.g. CM4102016 / CM4102032).
+captive portal) and at least 8 GB eMMC (two 2 GiB rootfs slots plus DATA,
+`GATEWAY_ROOTFS_SLOT_SIZE`). RAM: the services need about 500-700 MB
+(estimate), 1 GB works with little headroom, 2 GB is recommended (e.g.
+CM4102008 / CM4102016).
 
 ---
 
@@ -153,7 +154,7 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | --- | --- | --- | --- |
 | `GATEWAY_BOARD` | `mainboard` | Target hardware: "mainboard" (IoT-Gateway PCB rev 2.0.0 with the CM4, see gateway/) or "cm4io" (CM4 on the Raspberry Pi CM4 IO Board as dev setup, nRF5340-DK as Thread RCP on UART2) | `gateway-os.conf` |
 | `GATEWAY_KEYS_DIR` | `${TOPDIR}/../keys` | Folder with the signing keys (rauc/, nrf5340/), default: public debug keys in os/keys | `gateway-os.conf` |
-| `GATEWAY_ROOTFS_SLOT_SIZE` | `4096` | Size of each of the two rootfs slots in MiB (A/B updates with RAUC) | `gateway-os.conf` |
+| `GATEWAY_ROOTFS_SLOT_SIZE` | `2048` | Size of each of the two rootfs slots in MiB (A/B updates with RAUC) | `gateway-os.conf` |
 | `OTBR_BORDER_AGENT_PORT` | `31191` | UDP port of the Thread Border Agent (MeshCoP commissioning), opened by gateway-firewall | `gateway-os.conf` |
 | `OTBR_TREL_PORT` | `31192` | UDP port of TREL (Thread over the infrastructure link), opened by gateway-firewall | `gateway-os.conf` |
 | `CC2652P_BSL_DEVICE` | `/dev/zigbee` | Serial device of the CC2652P for flash-cc2652p (ROM bootloader) | `cc2652p-firmware_20250321.bb` |
@@ -269,7 +270,16 @@ rootfs slot.
   (watchdog, NVMe), `no-can.cfg` (CAN removed).
 - **Firmware:** `linux-firmware-rpidistro-bcm43455`,
   `bluez-firmware-rpidistro-bcm4345c0-hcd` (`synaptics-killswitch` license
-  accepted in the distro).
+  accepted in the distro). `brcmfmac` loads
+  `brcm/brcmfmac43455-sdio.<first devicetree compatible>.bin`: for
+  `kampis-elektroecke,iot-gateway-cm4` the bbappend
+  `recipes-kernel/linux-firmware-rpidistro/` adds links to the files of
+  `raspberrypi,4-compute-module` (`GATEWAY_DT_COMPATIBLE`). Without them there
+  is no `wlan0`.
+- **Bluetooth:** kernel serdev driver (`hci_uart_bcm`) only.
+  `recipes-connectivity/bluez5/bluez5_%.bbappend` removes `pi-bluetooth`
+  (`hciuart.service`), which meta-raspberrypi adds to `bluez5`: it would open
+  the same UART again and fail.
 - **Bootloader EEPROM:** `os/scripts/cm4/boot.conf`, written by `flash-cm4`.
   `rpi-eeprom` is installed for `rpi-eeprom-config` (read only; the EEPROM is
   not updated in the field).
@@ -295,11 +305,11 @@ services only use the `gpio-line-names` labels (libgpiod 2: `gpioget
 | 18 | ~Battery-Charge | `battery-charge` | in, pull-up (0 = charging) |
 | 19 / 24 | Zigbee.Reset / Zigbee.Boot | `zigbee-reset` / `zigbee-boot` | out, external pull-up |
 | 20 | Battery-Wake | `battery-wake` | out, external pull-down, 100 ms pulse at start |
-| 21 | Input-Status | `input-status` | in, pull-up (1 = PoE) |
+| 21 | Input-Status | `input-status` | in, pull-up (1 = DC jack, 0 = PoE) |
 | 23 | ~Battery-Alert | `battery-alert` | in, pull-up |
 | 25 | Battery-Charge-Enable (~EN of the BQ25300) | `battery-charge-enable` | out, external pull-down (charging) |
 | 26 | SSD-Power-Enable | `ssd-power-enable` | out, held high by the kernel (gpio-hog) |
-| 30 - 33 | Bluetooth (on the module) | `uart0` | |
+| 30 - 33 | Bluetooth (on the module): CTS0, RTS0, TxD0, RxD0 | `uart0` | ALT3, pinmux in the devicetree (`gateway_uart0_bt_pins`) |
 | 44 / 45 | I2C SDA0 / SCL0 | `i2c0if` → `/dev/i2c-0` | |
 
 I2C (`/dev/i2c-0`, 100 kHz, GPIO44/45 directly on `i2c0if`: the `i2c0mux`
@@ -388,7 +398,7 @@ ADS1015 driver is built as module); empty channel (default) = off.
 
 | Mux | IN1 / IN2 | Line | Level |
 | --- | --- | --- | --- |
-| IC601 | DC jack / PoE | GPIO21 `input-status` | **0 = DC, 1 = PoE** |
+| IC601 | DC jack / PoE | GPIO21 `input-status` | **1 = DC, 0 = PoE** (not inverted) |
 | IC704 | mains (LM62460 buck) / battery (ADP1614 boost) | GPIO7 `powermux-status` | **0 = mains, 1 = battery** (`POWER_BATTERY_LEVEL`) |
 
 Home Assistant sensor "Power Source": `DC` / `PoE` / `Battery`
@@ -517,9 +527,10 @@ otherwise the next update needs JTAG.
 
 ### Bluetooth LE
 
-- **Hardware:** CYW43455 of the CM4, Bluetooth on UART0 (`hci_uart` over
-  serdev, `hci0`, BD address from the firmware devicetree, copied by the boot
-  script)
+- **Hardware:** CYW43455 of the CM4, Bluetooth on UART0 with RTS/CTS
+  (GPIO30-33, `hci_uart_bcm` over serdev, `hci0`, BD address from the
+  firmware devicetree, copied by the boot script). No `pi-bluetooth` /
+  `hciuart`
 - **Service:** `theengs-gateway` 1.8.0 (Theengs Decoder 2.5.0) decodes BLE
   sensor advertisements, MQTT topics `home/TheengsGateway/BTtoMQTT/<MAC>`
 - **Home Assistant:** every sensor is a device of its own under
@@ -601,7 +612,8 @@ No broker on the gateway: all services are clients of an external broker
 (`*_MQTT_SERVER` / `*_MQTT_HOST`, see [Configuration Variables](#configuration-variables)).
 `mosquitto-clients` (`mosquitto_pub`) is installed for wmbusmeters and tests.
 `gateway-telemetry` publishes gateway status, service states and restart
-buttons to Home Assistant via MQTT discovery:
+buttons to Home Assistant via MQTT discovery. Without a network (Wi-Fi not
+set up yet) it keeps retrying the broker (5 to 60 s) instead of exiting:
 
 | Home Assistant | Content |
 | --- | --- |
@@ -709,7 +721,10 @@ from the OTP of the CM4 (U-Boot).
 `wifi-captive-portal` opens the access point `Gateway-Setup` with a captive
 portal to choose a network. The CYW43455 has no AP interface of its own:
 `wifi-setup` adds `uap0` to `wlan0` (`iw dev wlan0 interface add uap0 type
-__ap`, locally administered MAC) and removes it again afterwards. **Direct Ethernet:** give the PC an address in
+__ap`, locally administered MAC) and removes it again afterwards. The
+portal's DNS answers every name with `192.168.4.1`, so once connected
+`wifi-setup` restarts `systemd-timesyncd` if the clock is not synchronized
+(it may have resolved its NTP servers while the portal ran). **Direct Ethernet:** give the PC an address in
 `192.168.0.0/24` and connect to `192.168.0.2`.
 
 **Wi-Fi power save** is off for all connections (`wifi.powersave=2` in
@@ -783,8 +798,11 @@ both. Layout (`wic/gateway-os-cm4.wks.in`, fixed partition numbers: RAUC
 slot partition. The firmware devicetree (`${fdt_addr}`) is only used for
 values the firmware fills in: its `bootargs` (memory, MAC, serial), the
 Bluetooth address and the serial number (`serial-number`, from `serial#`)
-are copied into the slot devicetree before `booti`. These fixups need a
-check on the hardware.
+are copied into the slot devicetree before `booti`. Everything else the
+firmware would change in its own devicetree is not applied to the slot
+devicetree, e.g. the Bluetooth pins GPIO30-33: `iot-gateway-cm4.dts` sets
+them itself. Checked on a CM4 IO Board (2026-12-17): serial number
+(`gateway-id`), MAC of `eth0`.
 
 - **Persistent data:** `/sbin/preinit` (kernel argument `init=/sbin/preinit`,
   template `recipes-core/images/files/gateway-preinit.sh.in`) mounts `DATA`
@@ -806,7 +824,9 @@ check on the hardware.
   [Watchdog](#watchdog)) and counts as a failed attempt.
 - **Health check:** on the first boot of a new bundle
   `gateway-health-check` waits for the important services before the slot is
-  marked good, otherwise it rolls back to the previous slot right away.
+  marked good, otherwise it rolls back to the previous slot right away. The
+  factory image of `flash-cm4` passes without waiting (docs/ota-rauc.md,
+  "Health check").
 - **From Home Assistant:** update entity "GatewayOS" with installed/latest
   version and install button (`GATEWAY_UPDATE_SERVER`).
 - **Update process:** building, signing, installing (streaming over HTTP,

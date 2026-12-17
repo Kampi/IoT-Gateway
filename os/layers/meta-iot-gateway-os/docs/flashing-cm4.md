@@ -57,7 +57,8 @@ https://github.com/raspberrypi/usbboot && make -C usbboot`), install
 
 1. CM4 on the IO Board, jumper **`nRPIBOOT` (J2)** fitted, USB slave port
    **J11** (micro USB) to the host, IO Board powered.
-2. Run
+2. Run (needs `rpiboot` and `bmap-tools`; with the Debian package `rpiboot`
+   use `USBBOOT_DIR=/usr/share/rpiboot`)
 
    ```bash
    flash-cm4 --image /var/www/html/images/gateway-os-image-raspberrypi4-64.rootfs.wic.bz2
@@ -71,11 +72,15 @@ https://github.com/raspberrypi/usbboot && make -C usbboot`), install
       (`recovery_reboot=1`: the CM4 reboots into USB boot mode afterwards),
    2. loads `mass-storage-gadget64` with `rpiboot`: the eMMC appears as a new
       USB drive (detected automatically, or `--device /dev/sdX`),
-   3. refuses devices below 12 GB (8 GB eMMC is too small), asks before
+   3. refuses devices smaller than the image (`ImageSize` of the `.bmap`,
+      minimum is a CM4 with 8 GB eMMC), asks before
       writing (`--yes` skips the question), writes the image with
       `bmaptool copy`.
 3. Remove the jumper and fit the CM4 into the gateway. The first boot grows
-   `DATA` to the rest of the eMMC and creates the overlays.
+   `DATA` to the rest of the eMMC and creates the overlays. CM4 IO Board dev
+   setup (`cm4io`): unplug the USB cable from J11 as well, otherwise the USB
+   hub of the IO Board stays off and the USB-A ports (LoRa, Zigbee stick)
+   show no devices.
 
 Options: `--no-eeprom` (image only, e.g. a second flash), `--eeprom-only`.
 Environment: `USBBOOT_DIR`, `RPIBOOT`, `MACHINE`, `IMAGE`, `DEVICE`.
@@ -101,6 +106,7 @@ are signed in any case (ota-rauc.md, "Keys").
 | --- | --- |
 | `rpiboot` waits forever (`Waiting for BCM2835/6/7/2711/2712...`) | `nRPIBOOT` jumper not fitted, cable on the wrong port (J11 is the USB slave port) or a charge-only cable. Power-cycle the IO Board after fitting the jumper |
 | `eMMC of the CM4 did not show up` | `mass-storage-gadget64` missing in `USBBOOT_DIR` (old usbboot: legacy `msd/`, slow), or the drive needs more than 60 s: give `--device` |
-| `smaller than 12 GB` | CM4 with 8 GB eMMC or a Lite module (no eMMC): not supported |
+| IO Board: `lsusb` shows only the root hub, no `/dev/lora` / `/dev/zigbee` | USB cable still on J11: unplug it |
+| `smaller than the image` | Lite module (no eMMC) or `GATEWAY_ROOTFS_SLOT_SIZE` too large for the eMMC (default 2048 MiB fits 8 GB) |
 | gateway does not boot, no output on X901 | `BOOT_UART=1` in `boot.conf` shows the bootloader output on the debug console; check `BOOT_ORDER` with `rpi-eeprom-config` on a running system |
 | boots, but always the same slot after an update | U-Boot environment on `BOOT` (`uboot.env`): `fw_printenv BOOT_ORDER`, ota-rauc.md "Troubleshooting" |

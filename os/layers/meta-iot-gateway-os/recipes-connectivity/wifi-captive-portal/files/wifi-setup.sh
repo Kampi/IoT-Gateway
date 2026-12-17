@@ -114,6 +114,14 @@ start_ap_mode() {
     log "Captive portal exited — credentials saved."
 }
 
+# timesyncd may have resolved its NTP servers while the captive portal's
+# dnsmasq answered every name with the AP address: once connected, let it
+# resolve them again if the clock is still not synchronized.
+resync_time() {
+    [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" = "yes" ] && return 0
+    systemctl try-restart systemd-timesyncd.service 2>/dev/null || true
+}
+
 check_sta_iface
 
 # Scan first, before the AP interface exists
@@ -125,6 +133,7 @@ scan_networks
 active_con="$(nmcli -t -f GENERAL.CONNECTION dev show "$STA_IFACE" 2>/dev/null | cut -d: -f2-)"
 if [ -n "$active_con" ] && [ "$active_con" != "--" ]; then
     log "Already connected via profile '$active_con'."
+    resync_time
     while nmcli -t -f GENERAL.STATE dev show "$STA_IFACE" 2>/dev/null \
             | grep -q "100 (connected)"; do
         sleep 15
@@ -139,6 +148,7 @@ if [ -n "$saved_con" ]; then
     log "Saved WiFi profile '$saved_con' found, connecting via NM..."
     if nmcli con up "$saved_con" 2>/dev/null; then
         log "WiFi connected."
+        resync_time
         while nmcli -t -f GENERAL.STATE dev show "$STA_IFACE" 2>/dev/null \
                 | grep -q "100 (connected)"; do
             sleep 15
