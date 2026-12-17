@@ -16,6 +16,10 @@ slot is only marked good when this check succeeds.
   missing peripheral or a broker outage therefore never causes a rollback of
   a system that has worked before.
 - Never rolls back when the other slot is not "good" (no boot loop).
+- The factory image written by flash-cm4 (no bundle installed in the slot)
+  passes without waiting: both slots hold the same image, so there is nothing
+  to roll back to, and a new gateway has no Wi-Fi / MQTT yet (captive portal),
+  so the units could not become active anyway.
 """
 
 import json
@@ -84,6 +88,14 @@ def required_units():
     return result
 
 
+def write_marker(marker, key):
+    """Record that the system in this slot passed (or needs no) health check."""
+    os.makedirs(STATE_DIR, exist_ok=True)
+    with open(marker + ".tmp", "w") as f:
+        f.write(key + "\n")
+    os.replace(marker + ".tmp", marker)
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout)
 
@@ -110,6 +122,11 @@ def main():
     except OSError:
         pass
 
+    if not bundle.get("hash"):
+        log.info("Slot %s holds the factory image (no bundle), nothing to roll back to", booted)
+        write_marker(marker, key)
+        return 0
+
     units = required_units()
     log.info("New system in slot %s (bundle %s %s), waiting up to %d s for: %s",
              booted, bundle.get("version", "?"), key[:12], TIMEOUT, " ".join(units))
@@ -118,10 +135,7 @@ def main():
         states = {unit: unit_state(unit) for unit in units}
         missing = [u for u, s in states.items() if s != "active"]
         if not missing:
-            os.makedirs(STATE_DIR, exist_ok=True)
-            with open(marker + ".tmp", "w") as f:
-                f.write(key + "\n")
-            os.replace(marker + ".tmp", marker)
+            write_marker(marker, key)
             log.info("Health check passed, slot %s will be marked good", booted)
             return 0
         if time.monotonic() > deadline:

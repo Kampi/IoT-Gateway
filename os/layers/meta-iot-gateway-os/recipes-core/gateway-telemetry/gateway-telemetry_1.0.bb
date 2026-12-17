@@ -43,7 +43,7 @@ TELEMETRY_HARDWARE_VERSION_LINES ?= "version-bit0 version-bit1 version-bit2 vers
 
 # Supply source sensor "Power Source" (DC / PoE / Battery): status lines of
 # the TPS2121 power muxes, GPIO7 powermux-status (1 = battery) and GPIO21
-# input-status (1 = PoE). CM4 IO Board: not wired, no sensor.
+# input-status (1 = DC jack, 0 = PoE, not inverted). CM4 IO Board: not wired, no sensor.
 TELEMETRY_POWER_SOURCE_LINES ?= "powermux-status input-status"
 TELEMETRY_POWER_SOURCE_LINES:board-cm4io = ""
 

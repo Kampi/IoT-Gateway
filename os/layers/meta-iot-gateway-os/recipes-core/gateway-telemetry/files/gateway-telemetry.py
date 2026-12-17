@@ -330,17 +330,18 @@ def gpio_values(lines):
 
 def read_supply_source():
     """Mainboard supply: TPS2121 IC704 (mains / battery, POWER_SOURCE_LINES
-    first line, 1 = battery) and IC601 (DC jack / PoE, second line, 1 = PoE)."""
+    first line, 1 = battery) and IC601 (DC jack / PoE, second line, 1 = DC
+    jack, not inverted)."""
     lines = os.environ.get("POWER_SOURCE_LINES", "").split()
     if len(lines) != 2:
         return None
     try:
-        battery, poe = gpio_values(lines)
+        battery, dc_jack = gpio_values(lines)
     except (OSError, ValueError, subprocess.SubprocessError):
         return None
     if battery:
         return "Battery"
-    return "PoE" if poe else "DC"
+    return "DC" if dc_jack else "PoE"
 
 
 def find_iio(name):
@@ -505,6 +506,10 @@ class GatewayTelemetry:
         self.client.on_connect = self.on_connect
         self.client.on_disconnect = self.on_disconnect
         self.client.on_message = self.on_message
+        # Without network at boot (Wi-Fi not set up yet) the loop thread keeps
+        # retrying instead of the service exiting; stale states are dropped.
+        self.client.reconnect_delay_set(min_delay=5, max_delay=60)
+        self.client.max_queued_messages_set(20)
 
     def device_info(self):
         # Device card in Home Assistant: one line each for Firmware (GatewayOS
@@ -922,7 +927,8 @@ class GatewayTelemetry:
         self.connected_since = None
 
     def run(self):
-        self.client.connect(self.args.host, self.args.port, keepalive=self.args.timeout)
+        # connect_async: an unreachable broker is retried by loop_start()
+        self.client.connect_async(self.args.host, self.args.port, keepalive=self.args.timeout)
         self.client.loop_start()
 
         def shutdown(signum, frame):

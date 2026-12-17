@@ -158,6 +158,22 @@ other slot is not `good` (no boot loop). A verified bundle is never checked
 again, so a missing peripheral or a broker outage later cannot roll back a
 system that has worked. Log: `journalctl -u gateway-health-check`.
 
+The factory image written by `flash-cm4` (no bundle in the slot) passes
+without waiting: both slots hold the same image, and a new gateway has no
+Wi-Fi / MQTT before the captive portal, so `otbr-agent` and
+`gateway-telemetry` could not start. Before this rule the first boot of a
+freshly flashed gateway marked slot A bad and switched to B.
+
+Notes for the bench:
+
+- The default units need the Wi-Fi uplink (`otbr-agent` exits without the
+  backbone `wlan0`) and the MQTT broker (`gateway-telemetry`). A bundle
+  installed on a gateway without them is rolled back. Set
+  `HEALTH_UNITS` in `/etc/default/gateway-health-check` for such a test.
+- RAUC checks the bundle signature against the system time: a gateway
+  without NTP and without a set RTC rejects bundles with
+  `certificate is not yet valid`. Set the time first (`date -s`).
+
 ---
 
 ## 4. Updates from Home Assistant

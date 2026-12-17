@@ -32,7 +32,7 @@
  * 25         Battery-Charge-Enable          battery-charge-enable
  * 26         SSD-Power-Enable               ssd-power-enable
  * 27         board revision strap bit 3     version-bit3
- * 30 - 33    Bluetooth (on the module)      uart0
+ * 30 - 33    Bluetooth (on the module)      uart0 (CTS, RTS, TxD, RxD)
  * 44 / 45    I2C (SDA0 / SCL0, pins 82/80)  i2c0if
  *
  * I2C GPIO expander IC902 (PCF8574A, 0x39): P0 at-det, P2 esp-enable
@@ -207,6 +207,13 @@
 		brcm,function = <BCM2835_FSEL_ALT1>;
 		brcm,pull = <BCM2835_PUD_OFF>;
 	};
+
+	/* Bluetooth of the CYW43455: CTS0, RTS0, TXD0, RXD0 */
+	gateway_uart0_bt_pins: gateway_uart0_bt_pins {
+		brcm,pins = <30 31 32 33>;
+		brcm,function = <BCM2835_FSEL_ALT3>;
+		brcm,pull = <BCM2835_PUD_UP BCM2835_PUD_OFF BCM2835_PUD_OFF BCM2835_PUD_UP>;
+	};
 };
 
 /*
@@ -223,7 +230,17 @@
 	output-high;
 };
 
-/* Bluetooth: uart0 (PL011) on GPIO30-33, as in bcm2711-rpi-cm4.dts */
+/*
+ * Bluetooth: uart0 (PL011) with RTS/CTS on GPIO30-33. The firmware sets these
+ * pins only in the devicetree it boots itself; U-Boot starts the kernel with
+ * iot-gateway-cm4.dtb from the rootfs slot, so the pinmux is set here.
+ * Without CTS/RTS (GPIO30/31) the BT part does not answer ("hci0: command
+ * 0xfc18 tx timeout").
+ */
+&uart0 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&gateway_uart0_bt_pins>;
+};
 
 /* Debug console, header X901: mini UART on GPIO14/15 (/dev/ttyS0) */
 &uart1 {
