@@ -3,7 +3,7 @@
 
 SUMMARY = "RS485 port: FT230XQ EEPROM provisioning and /dev/rs485"
 DESCRIPTION = "The THVD1400 RS485 transceiver switches its driver with \
-CBUS0 of the FT230XQ USB UART (USB hub port 3), which must be configured as \
+CBUS0 of the FT230XQ USB UART (USB hub port 1), which must be configured as \
 TXDEN in the EEPROM of the FT230X. rs485-provision reads the EEPROM back \
 and only writes it if CBUS0 or the strings differ (limited MTP write \
 cycles). Runs when the FT230X appears (udev). The udev rule links the port \
@@ -25,13 +25,13 @@ GATEWAY_RS485_PRODUCT ?= "IoT-Gateway RS485"
 # @USER_CONFIG: USB manufacturer string written to the EEPROM of the FT230X (RS485 port)
 GATEWAY_RS485_MANUFACTURER ?= "Kampis Elektroecke"
 
-# Port of the FT230X on the USB hub USB2514 (port 3) behind the USB 2.0 port
+# Port of the FT230X on the USB hub USB2514 (port 1) behind the USB 2.0 port
 # of the CM4 (dwc2, bus 1): sysfs name <bus>-<hub port>.<port>. Check on the
 # hardware with "ls /sys/bus/usb/devices/" if /dev/rs485 does not appear.
 # CM4 IO Board: no RS485 port, nothing is provisioned (an FT230X adapter
 # plugged in there is never reprogrammed).
 # @USER_CONFIG: sysfs name of the USB device of the RS485 FT230X (empty = never program an EEPROM)
-GATEWAY_RS485_USB_PATH ?= "1-1.3"
+GATEWAY_RS485_USB_PATH ?= "1-1.1"
 GATEWAY_RS485_USB_PATH:board-cm4io = ""
 
 RDEPENDS:${PN} = "ftdi-eeprom gateway-id"
