@@ -12,30 +12,32 @@
  * BCM GPIO   Function                       Line name / peripheral
  *  0 /  1    Thread nRF5340 TxD / RxD       uart2
  *  2 /  3    Thread nRF5340 CTS / RTS       uart2
- *  4         LoRa-Reset                     lora-reset
+ *  4         Battery-Wake                   battery-wake
  *  5 /  6    Thread.Reset / Thread.Boot     thread-reset / thread-boot
  *  7         PowerMux-Status                powermux-status
  *  8 /  9    Zigbee CC2652P TxD / RxD       uart4
- * 10         board revision strap bit 0     version-bit0
+ * 10         Battery-Backup-Enable          battery-backup-enable
  * 11         wM-Bus.Reset                   wmbus-reset
  * 12 / 13    wM-Bus iM871A TxD / RxD        uart5
  * 14 / 15    debug console X901             uart1 (mini UART, ttyS0)
- * 16         Battery-Backup-Enable          battery-backup-enable
- * 17         board revision strap bit 1     version-bit1
- * 18         ~{Battery-Charge}              battery-charge
+ * 16         ESP-Enable                     esp-enable
+ * 17         ~{Battery-Alert}               battery-alert
+ * 18         free
  * 19         Zigbee.Reset                   zigbee-reset
- * 20         Battery-Wake                   battery-wake
+ * 20         AT-DET (PoE)                   at-det
  * 21         Input-Status                   input-status
- * 22         board revision strap bit 2     version-bit2
- * 23         ~{Battery-Alert}               battery-alert
+ * 22         Battery-Charge-Enable          battery-charge-enable
+ * 23         free
  * 24         Zigbee.Boot                    zigbee-boot
- * 25         Battery-Charge-Enable          battery-charge-enable
+ * 25         LoRa-Reset                     lora-reset
  * 26         SSD-Power-Enable               ssd-power-enable
- * 27         board revision strap bit 3     version-bit3
+ * 27         ~{Battery-Charge}              battery-charge
  * 30 - 33    Bluetooth (on the module)      uart0 (CTS, RTS, TxD, RxD)
  * 44 / 45    I2C (SDA0 / SCL0, pins 82/80)  i2c0if
  *
- * I2C GPIO expander IC902 (PCF8574A, 0x39): P0 at-det, P2 esp-enable
+ * There are no board revision straps (removed in rev 2.0.0): the hardware
+ * revision shown in Home Assistant is a build setting
+ * (TELEMETRY_HARDWARE_VERSION).
  * I2C GPIO expander IC1404 (PCF8574A, 0x38): GPIO header X1402, gpio-num0..7
  */
 
@@ -66,26 +68,26 @@
  */
 &gpio {
 	gpio-line-names = "", "", "", "",
-			  "lora-reset",
+			  "battery-wake",
 			  "thread-reset",
 			  "thread-boot",
 			  "powermux-status",
 			  "", "",
-			  "version-bit0",
+			  "battery-backup-enable",
 			  "wmbus-reset",
 			  "", "", "", "",
-			  "battery-backup-enable",
-			  "version-bit1",
-			  "battery-charge",
-			  "zigbee-reset",
-			  "battery-wake",
-			  "input-status",
-			  "version-bit2",
+			  "esp-enable",
 			  "battery-alert",
-			  "zigbee-boot",
+			  "",
+			  "zigbee-reset",
+			  "at-det",
+			  "input-status",
 			  "battery-charge-enable",
+			  "",
+			  "zigbee-boot",
+			  "lora-reset",
 			  "ssd-power-enable",
-			  "version-bit3",
+			  "battery-charge",
 			  /* 28 - 57 as in bcm2711-rpi-cm4.dts */
 			  "RGMII_MDIO",
 			  "RGMIO_MDC",
@@ -119,7 +121,7 @@
 			  "RGMII_TXD3";
 
 	pinctrl-names = "default";
-	pinctrl-0 = <&gateway_outputs &gateway_inputs &gateway_straps>;
+	pinctrl-0 = <&gateway_outputs &gateway_inputs>;
 
 	/*
 	 * Outputs, inputs with pull-down until a service drives them (and again
@@ -132,7 +134,7 @@
 	 * are low after the halt too.
 	 */
 	gateway_outputs: gateway_outputs {
-		brcm,pins = <4 5 6 11 16 19 20 24 25 26>;
+		brcm,pins = <4 5 6 10 11 16 19 22 24 25 26>;
 		brcm,function = <BCM2835_FSEL_GPIO_IN>;
 		brcm,pull = <BCM2835_PUD_DOWN>;
 	};
@@ -147,7 +149,7 @@
 	 */
 	battery_backup_hog: battery-backup-hog {
 		gpio-hog;
-		gpios = <16 GPIO_ACTIVE_HIGH>;
+		gpios = <10 GPIO_ACTIVE_HIGH>;
 		output-high;
 		line-name = "battery-backup-enable";
 	};
@@ -166,16 +168,9 @@
 
 	/* Status inputs with pull-up (open drain or inverting stages) */
 	gateway_inputs: gateway_inputs {
-		brcm,pins = <7 18 21 23>;
+		brcm,pins = <7 17 20 21 27>;
 		brcm,function = <BCM2835_FSEL_GPIO_IN>;
 		brcm,pull = <BCM2835_PUD_UP>;
-	};
-
-	/* Board revision straps: open = 0 (pull-down), bridged to +3.3V = 1 */
-	gateway_straps: gateway_straps {
-		brcm,pins = <10 17 22 27>;
-		brcm,function = <BCM2835_FSEL_GPIO_IN>;
-		brcm,pull = <BCM2835_PUD_DOWN>;
 	};
 
 	gateway_uart1_pins: gateway_uart1_pins {
@@ -294,7 +289,7 @@
 	clock-frequency = <100000>;
 	status = "okay";
 
-	/* IC803, battery fuel gauge, ALERT on GPIO23 (battery-alert) */
+	/* IC803, battery fuel gauge, ALERT on GPIO17 (battery-alert) */
 	max17048: fuel-gauge@36 {
 		compatible = "maxim,max17048";
 		reg = <0x36>;
@@ -308,20 +303,6 @@
 		#gpio-cells = <2>;
 		gpio-line-names = "gpio-num0", "gpio-num1", "gpio-num2", "gpio-num3",
 				  "gpio-num4", "gpio-num5", "gpio-num6", "gpio-num7";
-	};
-
-	/*
-	 * IC902, control signals that do not fit on the CM4. INT not connected.
-	 * P1, P3 - P7 are not connected (the module power enables of rev 1.x
-	 * are gone, the modules run from the global 3.3 V rail).
-	 */
-	gpio_control: gpio@39 {
-		compatible = "nxp,pcf8574a";
-		reg = <0x39>;
-		gpio-controller;
-		#gpio-cells = <2>;
-		gpio-line-names = "at-det", "", "esp-enable", "",
-				  "", "", "", "";
 	};
 
 	/* IC602, supply monitor: shunt R606 = 10 mOhm, bus voltage = V_In */

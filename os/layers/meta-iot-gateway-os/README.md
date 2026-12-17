@@ -207,6 +207,7 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `TELEMETRY_LORA_DEVICE_NAME` | `IoT-Gateway (LoRa)` | Name of the LoRa gateway device in Home Assistant, parent of all LoRa sensors | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_BLE_DEVICE_NAME` | `IoT-Gateway (Bluetooth)` | Name of the Bluetooth gateway device in Home Assistant, parent of all BLE sensors | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_WMBUS_DEVICE_NAME` | `IoT-Gateway (wM-Bus)` | Name of the wM-Bus gateway device in Home Assistant (wmbusmeters status and version) | `gateway-telemetry_1.0.bb` |
+| `TELEMETRY_HARDWARE_VERSION` | `2.0.0` | Board revision shown as "Hardware" in Home Assistant ("Rev. <value>"), empty = none. Rev 2.0.0 has no revision straps | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE` | `ads1015` | IIO device name of the input voltage ADC (/sys/bus/iio/devices/*/name) | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_INPUT_VOLTAGE_CHANNEL` | `` | ADC channel of the input voltage divider (empty = no Input Voltage sensor) | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_INPUT_VOLTAGE_DIVIDER` | `9.3333` | Ratio of the input voltage divider, (R_top + R_bottom) / R_bottom | `gateway-telemetry_1.0.bb` |
@@ -293,22 +294,24 @@ services only use the `gpio-line-names` labels (libgpiod 2: `gpioget
 | BCM GPIO | Signal | Line name / peripheral | Direction, default |
 | --- | --- | --- | --- |
 | 0 / 1 / 2 / 3 | Thread nRF5340 TxD / RxD / CTS / RTS | `uart2` | |
-| 4 | LoRa-Reset | `lora-reset` | out, external pull-up (runs) |
+| 4 | Battery-Wake | `battery-wake` | out, external pull-down, 100 ms pulse at start |
 | 5 / 6 | Thread.Reset / Thread.Boot | `thread-reset` / `thread-boot` | out, external pull-up |
 | 7 | PowerMux-Status | `powermux-status` | in, pull-up (1 = battery) |
 | 8 / 9 | Zigbee CC2652P TxD / RxD | `uart4` | |
-| 10 / 17 / 22 / 27 | board revision straps bit 0..3 | `version-bit0..3` | in, pull-down |
+| 10 | Battery-Backup-Enable | `battery-backup-enable` | out, held high by the kernel (gpio-hog) |
 | 11 | wM-Bus.Reset | `wmbus-reset` | out, external pull-up |
 | 12 / 13 | wM-Bus iM871A TxD / RxD | `uart5` | |
 | 14 / 15 | debug console, header X901 | `uart1` (mini UART, `ttyS0`) | |
-| 16 | Battery-Backup-Enable | `battery-backup-enable` | out, held high by the kernel (gpio-hog) |
-| 18 | ~Battery-Charge | `battery-charge` | in, pull-up (0 = charging) |
+| 16 | ESP-Enable (ESP32-C3) | `esp-enable` | out |
+| 17 | ~Battery-Alert | `battery-alert` | in, pull-up |
+| 18 / 23 | free | | |
 | 19 / 24 | Zigbee.Reset / Zigbee.Boot | `zigbee-reset` / `zigbee-boot` | out, external pull-up |
-| 20 | Battery-Wake | `battery-wake` | out, external pull-down, 100 ms pulse at start |
+| 20 | AT-DET (PoE) | `at-det` | in, pull-up |
 | 21 | Input-Status | `input-status` | in, pull-up (1 = DC jack, 0 = PoE) |
-| 23 | ~Battery-Alert | `battery-alert` | in, pull-up |
-| 25 | Battery-Charge-Enable (~EN of the BQ25300) | `battery-charge-enable` | out, external pull-down (charging) |
+| 22 | Battery-Charge-Enable (~EN of the BQ25300) | `battery-charge-enable` | out, external pull-down (charging) |
+| 25 | LoRa-Reset | `lora-reset` | out, external pull-up (runs) |
 | 26 | SSD-Power-Enable | `ssd-power-enable` | out, held high by the kernel (gpio-hog) |
+| 27 | ~Battery-Charge | `battery-charge` | in, pull-up (0 = charging) |
 | 30 - 33 | Bluetooth (on the module): CTS0, RTS0, TxD0, RxD0 | `uart0` | ALT3, pinmux in the devicetree (`gateway_uart0_bt_pins`) |
 | 44 / 45 | I2C SDA0 / SCL0 | `i2c0if` → `/dev/i2c-0` | |
 
@@ -319,13 +322,12 @@ would remux GPIO0/1 of the Thread UART):
 | --- | --- | --- |
 | `0x36` | MAX17048 fuel gauge (IC803) | `max17040_battery`, `/sys/class/power_supply/max17040-0/` |
 | `0x38` | PCF8574A IC1404, GPIO header X1402 | `gpio-pcf857x`, lines `gpio-num0..7` |
-| `0x39` | PCF8574A IC902 | `gpio-pcf857x`, P0 `at-det`, P2 `esp-enable` |
 | `0x40` | INA219 (IC602), shunt R606 10 mΩ | `ina2xx`, hwmon `ina219` |
 | `0x51` | PCF85063 RTC (IC1402) | `rtc-pcf85063`, `/dev/rtc0` |
 | `0x60` | ATECC608B (IC1401) | no kernel driver, `cryptoauthlib` over `/dev/i2c-0` |
 
-Neither PCF8574A has its `INT` output connected: the kernel offers no edge
-events for their lines, `gateway-io` polls the header inputs.
+The PCF8574A has no `INT` output connected: the kernel offers no edge
+events for its lines, `gateway-io` polls the header inputs.
 
 ### UARTs
 
@@ -352,8 +354,8 @@ low keeps a module in reset.
 
 | Module | Reset | Boot (bootloader) | Unit | Pulled in by |
 | --- | --- | --- | --- | --- |
-| LoRa (RAK5146, USB hub port 1) | GPIO4 `lora-reset` | – | `module-reset@lora` | `multi-user.target` at boot; `lora-packet-forwarder` starts when the concentrator enumerates (udev) |
-| ESP32-C3 (USB hub port 2) | IC902 P2 `esp-enable` | – | `module-reset@esp` | `multi-user.target` at boot |
+| LoRa (RAK5146, USB hub port 1) | GPIO25 `lora-reset` | – | `module-reset@lora` | `multi-user.target` at boot; `lora-packet-forwarder` starts when the concentrator enumerates (udev) |
+| ESP32-C3 (USB hub port 2) | GPIO16 `esp-enable` | – | `module-reset@esp` | `multi-user.target` at boot |
 | Zigbee (CC2652P) | GPIO19 `zigbee-reset` | GPIO24 `zigbee-boot` (BSL) | `module-reset@zigbee` | `zigbee2mqtt.service` (`Requires=`) |
 | Thread (nRF5340, Fanstel BT40) | GPIO5 `thread-reset` | GPIO6 `thread-boot` (MCUboot serial recovery) | `module-reset@thread` | `otbr-agent.service` (drop-in `10-module-reset.conf`) |
 | wM-Bus (iM871A) | GPIO11 `wmbus-reset` | – | `module-reset@wmbus` | `wmbusmeters.service` (`Requires=`) |
@@ -381,10 +383,10 @@ all loads.
 
 | Signal / device | Function |
 | --- | --- |
-| `battery-backup-enable` (GPIO16) | ON of the load switch IC802 between cell and boost converter. Held high by the kernel (gpio-hog) from the GPIO probe until the halt. `poweroff` switches the PMIC of the CM4 off (`POWER_OFF_ON_HALT=1`), the external pull-down R807 opens IC802: a gateway on battery really switches off |
-| `battery-wake` (GPIO20) | 100 ms pulse when `gateway-power-monitor` starts: switches on the BQ29704 protection after a cell was connected (issue #12). Must not stay on (raises the overcurrent threshold) |
-| `battery-charge-enable` (GPIO25) | ~EN of the BQ25300 charger: the external pull-down R801 keeps charging on |
-| `battery-charge` (GPIO18), `battery-alert` (GPIO23) | charger status / MAX17048 alert (inputs, active low) |
+| `battery-backup-enable` (GPIO10) | ON of the load switch IC802 between cell and boost converter. Held high by the kernel (gpio-hog) from the GPIO probe until the halt. `poweroff` switches the PMIC of the CM4 off (`POWER_OFF_ON_HALT=1`), the external pull-down R807 opens IC802: a gateway on battery really switches off |
+| `battery-wake` (GPIO4) | 100 ms pulse when `gateway-power-monitor` starts: switches on the BQ29704 protection after a cell was connected (issue #12). Must not stay on (raises the overcurrent threshold) |
+| `battery-charge-enable` (GPIO22) | ~EN of the BQ25300 charger: the external pull-down R801 keeps charging on |
+| `battery-charge` (GPIO27), `battery-alert` (GPIO17) | charger status / MAX17048 alert (inputs, active low) |
 | MAX17048 (`0x36`) | state of charge, `/sys/class/power_supply/max17040-0/{capacity,voltage_now}` |
 | INA219 (`0x40`) | input of the board after the power mux IC601 = `V_In`: hwmon `ina219`, `in1_input` mV, `curr1_input` mA, `power1_input` µW (shunt 10 mΩ). Home Assistant "Supply Voltage/Current/Power" |
 | CPU temperature | `/sys/class/thermal/thermal_zone0/temp` (BCM2711), "CPU Temperature" |
@@ -424,10 +426,9 @@ Home Assistant sensor "Power Source": `DC` / `PoE` / `Battery`
 Size the ride-through with the measured shutdown time: delay + shutdown must
 fit into the hold-up energy of the cell (to be measured on the hardware).
 
-**Hardware version:** straps on GPIO10/17/22/27 (`version-bit0..3`, bit 0 =
-LSB, pull-down: open = 0), shown as "Hardware" in Home Assistant. CM4 IO
-Board: 40-pin header pins 19/11/15/13, bridge to +3.3 V (pin 1) for other
-values.
+**Hardware version:** rev 2.0.0 has no board revision straps. The revision
+shown as "Hardware" in Home Assistant is the build setting
+`TELEMETRY_HARDWARE_VERSION` (default `2.0.0`, empty on the CM4 IO Board).
 
 ### RS485
 
@@ -619,7 +620,7 @@ set up yet) it keeps retrying the broker (5 to 60 s) instead of exiting:
 | --- | --- |
 | Firmware (device card) | `GatewayOS <DISTRO_VERSION> (<layer git revision>)` |
 | Model (device card) | `IoT Gateway (Raspberry Pi CM4)` |
-| Hardware (device card) | `Rev. <n>` from the version straps |
+| Hardware (device card) | `Rev. <TELEMETRY_HARDWARE_VERSION>` (build setting, none on the CM4 IO Board) |
 | Serial number (device card) | CM4 serial number (`GATEWAY_SERIAL`, gateway-id) |
 | Diagnostic entities (one per line; the device card shows no line breaks inside a field) | Linux Kernel, Bootloader (`/proc/device-tree/chosen/u-boot,version`), GatewayOS Layer (`/etc/os-release`: `VERSION_ID` = `DISTRO_VERSION`, `BUILD_ID` = git revision of this layer), Hardware Version |
 | Sensors | CPU temperature/load, memory, disk, uptime, battery (MAX17048), Supply Voltage/Current/Power (INA219, = `V_In`), Input Voltage (optional IIO ADC, off by default) |

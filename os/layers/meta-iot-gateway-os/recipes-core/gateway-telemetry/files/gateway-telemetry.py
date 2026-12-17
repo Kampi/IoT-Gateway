@@ -235,19 +235,9 @@ def read_layer_version():
 
 
 def read_hardware_version():
-    # Board revision strapped on GPIO10/17/22/27 (version-bit0..3, bit 0 =
-    # LSB, pull-down = 0). Empty HARDWARE_VERSION_LINES = none.
-    lines = os.environ.get("HARDWARE_VERSION_LINES", "").split()
-    if not lines:
-        return None
-    try:
-        out = subprocess.run(["gpioget", "--numeric"] + lines, capture_output=True, text=True, timeout=5)
-        bits = [int(b) for b in out.stdout.split()]
-    except (OSError, ValueError, subprocess.SubprocessError):
-        return None
-    if out.returncode != 0 or len(bits) != len(lines):
-        return None
-    return str(sum(bit << i for i, bit in enumerate(bits)))
+    # Board revision from the build (TELEMETRY_HARDWARE_VERSION): rev 2.0.0
+    # has no revision straps. Empty = no hardware version.
+    return os.environ.get("HARDWARE_VERSION", "").strip() or None
 
 
 def read_gateway_serial():

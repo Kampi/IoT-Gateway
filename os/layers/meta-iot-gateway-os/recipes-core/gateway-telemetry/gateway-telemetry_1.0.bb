@@ -35,11 +35,9 @@ TELEMETRY_BLE_DEVICE_NAME ?= "IoT-Gateway (Bluetooth)"
 # @USER_CONFIG: Name of the wM-Bus gateway device in Home Assistant (wmbusmeters status and version)
 TELEMETRY_WMBUS_DEVICE_NAME ?= "IoT-Gateway (wM-Bus)"
 
-# Board revision straps GPIO10/17/22/27 (version-bit0..3, bit 0 = LSB),
-# shown as "Hardware" in Home Assistant. CM4 IO Board: 40-pin header pins
-# 19/11/15/13, open = 0 (pull-down of the devicetree), bridge to +3V3 (pin 1)
-# to set a revision. Empty = no hardware version.
-TELEMETRY_HARDWARE_VERSION_LINES ?= "version-bit0 version-bit1 version-bit2 version-bit3"
+# @USER_CONFIG: Board revision shown as "Hardware" in Home Assistant ("Rev. <value>"), empty = none. Rev 2.0.0 has no revision straps
+TELEMETRY_HARDWARE_VERSION ?= "2.0.0"
+TELEMETRY_HARDWARE_VERSION:board-cm4io ?= ""
 
 # Supply source sensor "Power Source" (DC / PoE / Battery): status lines of
 # the TPS2121 power muxes, GPIO7 powermux-status (1 = battery) and GPIO21
@@ -87,7 +85,7 @@ do_install() {
         -e 's|@TELEMETRY_LORA_DEVICE_NAME@|${TELEMETRY_LORA_DEVICE_NAME}|g' \
         -e 's|@TELEMETRY_BLE_DEVICE_NAME@|${TELEMETRY_BLE_DEVICE_NAME}|g' \
         -e 's|@TELEMETRY_WMBUS_DEVICE_NAME@|${TELEMETRY_WMBUS_DEVICE_NAME}|g' \
-        -e 's|@TELEMETRY_HARDWARE_VERSION_LINES@|${TELEMETRY_HARDWARE_VERSION_LINES}|g' \
+        -e 's|@TELEMETRY_HARDWARE_VERSION@|${TELEMETRY_HARDWARE_VERSION}|g' \
         -e 's|@TELEMETRY_POWER_SOURCE_LINES@|${TELEMETRY_POWER_SOURCE_LINES}|g' \
         -e 's|@TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE@|${TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE}|g' \
         -e 's|@TELEMETRY_INPUT_VOLTAGE_CHANNEL@|${TELEMETRY_INPUT_VOLTAGE_CHANNEL}|g' \
