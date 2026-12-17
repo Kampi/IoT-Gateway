@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# CM4 IO Board dev setup: nRF5340-DK (Thread RCP) on UART2 of the CM4 =
+# 40-pin header pin 27 (GPIO0, TxD) / pin 28 (GPIO1, RxD), same controller
+# as on the mainboard. Only TxD/RxD wired: 115200 baud, no flow control.
+SUBSYSTEM=="tty", KERNELS=="fe201400.serial", SYMLINK+="thread", MODE="0660"

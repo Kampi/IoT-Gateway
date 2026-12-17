@@ -6,7 +6,10 @@ proc                 /proc                proc       defaults              0  0
 devpts               /dev/pts             devpts     mode=0620,ptmxmode=0666,gid=5      0  0
 tmpfs                /run                 tmpfs      mode=0755,nodev,nosuid,strictatime 0  0
 tmpfs                /var/volatile        tmpfs      defaults              0  0
-# /boot is part of the rootfs slot (kernel + devicetree, see boot.cmd.in);
-# the BOOT partition only holds the U-Boot boot script and is not mounted.
+# BOOT partition (firmware, config.txt, U-Boot, boot.scr): mounted for the
+# U-Boot environment uboot.env (RAUC, fw_printenv/fw_setenv, fw_env.config).
+# flush: write the FAT at once, U-Boot reads it at the next boot.
+/dev/mmcblk0p1       /boot/firmware       vfat       defaults,noatime,flush,umask=0077,nofail  0  0
+# /boot itself is part of the rootfs slot (kernel + devicetree, see boot.cmd.in).
 # /data (DATA partition) and the /etc, /var/lib, /home overlays are mounted by
 # /sbin/preinit before systemd starts (gateway-os-image.bb).

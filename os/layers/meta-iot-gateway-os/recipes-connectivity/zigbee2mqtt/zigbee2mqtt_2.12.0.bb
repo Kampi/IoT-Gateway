@@ -232,9 +232,9 @@ inherit npm systemd
 ZIGBEE2MQTT_MQTT_SERVER ?= "mqtt://localhost"
 # MQTT base topic. Must be unique per broker: a second Zigbee2MQTT with the
 # same base topic deletes the other one's Home Assistant entities. The default
-# contains the gateway ID (@GATEWAY_ID@, e.g. iot-gateway-07219303, from the
-# module serial number), which zigbee2mqtt.service fills in at the first start.
-# @USER_CONFIG: MQTT base topic of Zigbee2MQTT, unique per broker. @GATEWAY_ID@ = gateway ID from the module serial number (gateway-id)
+# contains the gateway ID (@GATEWAY_ID@, e.g. iot-gateway-a1b2c3d4, from the
+# CM4 serial number), which zigbee2mqtt.service fills in at the first start.
+# @USER_CONFIG: MQTT base topic of Zigbee2MQTT, unique per broker. @GATEWAY_ID@ = gateway ID from the CM4 serial number (gateway-id)
 ZIGBEE2MQTT_BASE_TOPIC ?= "@GATEWAY_ID@/zigbee"
 
 # @USER_CONFIG: Name of the Zigbee bridge device in Home Assistant, parent of all Zigbee devices
@@ -248,17 +248,27 @@ ZIGBEE2MQTT_CHANNEL ?= "25"
 
 SYSTEMD_SERVICE:${PN} = "zigbee2mqtt.service"
 
-# Powers the CC2652P before zigbee2mqtt starts (Requires=module-power@zigbee.service)
-RDEPENDS:${PN} += "gateway-module-power gateway-id"
+# Memory limits for a CM4 with 1-2 GB RAM (README "RAM"). Zigbee2MQTT with
+# ~50 devices uses about 150-200 MB; the Node.js heap limit must stay well
+# below MemoryMax (code, buffers and native modules are outside the heap).
+# @USER_CONFIG: systemd MemoryHigh= of Zigbee2MQTT (memory is reclaimed above it)
+ZIGBEE2MQTT_MEMORY_HIGH ?= "384M"
+# @USER_CONFIG: systemd MemoryMax= of Zigbee2MQTT (OOM kill and restart above it)
+ZIGBEE2MQTT_MEMORY_MAX ?= "512M"
+# @USER_CONFIG: Node.js heap limit of Zigbee2MQTT in MB (NODE_OPTIONS=--max-old-space-size)
+ZIGBEE2MQTT_NODE_HEAP ?= "256"
+
+# Releases the CC2652P from reset before zigbee2mqtt starts (Requires=module-reset@zigbee.service)
+RDEPENDS:${PN} += "gateway-module-reset gateway-id"
 SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 
-# Dahlia dev setup: the coordinator is a USB stick, matched by VID/PID
-# (files/board-dahlia/99-zigbee.rules -> /dev/zigbee). Default: Sonoff
+# CM4 IO Board dev setup: the coordinator is a USB stick, matched by VID/PID
+# (files/board-cm4io/99-zigbee.rules -> /dev/zigbee). Default: Sonoff
 # ZBDongle-P (CC2652P, CP2102N bridge), fits "adapter: zstack" in
 # configuration.yaml. For a ZBDongle-E (EFR32) also change the adapter to "ember".
-# @USER_CONFIG: USB vendor ID of the Zigbee USB stick (Dahlia dev setup only)
+# @USER_CONFIG: USB vendor ID of the Zigbee USB stick (CM4 IO Board dev setup only)
 ZIGBEE2MQTT_USB_VID ?= "10c4"
-# @USER_CONFIG: USB product ID of the Zigbee USB stick (Dahlia dev setup only)
+# @USER_CONFIG: USB product ID of the Zigbee USB stick (CM4 IO Board dev setup only)
 ZIGBEE2MQTT_USB_PID ?= "ea60"
 
 # @serialport/bindings-cpp ships pre-built native .node binaries for multiple
@@ -274,6 +284,10 @@ do_install:append() {
     else
         sed -i '/@ZIGBEE2MQTT_CHANNEL@/d' ${D}${systemd_system_unitdir}/zigbee2mqtt.service
     fi
+    sed -i -e 's|@ZIGBEE2MQTT_MEMORY_HIGH@|${ZIGBEE2MQTT_MEMORY_HIGH}|' \
+        -e 's|@ZIGBEE2MQTT_MEMORY_MAX@|${ZIGBEE2MQTT_MEMORY_MAX}|' \
+        -e 's|@ZIGBEE2MQTT_NODE_HEAP@|${ZIGBEE2MQTT_NODE_HEAP}|' \
+        ${D}${systemd_system_unitdir}/zigbee2mqtt.service
 
     install -d ${D}${sysconfdir}/udev/rules.d
     sed -e 's|@ZIGBEE2MQTT_USB_VID@|${ZIGBEE2MQTT_USB_VID}|g' \

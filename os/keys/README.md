@@ -53,7 +53,7 @@ Changing keys on existing devices:
 
 - **RAUC:** the gateway only accepts bundles of the CA in its keyring. Switch
   with one bundle that contains the new `ca.cert.pem` but is still signed with
-  the old key, or flash with the Easy Installer.
+  the old key, or flash the CM4 again on the CM4 IO Board (`flash-cm4`).
 - **nRF5340:** MCUboot only accepts images signed with its own key. A new key
   needs one full flash of MCUboot + firmware over SWD (J-Link), after that
   `flash-nrf5340` works again.

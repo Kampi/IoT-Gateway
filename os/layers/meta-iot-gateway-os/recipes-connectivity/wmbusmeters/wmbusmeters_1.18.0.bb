@@ -25,8 +25,8 @@ DEPENDS = "rtlsdr icu libxml2 mosquitto"
 inherit pkgconfig systemd
 
 RDEPENDS:${PN} = "rtlsdr icu libmosquitto1 mosquitto-clients logrotate"
-# Powers the iM871A before wmbusmeters starts (Requires=module-power@wmbus.service)
-RDEPENDS:${PN} += "gateway-module-power"
+# Releases the iM871A from reset before wmbusmeters starts (Requires=module-reset@wmbus.service)
+RDEPENDS:${PN} += "gateway-module-reset"
 
 # @USER_CONFIG: MQTT broker hostname (or hostname:port) for wmbusmeters (e.g. 192.168.1.10 or 192.168.1.10:1883)
 WMBUSMETERS_MQTT_SERVER ?= "localhost"
@@ -40,8 +40,8 @@ CXXFLAGS += "-DLIBXML_DOCB_ENABLED"
 
 SYSTEMD_SERVICE:${PN} = "wmbusmeters.service"
 SYSTEMD_AUTO_ENABLE:${PN} = "enable"
-# Dahlia dev setup: UART_1 carries the Thread RCP, no wM-Bus receiver
-SYSTEMD_AUTO_ENABLE:${PN}:board-dahlia = "disable"
+# CM4 IO Board dev setup: no wM-Bus receiver
+SYSTEMD_AUTO_ENABLE:${PN}:board-cm4io = "disable"
 
 do_install() {
     # Binary: /usr/bin/wmbusmeters

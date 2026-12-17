@@ -2,31 +2,34 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Daniel Kampert
 
-# WiFi orchestrator: scans on mlan0 (STA), runs portal on uap0 (AP).
-# mlan0 is managed by NetworkManager; uap0 is NM-unmanaged (AP only).
+# WiFi orchestrator: scans on wlan0 (STA), runs portal on uap0 (AP).
+# wlan0 is managed by NetworkManager; uap0 is NM-unmanaged (AP only). The
+# CYW43455 of the CM4 (brcmfmac) has no AP interface of its own: uap0 is
+# added to wlan0 as virtual interface while the portal runs (one AP + one
+# STA on the same channel is supported by the firmware).
 
 set -euo pipefail
 
-STA_IFACE="mlan0"
+STA_IFACE="@GATEWAY_WIFI_IFACE@"
 AP_IFACE="uap0"
 AP_IP="192.168.4.1"
 SCAN_CACHE="/run/wifi-scan-cache.json"
 DNSMASQ_PID="/run/dnsmasq-captive.pid"
 PORTAL_PID="/run/captive-portal.pid"
 CONNECT_TIMEOUT=45
-# mlan0 existed in this boot (in /run, so cleared by a reboot)
+# The STA interface existed in this boot (in /run, so cleared by a reboot)
 STA_SEEN="/run/wifi-setup.sta-seen"
-# Time (epoch s) since which mlan0 is missing
+# Time (epoch s) since which the STA interface is missing
 STA_LOST_SINCE="/run/wifi-setup.sta-lost-since"
-# Reboot after mlan0 is missing this long
+# Reboot after the STA interface is missing this long
 STA_LOST_REBOOT_S=600
 
 log() { echo "[wifi-setup] $*"; }
 
-# mlan0 vanishes when the WiFi firmware hangs: the driver resets the card,
-# the firmware keeps running, its re-init times out and the driver removes the
-# interface for good. Only a reboot power-cycles the chip. Reboot only if
-# mlan0 existed earlier in this boot, so a module without WiFi or a chip that
+# The STA interface vanishes when the WiFi firmware hangs and the driver gives
+# up on the chip (seen with mwifiex on rev 1.x, possible with brcmfmac too).
+# Only a reboot power-cycles the chip (WL_REG_ON). Reboot only if the
+# interface existed earlier in this boot, so a module without WiFi or a chip that
 # stays dead after the reboot does not cause a reboot loop.
 check_sta_iface() {
     if [ -e "/sys/class/net/$STA_IFACE" ]; then
@@ -62,8 +65,20 @@ cleanup() {
     killall hostapd 2>/dev/null || true
     ip addr flush dev "$AP_IFACE" 2>/dev/null || true
     ip link set "$AP_IFACE" down 2>/dev/null || true
+    iw dev "$AP_IFACE" del 2>/dev/null || true
 }
 trap cleanup EXIT
+
+create_ap_iface() {
+    [ -e "/sys/class/net/$AP_IFACE" ] && return 0
+    iw dev "$STA_IFACE" interface add "$AP_IFACE" type __ap
+    # Own, locally administered MAC address (bit 1 of the first byte set):
+    # brcmfmac gives the virtual interface the MAC of wlan0 otherwise
+    local mac first
+    mac="$(cat "/sys/class/net/$STA_IFACE/address")"
+    first=$(( 0x${mac%%:*} | 0x02 ))
+    ip link set "$AP_IFACE" address "$(printf '%02x' "$first"):${mac#*:}"
+}
 
 scan_networks() {
     log "Scanning for WiFi networks on $STA_IFACE..."
@@ -81,6 +96,7 @@ print(json.dumps(ssids))
 
 start_ap_mode() {
     log "Starting AP mode on $AP_IFACE (SSID: Gateway-Setup)..."
+    create_ap_iface
     ip link set "$AP_IFACE" up
     ip addr add "${AP_IP}/24" dev "$AP_IFACE"
 
@@ -100,7 +116,7 @@ start_ap_mode() {
 
 check_sta_iface
 
-# Scan first while mlan0 is in STA mode
+# Scan first, before the AP interface exists
 scan_networks
 
 # Already connected under whatever profile name (e.g. set up manually via

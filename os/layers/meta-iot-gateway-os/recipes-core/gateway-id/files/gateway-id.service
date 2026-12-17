@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Daniel Kampert
 
 [Unit]
-Description=Gateway ID from the module serial number (/run/gateway-id.env, hostname)
+Description=Gateway ID from the CM4 serial number (/run/gateway-id.env, hostname)
 DefaultDependencies=no
 After=local-fs.target
 Before=sysinit.target systemd-hostnamed.service NetworkManager.service avahi-daemon.service

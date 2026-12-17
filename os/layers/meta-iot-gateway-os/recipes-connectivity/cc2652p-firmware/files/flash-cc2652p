@@ -1,0 +1,87 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# Flash the Z-Stack coordinator firmware of the CC2652P (Zigbee) over its
+# UART with the ROM bootloader (cc2538-bsl). No JTAG needed.
+#
+#   flash-cc2652p [image]      default: @CC2652P_FW@
+#
+# Bootloader = DIO15 low at reset (backdoor in the CCFG of the firmware):
+#   mainboard: zigbee-boot (GPIO24, DIO15) / zigbee-reset (GPIO19), driven here
+#   cm4io:     Sonoff ZBDongle-P, entered via DTR/RTS of its USB-UART
+#
+# The flash is mass erased: the Zigbee network in the NV memory of the
+# coordinator is lost. Zigbee2MQTT restores it from its coordinator backup
+# (/var/lib/zigbee2mqtt/coordinator_backup.json) at the next start, the
+# devices stay paired. Keep a copy of /var/lib/zigbee2mqtt anyway.
+#
+# Only a firmware whose CCFG enables the bootloader on DIO15 (active low)
+# keeps this working for the next update; the Koenkk launchpad builds do.
+set -eu
+
+IMAGE=${1:-@CC2652P_FW@}
+DEV=@CC2652P_BSL_DEVICE@
+BAUD=@CC2652P_BSL_BAUD@
+BOARD=@GATEWAY_BOARD@
+GPIO_PID=""
+
+log() { echo "[flash-cc2652p] $*"; }
+
+[ -f "${IMAGE}" ] || { log "image ${IMAGE} not found"; exit 1; }
+
+hold_lines() {
+    # gpioset (libgpiod v2) keeps the lines driven while it runs
+    if [ -n "${GPIO_PID}" ]; then
+        kill "${GPIO_PID}" 2>/dev/null || true
+        wait "${GPIO_PID}" 2>/dev/null || true
+    fi
+    gpioset --consumer flash-cc2652p zigbee-reset="$1" zigbee-boot="$2" &
+    GPIO_PID=$!
+    sleep "$3"
+}
+
+cleanup() {
+    if [ -n "${GPIO_PID}" ]; then
+        kill "${GPIO_PID}" 2>/dev/null || true
+    fi
+    log "starting zigbee2mqtt again"
+    systemctl start zigbee2mqtt || true
+}
+trap cleanup EXIT
+
+log "stopping zigbee2mqtt (releases ${DEV})"
+systemctl stop zigbee2mqtt
+[ -e "${DEV}" ] || { log "${DEV} not found"; exit 1; }
+
+if [ "${BOARD}" = "mainboard" ]; then
+    log "entering the ROM bootloader (zigbee-boot low, reset pulse)"
+    # zigbee2mqtt was the only user: module-reset@zigbee stops with it
+    systemctl stop module-reset@zigbee || true
+    hold_lines 0 0 0.1      # in reset, bootloader pin asserted
+    hold_lines 1 0 0.2      # out of reset, the ROM sees DIO15 low
+    # The BSL is entered via the GPIOs; the DTR/RTS toggling of cc2538-bsl
+    # has no pins on the PL011 of UART4 and does no harm
+    bsl_mode=""
+else
+    log "USB stick: entering the bootloader via DTR/RTS (Sonoff ZBDongle-P)"
+    bsl_mode="--bootloader-sonoff-usb"
+fi
+
+log "erase, write and verify ${IMAGE} at ${BAUD} baud"
+# shellcheck disable=SC2086
+cc2538-bsl -p "${DEV}" -b "${BAUD}" ${bsl_mode} -e -w -v "${IMAGE}"
+
+log "resetting into the new firmware"
+if [ "${BOARD}" = "mainboard" ]; then
+    hold_lines 0 1 0.1      # reset with the bootloader pin released
+    hold_lines 1 1 0.5
+    kill "${GPIO_PID}" 2>/dev/null || true
+    wait "${GPIO_PID}" 2>/dev/null || true
+    GPIO_PID=""
+    # zigbee2mqtt pulls module-reset@zigbee in again (reset pulse, normal boot)
+fi
+# cc2538-bsl ends with a software reset: the stick (cm4io) runs the new
+# firmware. On the mainboard zigbee-boot was still low then, hence the
+# reset pulse with zigbee-boot high above.
+log "done"

@@ -38,8 +38,11 @@ SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 
 do_install() {
     install -d ${D}${bindir}
-    install -m 0755 ${WORKDIR}/wifi-setup.sh ${D}${bindir}/wifi-setup
-    install -m 0755 ${WORKDIR}/captive-portal.py ${D}${bindir}/captive-portal
+    sed -e 's|@GATEWAY_WIFI_IFACE@|${GATEWAY_WIFI_IFACE}|g' \
+        ${WORKDIR}/wifi-setup.sh > ${D}${bindir}/wifi-setup
+    sed -e 's|@GATEWAY_WIFI_IFACE@|${GATEWAY_WIFI_IFACE}|g' \
+        ${WORKDIR}/captive-portal.py > ${D}${bindir}/captive-portal
+    chmod 0755 ${D}${bindir}/wifi-setup ${D}${bindir}/captive-portal
 
     install -d ${D}${sysconfdir}/hostapd
     install -m 0644 ${WORKDIR}/hostapd.conf ${D}${sysconfdir}/hostapd/hostapd.conf

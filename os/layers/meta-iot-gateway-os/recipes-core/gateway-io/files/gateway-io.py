@@ -2,16 +2,16 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Daniel Kampert
 
-"""GPIO header and CAN bus to MQTT / Home Assistant.
+"""GPIO header to MQTT / Home Assistant.
 
-GPIO: every configured line of the GPIO header (gpio-num0..7) becomes a
-switch (output) or binary sensor (input) in Home Assistant via MQTT
-discovery.
+Every configured line of the GPIO header (gpio-num0..7) becomes a switch
+(output) or binary sensor (input) in Home Assistant via MQTT discovery.
 
-CAN: frames received on the SocketCAN interfaces are published to MQTT, raw
-(per CAN ID) and, with a DBC file, decoded into signals. Each decoded signal
-becomes a sensor in Home Assistant once its message is seen for the first
-time. Sending (raw or DBC encoded) is off unless CAN_TX_ENABLE=1.
+Rev 2.0.0: the header is driven by the PCF8574A expander IC1404 (I2C 0x38)
+whose INT output is not connected. Without an interrupt the kernel offers no
+edge events for its lines, so inputs are polled (IO_GPIO_POLL_MS) and
+debounced in software. Lines of a GPIO controller with interrupts use edge
+events as before.
 
 Configuration: /etc/default/gateway-io (see the comments there). MQTT
 settings left empty fall back to /etc/default/gateway-telemetry.
@@ -23,10 +23,8 @@ import os
 import re
 import select
 import signal
-import subprocess
 import sys
 import threading
-import time
 from datetime import timedelta
 
 import paho.mqtt.client as mqtt
@@ -34,7 +32,7 @@ import paho.mqtt.client as mqtt
 log = logging.getLogger("gateway-io")
 
 DEVICE_MANUFACTURER = "Daniel Kampert"
-DEVICE_MODEL = "IoT Gateway I/O (GPIO header, CAN)"
+DEVICE_MODEL = "IoT Gateway I/O (GPIO header)"
 
 GPIO_MODES = ("switch", "binary_sensor")
 GPIO_OPTIONS = ("inverted", "on")
@@ -73,6 +71,8 @@ class GpioLine:
         self.request = None
         self.offset = None
         self.state = None
+        self.polled = False
+        self.candidate = None
 
 
 def parse_gpio_config(text):
@@ -107,14 +107,16 @@ def find_line(gpiod, name):
 
 
 class GpioBridge:
-    def __init__(self, lines, debounce_ms):
+    def __init__(self, lines, debounce_ms, poll_ms):
         import gpiod
         from gpiod.line import Direction, Edge, Value
 
         self.gpiod = gpiod
         self.Value = Value
+        self.poll_s = max(poll_ms, 10) / 1000
         self.lines = []
         self.by_fd = {}
+        self.polled = []
         for line in lines:
             path, offset = find_line(gpiod, line.name)
             if line.mode == "switch":
@@ -123,227 +125,76 @@ class GpioBridge:
                     active_low=line.inverted,
                     output_value=Value.ACTIVE if line.initial_on else Value.INACTIVE,
                 )
+                line.request = gpiod.request_lines(path, consumer="gateway-io", config={offset: settings})
             else:
-                settings = gpiod.LineSettings(
-                    direction=Direction.INPUT,
-                    active_low=line.inverted,
-                    edge_detection=Edge.BOTH,
-                    debounce_period=timedelta(milliseconds=debounce_ms),
-                )
-            line.request = gpiod.request_lines(path, consumer="gateway-io", config={offset: settings})
+                try:
+                    settings = gpiod.LineSettings(
+                        direction=Direction.INPUT,
+                        active_low=line.inverted,
+                        edge_detection=Edge.BOTH,
+                        debounce_period=timedelta(milliseconds=debounce_ms),
+                    )
+                    line.request = gpiod.request_lines(path, consumer="gateway-io", config={offset: settings})
+                except OSError:
+                    # No interrupt for this line (PCF8574A without INT): poll it
+                    settings = gpiod.LineSettings(direction=Direction.INPUT, active_low=line.inverted)
+                    line.request = gpiod.request_lines(path, consumer="gateway-io", config={offset: settings})
+                    line.polled = True
             line.offset = offset
             line.state = line.request.get_value(offset) == Value.ACTIVE
             if line.mode == "binary_sensor":
-                self.by_fd[line.request.fd] = line
+                if line.polled:
+                    self.polled.append(line)
+                else:
+                    self.by_fd[line.request.fd] = line
             self.lines.append(line)
-            log.info("GPIO %s (%s line %d): %s%s, %s", line.name, path, offset, line.mode,
-                     " inverted" if line.inverted else "", "on" if line.state else "off")
+            log.info("GPIO %s (%s line %d): %s%s%s, %s", line.name, path, offset, line.mode,
+                     " inverted" if line.inverted else "", " polled" if line.polled else "",
+                     "on" if line.state else "off")
 
     def set(self, line, on):
         line.request.set_value(line.offset, self.Value.ACTIVE if on else self.Value.INACTIVE)
         line.state = on
 
+    def read(self, line):
+        return line.request.get_value(line.offset) == self.Value.ACTIVE
+
     def watch(self, on_change, stop):
-        """Call on_change(line) for every edge of an input line."""
-        if not self.by_fd:
+        """Call on_change(line) for every change of an input line: edge events
+        where the controller has an interrupt, polling otherwise."""
+        if not self.by_fd and not self.polled:
             return
         while not stop.is_set():
-            ready, _, _ = select.select(list(self.by_fd), [], [], 1.0)
+            if self.by_fd:
+                timeout = self.poll_s if self.polled else 1.0
+                ready, _, _ = select.select(list(self.by_fd), [], [], timeout)
+            else:
+                ready = []
+                stop.wait(self.poll_s)
             for fd in ready:
                 line = self.by_fd[fd]
                 line.request.read_edge_events()
                 # Read the level instead of trusting the last event: several
                 # edges can be queued, the current level is what counts.
-                state = line.request.get_value(line.offset) == self.Value.ACTIVE
+                state = self.read(line)
                 if state != line.state:
                     line.state = state
                     on_change(line)
-
-
-# ---- CAN -------------------------------------------------------------------
-
-
-def parse_can_filter(text):
-    """'123 7E0-7EF 18FEF100' -> list of (low, high), empty = everything."""
-    ranges = []
-    for entry in text.split():
-        low, _, high = entry.partition("-")
-        ranges.append((int(low, 16), int(high or low, 16)))
-    return ranges
-
-
-def parse_cansend(text):
-    """cansend syntax: 123#DEADBEEF, 12345678#00 (extended), 123#R (remote)."""
-    can_id, sep, data = text.strip().partition("#")
-    if not sep or not re.fullmatch(r"[0-9A-Fa-f]{1,8}", can_id):
-        raise ValueError(f"'{text}': expected <id>#<data>, e.g. 123#DEADBEEF")
-    extended = len(can_id) > 3
-    remote = data.upper().startswith("R")
-    payload = b"" if remote else bytes.fromhex(data.replace(".", ""))
-    if len(payload) > 8:
-        raise ValueError(f"'{text}': more than 8 data bytes")
-    return int(can_id, 16), extended, remote, payload
-
-
-def can_link_state(iface):
-    """('ERROR-ACTIVE' / 'ERROR-PASSIVE' / 'BUS-OFF' / 'STOPPED' / 'DOWN', rx errors, tx errors)"""
-    try:
-        out = subprocess.run(["ip", "-j", "-details", "link", "show", iface],
-                             capture_output=True, text=True, timeout=5).stdout
-        link = json.loads(out)[0]
-    except (OSError, ValueError, IndexError, subprocess.SubprocessError):
-        return "MISSING", None, None
-    if "UP" not in link.get("flags", []):
-        return "DOWN", None, None
-    data = link.get("linkinfo", {}).get("info_data", {})
-    berr = data.get("berr_counter", {})
-    return data.get("state", "UNKNOWN"), berr.get("rx"), berr.get("tx")
-
-
-class RateLimiter:
-    """Latest value per key, published on change at most every interval.
-    A change inside the interval is kept and flushed once it has passed."""
-
-    def __init__(self, interval_s, changes_only=True):
-        self.interval = interval_s
-        self.changes_only = changes_only
-        self.last_sent = {}
-        self.last_value = {}
-        self.pending = {}
-        self.lock = threading.Lock()
-
-    def offer(self, key, value, payload):
-        now = time.monotonic()
-        with self.lock:
-            if self.changes_only and key in self.last_value and self.last_value[key] == value:
-                # Back to the published value: a pending change is obsolete
-                self.pending.pop(key, None)
-                return None
-            if now - self.last_sent.get(key, -1e9) >= self.interval:
-                self.last_sent[key] = now
-                self.last_value[key] = value
-                self.pending.pop(key, None)
-                return payload
-            self.pending[key] = (value, payload)
-            return None
-
-    def due(self):
-        now = time.monotonic()
-        out = []
-        with self.lock:
-            for key, (value, payload) in list(self.pending.items()):
-                if now - self.last_sent.get(key, -1e9) >= self.interval:
-                    self.last_sent[key] = now
-                    self.last_value[key] = value
-                    del self.pending[key]
-                    out.append((key, payload))
-        return out
-
-
-class CanInterface:
-    def __init__(self, bridge, iface):
-        self.bridge = bridge
-        self.iface = iface
-        self.key = slug(iface)
-        self.bus = None
-        self.rx_count = 0
-        self.rx_rate = 0.0
-        self.rate_since = time.monotonic()
-        self.raw = RateLimiter(bridge.cfg["can_raw_interval"], bridge.cfg["can_raw_mode"] != "all")
-        self.decoded = RateLimiter(bridge.cfg["can_decode_interval"])
-        self.signals = {}  # message name -> last decoded signals (multiplexed messages fill up)
-        self.discovered = set()
-        self.topic = f"{bridge.base_topic}/can/{iface}"
-
-    def open(self):
-        import can
-        self.bus = can.Bus(interface="socketcan", channel=self.iface, receive_own_messages=False)
-        log.info("CAN %s opened", self.iface)
-
-    def close(self):
-        if self.bus is not None:
-            try:
-                self.bus.shutdown()
-            except Exception:  # noqa: BLE001 - socket already gone
-                pass
-            self.bus = None
-
-    def run(self, stop):
-        while not stop.is_set():
-            if self.bus is None:
+            for line in self.polled:
                 try:
-                    self.open()
-                except OSError as exc:
-                    log.warning("CAN %s not available: %s, retrying", self.iface, exc)
-                    stop.wait(5)
+                    state = self.read(line)
+                except OSError as exc:  # I2C error, try again next round
+                    log.debug("GPIO %s: read failed: %s", line.name, exc)
                     continue
-            try:
-                msg = self.bus.recv(timeout=0.2)
-            except Exception as exc:  # noqa: BLE001 - can.CanError, OSError on link down
-                log.warning("CAN %s receive failed: %s, reopening", self.iface, exc)
-                self.close()
-                stop.wait(2)
-                continue
-            if msg is not None and not msg.is_error_frame:
-                self.rx_count += 1
-                self.handle(msg)
-            self.flush()
-
-    def wanted(self, can_id):
-        ranges = self.bridge.cfg["can_filter"]
-        return not ranges or any(low <= can_id <= high for low, high in ranges)
-
-    def handle(self, msg):
-        if not self.wanted(msg.arbitration_id):
-            return
-        id_hex = f"{msg.arbitration_id:08X}" if msg.is_extended_id else f"{msg.arbitration_id:03X}"
-        data = bytes(msg.data)
-        if self.bridge.cfg["can_raw_mode"] != "off":
-            payload = {"id": id_hex, "extended": msg.is_extended_id, "remote": msg.is_remote_frame,
-                       "dlc": msg.dlc, "data": data.hex().upper(), "timestamp": round(msg.timestamp, 3)}
-            ready = self.raw.offer(id_hex, data, payload)
-            if ready:
-                self.bridge.publish(f"{self.topic}/rx/{id_hex}", json.dumps(ready))
-        db = self.bridge.dbc
-        if db is None:
-            return
-        try:
-            message = db.get_message_by_frame_id(msg.arbitration_id)
-        except KeyError:
-            return
-        try:
-            values = message.decode(data, decode_choices=True, allow_truncated=True)
-        except Exception as exc:  # noqa: BLE001 - cantools raises various decode errors
-            log.debug("CAN %s: cannot decode %s: %s", self.iface, message.name, exc)
-            return
-        values = {k: (str(v) if not isinstance(v, (int, float)) else v) for k, v in values.items()}
-        merged = {**self.signals.get(message.name, {}), **values}
-        self.signals[message.name] = merged
-        if message.name not in self.discovered:
-            self.discovered.add(message.name)
-            self.bridge.publish_can_message_discovery(self, message)
-        ready = self.decoded.offer(message.name, tuple(sorted(merged.items())), merged)
-        if ready:
-            self.bridge.publish(f"{self.topic}/{message.name}", json.dumps(ready))
-
-    def flush(self):
-        for id_hex, payload in self.raw.due():
-            self.bridge.publish(f"{self.topic}/rx/{id_hex}", json.dumps(payload))
-        for name, payload in self.decoded.due():
-            self.bridge.publish(f"{self.topic}/{name}", json.dumps(payload))
-
-    def update_rate(self):
-        now = time.monotonic()
-        self.rx_rate = self.rx_count / max(now - self.rate_since, 1e-3)
-        self.rx_count = 0
-        self.rate_since = now
-
-    def send(self, can_id, extended, remote, data):
-        import can
-        if self.bus is None:
-            raise OSError(f"{self.iface} is not open")
-        self.bus.send(can.Message(arbitration_id=can_id, is_extended_id=extended,
-                                  is_remote_frame=remote, data=data))
+                # Software debounce: a new level must be read twice in a row
+                if state == line.state:
+                    line.candidate = None
+                elif line.candidate == state:
+                    line.candidate = None
+                    line.state = state
+                    on_change(line)
+                else:
+                    line.candidate = state
 
 
 # ---- MQTT / Home Assistant -------------------------------------------------
@@ -358,18 +209,9 @@ class GatewayIO:
         self.prefix = cfg["discovery_prefix"]
         self.stop = threading.Event()
 
-        self.gpio = GpioBridge(parse_gpio_config(cfg["gpio_config"]), cfg["gpio_debounce_ms"]) \
-            if cfg["gpio_config"].split() else None
+        self.gpio = GpioBridge(parse_gpio_config(cfg["gpio_config"]), cfg["gpio_debounce_ms"],
+                               cfg["gpio_poll_ms"]) if cfg["gpio_config"].split() else None
         self.gpio_lines = {line.key: line for line in self.gpio.lines} if self.gpio else {}
-
-        self.dbc = None
-        if cfg["can_dbc_file"] and os.path.exists(cfg["can_dbc_file"]):
-            import cantools
-            self.dbc = cantools.database.load_file(cfg["can_dbc_file"], strict=False)
-            log.info("DBC %s: %d messages", cfg["can_dbc_file"], len(self.dbc.messages))
-        elif cfg["can_dbc_file"]:
-            log.info("No DBC file at %s, raw frames only", cfg["can_dbc_file"])
-        self.can = {iface: CanInterface(self, iface) for iface in cfg["can_interfaces"]}
 
         self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"gateway-io-{self.device_id}")
         if cfg["mqtt_username"]:
@@ -422,71 +264,6 @@ class GatewayIO:
                 topic = self.discovery_topic(component, line.key)
                 self.publish(topic, json.dumps(payload) if component == line.mode else "", retain=True, qos=1)
 
-    # -- CAN
-
-    def publish_can_discovery(self):
-        device = self.device_info()
-        for can_if in self.can.values():
-            entities = {
-                "state": {"name": f"{can_if.iface.upper()} State", "icon": "mdi:car-connected"},
-                "rx_rate": {"name": f"{can_if.iface.upper()} RX Rate", "unit_of_measurement": "frames/s",
-                            "state_class": "measurement", "icon": "mdi:swap-horizontal"},
-                "rx_errors": {"name": f"{can_if.iface.upper()} RX Error Counter", "state_class": "measurement"},
-                "tx_errors": {"name": f"{can_if.iface.upper()} TX Error Counter", "state_class": "measurement"},
-            }
-            for key, extra in entities.items():
-                payload = {
-                    "unique_id": f"{self.device_id}_io_{can_if.key}_{key}",
-                    "state_topic": f"{can_if.topic}/status",
-                    "value_template": f"{{{{ value_json.{key} }}}}",
-                    "availability_topic": self.availability_topic,
-                    "entity_category": "diagnostic",
-                    "device": device,
-                    **extra,
-                }
-                self.publish(self.discovery_topic("sensor", f"{can_if.key}_{key}"), json.dumps(payload),
-                             retain=True, qos=1)
-            for name in can_if.discovered:
-                self.publish_can_message_discovery(can_if, self.dbc.get_message_by_name(name))
-
-    def publish_can_message_discovery(self, can_if, message):
-        device = self.device_info()
-        for sig in message.signals:
-            key = f"{can_if.key}_{slug(message.name)}_{slug(sig.name)}"
-            payload = {
-                "name": f"{message.name} {sig.name}",
-                "unique_id": f"{self.device_id}_io_{key}",
-                "state_topic": f"{can_if.topic}/{message.name}",
-                "value_template": f"{{{{ value_json['{sig.name}'] }}}}",
-                "availability_topic": self.availability_topic,
-                "device": device,
-            }
-            if sig.unit:
-                payload["unit_of_measurement"] = sig.unit
-            if not sig.choices:
-                payload["state_class"] = "measurement"
-            self.publish(self.discovery_topic("sensor", key), json.dumps(payload), retain=True, qos=1)
-
-    def publish_can_status(self):
-        for can_if in self.can.values():
-            can_if.update_rate()
-            state, rx_err, tx_err = can_link_state(can_if.iface)
-            self.publish(f"{can_if.topic}/status", json.dumps({
-                "state": state, "rx_rate": round(can_if.rx_rate, 1), "rx_errors": rx_err, "tx_errors": tx_err,
-            }), retain=True, qos=1)
-
-    def handle_can_tx(self, can_if, subtopic, payload):
-        if subtopic == "":
-            can_id, extended, remote, data = parse_cansend(payload)
-        else:
-            if self.dbc is None:
-                raise ValueError("DBC encoding needs CAN_DBC_FILE")
-            message = self.dbc.get_message_by_name(subtopic)
-            data = message.encode(json.loads(payload), strict=False)
-            can_id, extended, remote = message.frame_id, message.is_extended_frame, False
-        can_if.send(can_id, extended, remote, data)
-        log.info("CAN %s TX %X#%s", can_if.iface, can_id, "R" if remote else bytes(data).hex().upper())
-
     # -- MQTT callbacks
 
     def on_connect(self, client, userdata, flags, reason_code, properties):
@@ -500,11 +277,6 @@ class GatewayIO:
             self.publish_gpio_discovery()
             for line in self.gpio_lines.values():
                 self.publish_gpio_state(line)
-        if self.can:
-            if self.cfg["can_tx_enable"]:
-                client.subscribe(f"{self.base_topic}/can/+/tx", qos=1)
-                client.subscribe(f"{self.base_topic}/can/+/tx/+", qos=1)
-            self.publish_can_discovery()
 
     def on_disconnect(self, client, userdata, disconnect_flags, reason_code, properties):
         log.warning("Disconnected from MQTT broker: %s", reason_code)
@@ -524,12 +296,6 @@ class GatewayIO:
                 self.gpio.set(line, payload == "ON")
                 log.info("GPIO %s set %s", line.name, payload)
                 self.publish_gpio_state(line)
-            elif len(parts) in (3, 4) and parts[0] == "can" and parts[2] == "tx":
-                can_if = self.can.get(parts[1])
-                if can_if is None:
-                    log.warning("Ignoring TX for unknown CAN interface '%s'", parts[1])
-                    return
-                self.handle_can_tx(can_if, parts[3] if len(parts) == 4 else "", payload)
         except Exception as exc:  # noqa: BLE001 - one bad command must not stop the bridge
             log.error("Command on %s failed: %s", msg.topic, exc)
 
@@ -545,34 +311,22 @@ class GatewayIO:
         self.client.connect_async(self.cfg["mqtt_host"], self.cfg["mqtt_port"], keepalive=60)
         self.client.loop_start()
 
-        threads = []
         if self.gpio:
-            threads.append(threading.Thread(target=self.gpio.watch, args=(self.publish_gpio_state, self.stop),
-                                            daemon=True))
-        for can_if in self.can.values():
-            threads.append(threading.Thread(target=can_if.run, args=(self.stop,), daemon=True))
-        for t in threads:
-            t.start()
+            threading.Thread(target=self.gpio.watch, args=(self.publish_gpio_state, self.stop),
+                             daemon=True).start()
 
         while not self.stop.wait(self.cfg["state_interval"]):
             # Periodic resync: retained states stay right even if an update was lost
             for line in self.gpio_lines.values():
                 self.publish_gpio_state(line)
-            if self.can:
-                self.publish_can_status()
 
         log.info("Stopping")
         self.client.publish(self.availability_topic, "offline", qos=1, retain=True)
-        for can_if in self.can.values():
-            can_if.close()
         self.client.disconnect()
         self.client.loop_stop()
 
 
 def load_config():
-    raw_mode = env("CAN_RAW_MODE", "changes")
-    if raw_mode not in ("off", "changes", "all"):
-        raise ValueError("CAN_RAW_MODE must be off, changes or all")
     return {
         "mqtt_host": env("IO_MQTT_HOST") or env("MQTT_HOST", "localhost"),
         "mqtt_port": env_int("IO_MQTT_PORT", 0) or env_int("MQTT_PORT", 1883),
@@ -583,13 +337,7 @@ def load_config():
         "state_interval": env_int("IO_STATE_INTERVAL", 30),
         "gpio_config": env("IO_GPIO_CONFIG"),
         "gpio_debounce_ms": env_int("IO_GPIO_DEBOUNCE_MS", 20),
-        "can_interfaces": env("CAN_INTERFACES").split(),
-        "can_raw_mode": raw_mode,
-        "can_raw_interval": env_int("CAN_RAW_MIN_INTERVAL_MS", 1000) / 1000,
-        "can_decode_interval": env_int("CAN_DECODE_MIN_INTERVAL_MS", 1000) / 1000,
-        "can_filter": parse_can_filter(env("CAN_FILTER")),
-        "can_dbc_file": env("CAN_DBC_FILE"),
-        "can_tx_enable": env("CAN_TX_ENABLE", "0") == "1",
+        "gpio_poll_ms": env_int("IO_GPIO_POLL_MS", 100),
     }
 
 
@@ -601,7 +349,7 @@ if __name__ == "__main__":
     except (ValueError, LookupError, OSError) as exc:
         log.error("Configuration error: %s", exc)
         sys.exit(1)
-    if not bridge.gpio_lines and not bridge.can:
-        log.info("Neither IO_GPIO_CONFIG nor CAN_INTERFACES set, nothing to do")
+    if not bridge.gpio_lines:
+        log.info("IO_GPIO_CONFIG is empty, nothing to do")
         sys.exit(0)
     bridge.run()

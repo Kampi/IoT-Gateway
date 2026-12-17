@@ -4,9 +4,9 @@
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 # Location of the U-Boot environment for fw_printenv/fw_setenv and RAUC.
-# meta-toradex-bsp-common installs a fw_env.config with /dev/emmc-boot0, a
-# symlink from Toradex udev rules that are not part of this image. This one
-# uses the kernel device name and replaces it (installed after it, see
+# meta-raspberrypi installs a fw_env.config with /boot/uboot.env (u-boot
+# recipe), but /boot is part of the rootfs slot here: the BOOT partition is
+# mounted on /boot/firmware. This one replaces it (installed after it, see
 # do_install[postfuncs]).
 SRC_URI:append:class-target = " file://fw_env.config.gateway"
 

@@ -3,9 +3,10 @@
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
-# Bundles must carry the same compatible string (gateway-os-bundle.bb), so a
-# Dahlia bundle cannot be installed on a mainboard gateway and vice versa.
-RAUC_COMPATIBLE ?= "iot-gateway-${GATEWAY_BOARD}"
+# Bundles carry the same compatible string (gateway-os-bundle.bb), so a CM4
+# IO Board bundle cannot be installed on a mainboard gateway, nor a rev 1.x
+# (Verdin) bundle on a CM4 (GATEWAY_RAUC_COMPATIBLE, gateway-os.conf).
+RAUC_COMPATIBLE = "${GATEWAY_RAUC_COMPATIBLE}"
 
 # Keyring: CA of the bundle signing keys, from GATEWAY_KEYS_DIR (os/keys/README.md)
 # @USER_CONFIG: RAUC keyring (CA certificate) installed on the gateway

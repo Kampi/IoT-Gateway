@@ -1,4 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Daniel Kampert
 
-SUBSYSTEM=="tty", KERNELS=="30a60000.serial", SYMLINK+="thread", MODE="0660"
+# nRF5340 (Fanstel BT40) on UART2 of the CM4 (GPIO0-3, PL011 at 0xfe201400,
+# /dev/ttyAMA*). The ttyAMA number depends on probe order, so match the
+# controller.
+SUBSYSTEM=="tty", KERNELS=="fe201400.serial", SYMLINK+="thread", MODE="0660"

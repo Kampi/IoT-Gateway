@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# CM4 IO Board dev setup: no wM-Bus receiver, so there is no /dev/wmbus and
+# wmbusmeters is not enabled. To test with an iM871A on the 40-pin header,
+# wire it to UART5 (pin 32 GPIO12 TxD, pin 33 GPIO13 RxD) and use
+# files/99-wmbus.rules.

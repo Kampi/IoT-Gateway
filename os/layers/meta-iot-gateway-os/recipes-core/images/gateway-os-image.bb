@@ -6,31 +6,40 @@ LICENSE = "MIT"
 
 inherit core-image
 
-KERNEL_DEVICETREE = "freescale/iot-gateway-imx8mm.dtb"
-
-TEZI_EXTERNAL_KERNEL_DEVICETREE = ""
-TEZI_EXTERNAL_KERNEL_DEVICETREE_BOOT = ""
-
 # ---------------------------------------------------------------------------
-# A/B updates with RAUC (see README "Updates")
+# A/B updates with RAUC (see README "Updates (RAUC)")
 #
-# eMMC layout (Toradex Easy Installer, gateway_tezi_ab_layout below):
-#   mmcblk0p1  BOOT   FAT, only the U-Boot boot script (slot selection)
+# eMMC layout (wic/gateway-os-cm4.wks.in, written on the CM4 IO Board with
+# scripts/flash-cm4.sh):
+#   mmcblk0p1  BOOT   FAT, firmware, config.txt, U-Boot, boot.scr (slot selection), uboot.env
 #   mmcblk0p2  RFS_A  rootfs slot A, GATEWAY_ROOTFS_SLOT_SIZE MiB
 #   mmcblk0p3  RFS_B  rootfs slot B, GATEWAY_ROOTFS_SLOT_SIZE MiB
 #   mmcblk0p4  DATA   rest of the eMMC, /data (overlays for /etc, /var/lib, /home)
 # Each slot boots its own kernel and devicetree from /boot, so a RAUC bundle
-# (gateway-os-bundle) updates kernel and rootfs together.
+# (gateway-os-bundle) updates kernel and devicetree together with the rootfs.
+# BOOT is not part of an update: firmware, config.txt and U-Boot stay as
+# they were flashed.
 # ---------------------------------------------------------------------------
 
-# BOOT only holds boot.scr (machine config: IMAGE_BOOT_FILES:append), no
-# kernel, devicetree or overlays.
-IMAGE_BOOT_FILES = ""
-
-# ext4 image of the rootfs for the RAUC bundle. Its size must be a multiple of
-# 4 KiB for adaptive updates (block-hash-index), IMAGE_ROOTFS_ALIGNMENT is in KiB.
-IMAGE_FSTYPES:append = " ext4"
+# ext4 image of the rootfs for the RAUC bundle, wic image (+ bmap) for the
+# first flash. The ext4 size must be a multiple of 4 KiB for adaptive updates
+# (block-hash-index), IMAGE_ROOTFS_ALIGNMENT is in KiB.
+IMAGE_FSTYPES = "ext4 wic.bz2 wic.bmap"
 IMAGE_ROOTFS_ALIGNMENT = "4"
+WKS_FILE = "gateway-os-cm4.wks.in"
+WKS_FILE_DEPENDS:append = " e2fsprogs-native dosfstools-native mtools-native"
+# fstab comes from base-files, wic must not add the partitions
+WIC_CREATE_EXTRA_ARGS = "--no-fstab-update"
+
+# BOOT: firmware files (config.txt, cmdline.txt, start4.elf, ...), the
+# devicetree the firmware and U-Boot use, U-Boot as kernel8.img and the boot
+# script. No kernel, no overlays: they come from the rootfs slot.
+IMAGE_BOOT_FILES = " \
+    ${BOOTFILES_DIR_NAME}/* \
+    bcm2711-rpi-cm4.dtb \
+    u-boot.bin;${SDIMG_KERNELIMAGE} \
+    boot.scr \
+"
 
 IMAGE_FEATURES += " \
     ssh-server-openssh \
@@ -45,7 +54,8 @@ IMAGE_FEATURES += " \
 # /sbin/preinit (kernel argument init=/sbin/preinit, see boot.cmd.in) mounts
 # DATA on /data and overlays /etc, /var/lib, /home and /root before systemd
 # starts. It must not remount / read-write: /data and the overlay targets
-# exist in the image (gateway_data_mountpoint).
+# exist in the image (gateway_data_mountpoint). At the first boot it grows
+# DATA to the end of the eMMC.
 OVERLAYFS_ETC_MOUNT_POINT = "/data"
 OVERLAYFS_ETC_DEVICE = "/dev/mmcblk0p4"
 OVERLAYFS_ETC_FSTYPE = "ext4"
@@ -57,12 +67,14 @@ OVERLAYFS_ETC_CREATE_MOUNT_DIRS = "0"
 
 gateway_data_mountpoint() {
     install -d ${IMAGE_ROOTFS}/data ${IMAGE_ROOTFS}/home ${IMAGE_ROOTFS}${ROOT_HOME}
+    # BOOT partition (U-Boot environment for RAUC / fw_setenv, config.txt)
+    install -d ${IMAGE_ROOTFS}/boot/firmware
 }
 ROOTFS_POSTPROCESS_COMMAND += "gateway_data_mountpoint"
 do_rootfs[file-checksums] += "${THISDIR}/files/gateway-preinit.sh.in:True"
 
 # Kernel and devicetree in the rootfs (/boot), loaded by U-Boot from the slot.
-# The kernel package installs /boot/Image.gz as a symlink to the versioned
+# The kernel package installs /boot/Image as a symlink to the versioned
 # file; replace it by the file itself, so U-Boot does not depend on ext4
 # symlink support.
 gateway_boot_files() {
@@ -72,84 +84,56 @@ gateway_boot_files() {
         mv -f "${IMAGE_ROOTFS}/boot/$(basename "${target}")" "${kernel}"
     fi
     [ -f "${kernel}" ] || bbfatal "Kernel ${KERNEL_IMAGETYPE} missing in /boot of the rootfs"
-    [ -f "${IMAGE_ROOTFS}/boot/iot-gateway-imx8mm.dtb" ] || bbfatal "iot-gateway-imx8mm.dtb missing in /boot of the rootfs"
+    [ -f "${IMAGE_ROOTFS}/boot/${GATEWAY_DTB}" ] || bbfatal "${GATEWAY_DTB} missing in /boot of the rootfs"
 }
 ROOTFS_POSTPROCESS_COMMAND += "gateway_boot_files"
 
-# Rewrites the eMMC layout of the Easy Installer image (image.json, written by
-# rootfs_tezi_run_json of image_type_tezi.bbclass): BOOT, two rootfs slots
-# with the same content (both bootable) and a DATA partition.
-python gateway_tezi_ab_layout() {
-    import copy, json, os
-
-    json_file = os.path.join(d.getVar('IMGDEPLOYDIR'), "image-%s.json" % d.getVar('IMAGE_BASENAME'))
+# The rootfs must fit into a slot with 20 % headroom for later updates
+python gateway_check_slot_size() {
+    import os
+    rootfs = d.getVar('IMAGE_ROOTFS')
+    used = 0
+    for root, dirs, files in os.walk(rootfs):
+        for name in files:
+            path = os.path.join(root, name)
+            if not os.path.islink(path):
+                used += os.lstat(path).st_blocks * 512
+    used_mib = used / (1024 * 1024)
     slot_size = int(d.getVar('GATEWAY_ROOTFS_SLOT_SIZE'))
-
-    with open(json_file) as f:
-        data = json.load(f)
-
-    emmc = next(b for b in data["blockdevs"] if b["name"] == d.getVar('EMMCDEV'))
-    boot = [p for p in emmc["partitions"] if p["content"].get("label") == "BOOT"]
-    rootfs = [p for p in emmc["partitions"] if p["content"].get("label") == d.getVar('TEZI_ROOT_LABEL')]
-    if len(boot) != 1 or len(rootfs) != 1:
-        bb.fatal("Unexpected Easy Installer partition layout in %s" % json_file)
-
-    used = float(rootfs[0]["content"]["uncompressed_size"])
-    if used > slot_size * 0.8:
-        bb.fatal("rootfs (%d MiB) does not fit into GATEWAY_ROOTFS_SLOT_SIZE (%d MiB) with 20 %% headroom" % (used, slot_size))
-
-    slots = []
-    for name in ("A", "B"):
-        slot = copy.deepcopy(rootfs[0])
-        slot["partition_size_nominal"] = slot_size
-        slot["want_maximised"] = False
-        slot["content"]["label"] = "RFS_" + name
-        slots.append(slot)
-
-    datapart = {
-        "partition_size_nominal": 512,
-        "want_maximised": True,
-        "content": {
-            "label": "DATA",
-            "filesystem_type": "ext4",
-            "mkfs_options": "-E nodiscard"
-        }
-    }
-
-    # Partition numbers are fixed: rauc system.conf, boot.cmd.in, OVERLAYFS_ETC_DEVICE
-    emmc["partitions"] = boot + slots + [datapart]
-
-    with open(json_file, "w") as f:
-        json.dump(data, f, indent=4)
-    bb.note("Easy Installer layout: BOOT, RFS_A, RFS_B (%d MiB each), DATA" % slot_size)
+    if used_mib > slot_size * 0.8:
+        bb.fatal("rootfs (%d MiB) does not fit into GATEWAY_ROOTFS_SLOT_SIZE (%d MiB) with 20 %% headroom" % (used_mib, slot_size))
+    bb.note("rootfs: %d MiB of %d MiB per slot" % (used_mib, slot_size))
 }
-gateway_tezi_ab_layout[vardeps] += "GATEWAY_ROOTFS_SLOT_SIZE"
-TEZI_IMAGE_TEZIIMG_PREFUNCS = "rootfs_tezi_run_json gateway_tezi_ab_layout"
+gateway_check_slot_size[vardeps] += "GATEWAY_ROOTFS_SLOT_SIZE"
+ROOTFS_POSTPROCESS_COMMAND += "gateway_check_slot_size"
 
 # Custom services
 IMAGE_INSTALL:append = " \
     thread-network-init \
     wifi-captive-portal \
     gateway-logging \
-    gateway-ready-led \
     gateway-backup \
     gateway-telemetry \
     gateway-id \
     nrf5340-rcp-firmware \
+    cc2652p-firmware \
     gateway-power-monitor \
+    gateway-module-reset \
     gateway-io \
+    gateway-rs485 \
     gateway-firewall \
     zram \
 "
 
-# CAN (gateway-can, can-utils) is disabled: the mainboard has no CAN transceiver
+# No CAN in rev 2.0.0 (no controller on the CM4, no transceiver)
 
-# Diagnostics: NVMe SSD, eMMC health, hardware sensors
+# Diagnostics: NVMe SSD, eMMC health, hardware sensors, bootloader EEPROM
 IMAGE_INSTALL:append = " \
     nvme-cli \
     smartmontools \
     mmc-utils \
     lmsensors-sensors \
+    rpi-eeprom \
 "
 
 # A/B updates
@@ -158,6 +142,9 @@ IMAGE_INSTALL:append = " \
     rauc-mark-good \
     gateway-health-check \
     e2fsprogs-resize2fs \
+    e2fsprogs-e2fsck \
+    util-linux-sfdisk \
+    util-linux-partx \
     libubootenv-bin \
     kernel-image \
     kernel-devicetree \
@@ -179,7 +166,8 @@ IMAGE_INSTALL:append = " \
     networkmanager \
     networkmanager-nmcli \
     iw \
-    linux-firmware \
+    linux-firmware-rpidistro-bcm43455 \
+    bluez-firmware-rpidistro-bcm4345c0-hcd \
     bluez5 \
     libgpiod \
     libgpiod-tools \

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# eMMC layout of the CM4 (gateway-os-image.bb). The partition numbers are
+# fixed: RAUC system.conf, boot.cmd.in (root=/dev/mmcblk0pN), fw_env.config,
+# fstab and OVERLAYFS_ETC_DEVICE depend on them.
+#
+#   1 BOOT   FAT: VideoCore firmware, config.txt, cmdline.txt, U-Boot,
+#            boot.scr, bcm2711-rpi-cm4.dtb (firmware/U-Boot), uboot.env
+#   2 RFS_A  rootfs slot A (kernel + devicetree in /boot), GATEWAY_ROOTFS_SLOT_SIZE
+#   3 RFS_B  rootfs slot B, same content as A (both bootable)
+#   4 DATA   /data: overlays of /etc, /var/lib, /home, /root and RAUC state.
+#            Small in the image, /sbin/preinit grows it to the end of the
+#            eMMC at the first boot.
+
+part /boot/firmware --source bootimg-partition --ondisk mmcblk0 --fstype=vfat --label BOOT --active --align 4096 --fixed-size 128M
+part / --source rootfs --ondisk mmcblk0 --fstype=ext4 --label RFS_A --align 4096 --fixed-size ${GATEWAY_ROOTFS_SLOT_SIZE}M
+part / --source rootfs --ondisk mmcblk0 --fstype=ext4 --label RFS_B --align 4096 --fixed-size ${GATEWAY_ROOTFS_SLOT_SIZE}M
+part /data --ondisk mmcblk0 --fstype=ext4 --label DATA --align 4096 --fixed-size 256M
+
+bootloader --ptable msdos

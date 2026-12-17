@@ -1,0 +1,100 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# Programs the MTP EEPROM of the FT230XQ of the RS485 port (issue #38):
+#   CBUS0 = TXDEN   drives DE / ~RE of the THVD1400 for exactly the frame
+#   CBUS1..3        TRISTATE (not connected)
+#   strings         manufacturer / product (udev rule /dev/rs485), serial
+#                   RS485-<gateway serial>
+#   power           self powered (+3V3 of the board), 0 mA from VBUS
+#
+# The EEPROM is read back first and only written when CBUS0 or the product
+# string differ: the MTP memory has a limited number of write cycles.
+#
+#   rs485-provision [<usb device>]  sysfs name, default: the RS485 port of
+#                                   the USB hub (@GATEWAY_RS485_USB_PATH@)
+#
+# Only an FT230X (0403:6015) is programmed. FORCE=1 writes the EEPROM even
+# if it is already right.
+set -eu
+
+PRODUCT="@GATEWAY_RS485_PRODUCT@"
+MANUFACTURER="@GATEWAY_RS485_MANUFACTURER@"
+FORCE=${FORCE:-0}
+# libftdi enum of the FT-X CBUS functions: 0 = TRISTATE, 9 = TXDEN
+CBUS_TXDEN=9
+# Offset of the CBUS0 function byte in the FT230X EEPROM
+CBUS0_OFFSET=26
+
+log() { echo "rs485-provision: $*"; }
+
+provision() {
+    dev=$1
+    sys=/sys/bus/usb/devices/${dev}
+    [ -d "${sys}" ] || { log "${dev}: no such USB device"; return 1; }
+    if [ "$(cat "${sys}/idVendor" 2>/dev/null):$(cat "${sys}/idProduct" 2>/dev/null)" != "0403:6015" ]; then
+        log "${dev}: not an FT230X, skipped"
+        return 1
+    fi
+    busnum=$(cat "${sys}/busnum")
+    devnum=$(cat "${sys}/devnum")
+    node=$(printf '/dev/bus/usb/%03d/%03d' "${busnum}" "${devnum}")
+    current_product=$(cat "${sys}/product" 2>/dev/null || true)
+
+    . /run/gateway-id.env 2>/dev/null || true
+    serial="RS485-${GATEWAY_SERIAL:-0000}"
+    serial=$(printf '%.15s' "${serial}")
+
+    work=$(mktemp -d)
+    trap 'rm -rf "${work}"' EXIT
+    cat > "${work}/eeprom.conf" <<CONF
+vendor_id=0x0403
+product_id=0x6015
+manufacturer="${MANUFACTURER}"
+product="${PRODUCT}"
+serial="${serial}"
+use_serial=true
+self_powered=true
+remote_wakeup=false
+max_power=0
+cbusx0=TXDEN
+cbusx1=TRISTATE
+cbusx2=TRISTATE
+cbusx3=TRISTATE
+filename="${work}/eeprom.bin"
+CONF
+
+    # ftdi_eeprom detaches ftdi_sio while it runs: /dev/ttyUSB* goes away
+    if ! ftdi_eeprom --device "d:${node}" --read-eeprom "${work}/eeprom.conf" > "${work}/read.log" 2>&1; then
+        log "${dev}: reading the EEPROM failed:"
+        cat "${work}/read.log" >&2
+        return 1
+    fi
+    cbus0=$(od -An -tu1 -j "${CBUS0_OFFSET}" -N1 "${work}/eeprom.bin" | tr -d ' ')
+
+    if [ "${FORCE}" != "1" ] && [ "${cbus0}" = "${CBUS_TXDEN}" ] && [ "${current_product}" = "${PRODUCT}" ]; then
+        log "${dev}: EEPROM is up to date (CBUS0 = TXDEN, product '${PRODUCT}')"
+        # Give the interface back to ftdi_sio (no re-enumeration: that would
+        # run this service again)
+        echo "${dev}:1.0" > /sys/bus/usb/drivers/ftdi_sio/bind 2>/dev/null || true
+        return 0
+    fi
+    log "${dev}: CBUS0 = ${cbus0}, product '${current_product}': writing the EEPROM"
+    if ! ftdi_eeprom --device "d:${node}" --flash-eeprom "${work}/eeprom.conf" > "${work}/flash.log" 2>&1; then
+        log "${dev}: writing the EEPROM failed:"
+        cat "${work}/flash.log" >&2
+        echo "${dev}:1.0" > /sys/bus/usb/drivers/ftdi_sio/bind 2>/dev/null || true
+        return 1
+    fi
+    log "${dev}: EEPROM written (serial ${serial})"
+
+    # Re-enumerate: loads the new EEPROM strings, binds ftdi_sio again and
+    # the udev rule creates /dev/rs485. The next run of this service (new
+    # "add" event) finds the EEPROM up to date and stops there.
+    echo 0 > "${sys}/authorized"
+    sleep 1
+    echo 1 > "${sys}/authorized"
+}
+
+provision "${1:-@GATEWAY_RS485_USB_PATH@}"
