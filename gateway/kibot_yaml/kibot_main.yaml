@@ -167,6 +167,11 @@ import:
       EXCLUDE_TOP: true
       EXCLUDE_REFS: "@EXCLUDE_REFS@"
 
+  - file: kibot_filt_mechanical.yaml
+    definitions:
+      NAME: exclude_mechanical
+      COMMENT: Exclude mechanical parts
+
   # Preflights =================================================================
 
   # Set text variables
