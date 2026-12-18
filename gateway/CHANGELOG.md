@@ -4,16 +4,44 @@
 
 **Added:**
 
-- Connect the TUSB320 IC1703 to the SoM through I2C (address 0x47) and INT (SODIMM pin 208) to detect the role and the available current of the USB-C port (#14)
-- Add the USB 2.0 hub IC1702 (USB2514BT, 4 ports) on USB_2 of the SoM on the new USB sheet: ports 1 to 3 non-removable, battery charging disabled (#9)
-- Add an RS485 port X1405 with the USB-UART IC1406 (FT230XQ) on port 3 of the hub, the transceiver IC1407 (THVD1400D), the TVS diode D1402 (SM712) and a switchable 120 Ohm termination (JP1402) (#9)
-- Add the ESP32-C3 module M1801 (ESP32-C3-WROOM-02U-N4) as ESP-NOW bridge on port 2 of the hub with its own LDO IC1801, ESP-Power-Enable on SODIMM 222 and ESP-Enable on SODIMM 220 (#9)
+- Add the USB-A port X1701 on port 2 of the hub IC1701: 0.5 A power switch with ESD protection IC1702 (TPD3S014), switched by PRTPWR2 of the hub, C1713 (150 uF) on VBUS, R1706 and R1707 (0R) in the data lines (#41)
+- Add the UART header X1801 (not assembled) for the ESP32-C3 M1801 (#41)
+- Add LED drivers Q1001, Q1101, Q1201, Q1301 and Q1801 (BSS138) for the status LEDs of the radio modules and the ESP32-C3: the LEDs no longer load the reset and enable lines (#41)
+- Add the inverter Q701 (BSS138) for PowerMux-Status, the ST output of IC703 is 5 V (#41)
+- Add the USB 2.0 hub IC1701 (USB2514BT, 4 ports) on USB_2 of the SoM on the new USB sheet: RS485 on port 1, USB-A port on port 2, LoRa on port 3, ESP32-C3 on port 4, only port 1 non-removable, battery charging disabled (#9)
+- Add an RS485 port X1405 with the USB-UART IC1406 (FT230XQ) on port 1 of the hub, the transceiver IC1407 (THVD1400D), the TVS diode D1402 (SM712) and a switchable 120 Ohm termination (JP1402) (#9)
+- Add the ESP32-C3 module M1801 (ESP32-C3-WROOM-02U-N4) as ESP-NOW bridge on port 4 of the hub, ESP-Enable on P2 of the GPIO expander IC902 (#9)
+- Add the surge protection IC601 (TVS1800DRVR) on the DC input: hot plugging a 12 V adapter causes spikes above 30 V, the absolute maximum of the TPS2121 IC602 is 24 V (#41)
+- Add the global 3.3 V buck converter IC704 (AP3211K) on the Power sheet for the radio modules and the USB hub: Schottky diode D702 (B230A), inductor L703 (4.7 uH, XAL5030-472MEC like L701), feedback divider R721/R722 (30k9/10k) for 3.31 V (#41)
 
 **Changed:**
 
-- Move the USB-C OTG port (X1701, IC1703) from the Peripherals sheet to the USB sheet and rename its signals to USB-OTG and USB-Perip (#9)
+- Renumber the references of the schematic and the layout, the entries of #41 use the new references (#41)
+- Replace the obsolete I/O expander IC1404 PCF8574ATS with PCF8574APWR, same pinout and I2C address, footprint TSSOP-20 (#41)
+- Replace the thermistor TH801 with TX08F103F3435ER, the NCP21XH103J03RB is not available, the temperature window of IC801 is unchanged (#41)
+- Update the GitHub Actions of the PCB pipeline to Node.js 24 and repair the caches of the 3D models and KiCost (#41)
+- Unify the test points: Value ~, TP801, TP901 and TP902 excluded from the position files, TP1301 without the Config +WMBUS (KiBot stops with an error in the assembly document) (#41)
+- Rename the jumpers J801 and J1801 to JP801 and JP1801, change the Value of the M.2 socket X1501 from mPCIe to NVMe, of the debug connector X1201 from DEBUG to SWD and the text size of X1402 to 0.8 mm (#41)
+- Use LED901 (LED_nACT of the CM4) as Ready LED, controlled by gateway-ready-led (#41)
+- Connect GPIO_VREF of the CM4 and the enable of IC704 to the 3.3 V output of the CM4: the radio modules and the hub are off when the CM4 is off (#41)
+- Connect LoRa-Reset to GPIO25, AT-DET to GPIO20 and ESP-Enable to GPIO16 of the CM4 and update the Interface-Tree tables, the PCF8574 IC902 is removed (#41)
+- Change the series resistors of the status LEDs R903, R1001, R1101, R1201, R1202, R1303 and R1801 to 470R (#41)
+- Change R906 to 0R and rename SW901 to Power (GLOBAL_EN) (#41)
+- Exclude the not assembled parts from the position files and set R908 (nRPIBOOT) to DNP, the CM4 boots from the eMMC (#41)
+- Set the revision to 2.0.0_Dev and update the sheet names of the title page (#41)
+- Consolidate parts: C1504 100n instead of 68n, R1202 CR0805-JW-680ELF like the other 68R, order data of R906 (#41)
+- Update the tables of the Interface-Tree sheet to the CM4: pins, I2C addresses and interfaces (#41)
+- Update the block diagram (`docs/IoT-Gateway.drawio` and the Block Diagram sheet) to the CM4: power path with the input and power multiplexers, the battery and the global 3.3 V buck IC704, radio modules, USB hub with its ports, NVMe and the I2C devices (#41)
+- Make wM-Bus an assembly option: all parts of the wM-Bus sheet have the Config +WMBUS, R1803, R1804 and C1802 of the ESP sheet no longer (#41)
+- Replace the Verdin iMX8MM X902 with the Raspberry Pi CM4 M901 from the SoM sheet of the Paco mainboard: Thread on UART2 (GPIO0 to GPIO3), Zigbee on UART4 (GPIO8, GPIO9), wM-Bus on UART5 (GPIO12, GPIO13), console on GPIO14 and GPIO15, I2C on SDA0 and SCL0, USB of the CM4 to the hub IC1701, resistors in 0805. The power enables, ESP32-C3, GPIO header, ADC and AT-DET are not connected yet (GPIO expander) (#41)
+- Replace the Battery sheet with the battery circuit of the Paco mainboard: pull-ups to +3V3, all resistors and capacitors in 0805, references of the parts with the same function kept from the layout (#41)
+- Replace the NVMe sheet with the PCIe sheet of the Paco mainboard: ESD protection IC1503, IC1504, D1502 and D1503 on the PCIe lanes, ~{CLKREQ} of the SSD on PCIe.~{CLK-REQ}, all resistors and capacitors in 0805, references of the parts with the same function kept from the layout (#41)
+- Change R708 from 24k9 to 24k: the LM62460 IC701 supplies 5.17 V, so the CM4 gets at least 4.75 V at 4.45 A through IC703 (#41)
+- Change R719 from 23k2 to 18k7: current limit of IC703 5.2 A typical, 4.7 A minimum, above the worst case of 4.45 A on +5V (#41)
+- Change R605 from 33k to 23k2: current limit of IC602 4.35 A typical, 3.85 A minimum, above the worst case input current of 3.74 A at 12 V (#41)
+- Replace the 0402 resistor R1401 and capacitor C1401 of the RTC with 0805 parts (RT0805FRE13100KL, 08055C104K4Z4A) (#41)
 - Replace the 0402 parts of the USB hub and the RS485 port with 0805 parts (#9)
-- Update the SoM pin table on the Interface - Tree sheet and docs/pinout-config.xml (#9)
+- Update the SoM pin table on the Interface - Tree sheet (#9)
 - Replace the 10 uF capacitors with KGM21FS61E106KU (25 V, X6S) (#16)
 - Replace the 470 nF capacitors C705 and C706 with KAF21KR71H474MU (#17)
 - Replace the 10 uH inductor L1501 with 744314101 (#18)
@@ -25,6 +53,21 @@
 
 **Fixed:**
 
+- PoE detection: AT-DET opto IC1601 with the series resistor R1603 27k (1206) of the Ag5400 datasheet and R1604 10k, bridge rectifier outputs on PoE-P and PoE-N (#41)
+- Footprint of BAT1401 changed to Keystone 3030TR, VDDH of M1201 connected to +3V3 (#41)
+- Symbol and footprint of the USB hub IC1701 missing in the libraries: USB2514BT added to Microchip, SQFN-36 footprint added to Package_QFN (#41)
+- ERC errors on the PCIe lanes: the M.2 socket X1501 uses Connector_Kampi:Bus_M.2_Socket_M with the pin types of the module side, the symbols of M901 and the mechanical parts are updated from the library (#41)
+- Component type of the light pipes MP901 to MP1801 changed to through_hole and of the BT40E M1201 to smd like in the library, M1201 was missing in the position files (#41)
+- R1604 and R1603 reset by Update Symbols from Library: R1604 linked to the Part-DB part CR0805-FX-1002ELF, R1603 (27k, 1206) uses the generic symbol Device:R (#41)
+- LoRa concentrator M1001 listed as second LED SM0805YC in the BoM: Value LoRa changed to RAK5146-220 and order data added (#41)
+- Mouser part number of C1701 and C1702 corrected (#41)
+- Order data of the Zigbee module M1101 added (RF-BM-2652P2) (#41)
+- Order data of the wM-Bus module M1301 (404921) and of the input parts IC601, R603 and R604 added (#41)
+- DC jack has no priority over PoE, the TPS2121 IC602 ran in VCOMP mode with PR1 and CP2 at GND: divider R603 / R604 (82k5 / 10k) from IN1 to PR1, the DC jack has priority above 9.8 V typical (#31)
+- C1301, C1302 and Q1301 fitted without the wM-Bus module: assembly option +WMBUS added (#41)
+- KiBot crashes in the assembly document: the component count uses the filter exclude_mechanical, the internal filter _mechanical also excludes the DNP parts that are not in the BoM and the position files (#41)
+- Layout: Verdin power button SW902 removed, the corner mounting holes H901 to H904 have own references and symbols on the SoM sheet (#41)
+- Turn on the battery protection IC804 after the cell is connected: Q803 pulls V- to BAT- through R813 on a pulse of Battery-Wake (#12)
 - Use the TXB0102DCU symbol for IC1102 and IC1303 (#24)
 - Correct the datasheet links of X601 and IC801 (#25)
 - Correct the Mouser part numbers of the resistors (#26)
@@ -43,6 +86,12 @@
 
 **Removed:**
 
+- Remove the divider R611/R612 and the ADC bus: the INA219 IC602 measures V_In (#41)
+- Remove the LDOs IC1001, IC1101, IC1201, IC1301 and IC1801 of the radio modules and their power enables on P3 to P7 of IC902: the modules are powered by IC704 and controlled through their reset lines (#41)
+- Remove docs/pinout-config.xml, the pin configuration of the Verdin module (#41)
+- Remove the external USB-C OTG port X1701 with the TUSB320 IC1703, USB-INT and the OTG bus: the CM4 has a single USB 2.0 port, it is used for the hub IC1701, the eMMC is programmed on the CM4 IO Board (#41)
+- Remove the CAN bus: transceiver IC1405, connector X1404, termination JP1401, common-mode choke FL1401, ESD protection D1401, R1410, C1406 and C1409 (#41)
+- Remove the level shifter IC1502 (74LVC1G07) of ~{PERST} and the connection of ~{CTRL_WAKE1_MICO} to the SSD (#41)
 - Remove the second I2C port, its connector X1405 is used for RS485 (#9)
 
 ## [1.0.0] - 2026-10-30
