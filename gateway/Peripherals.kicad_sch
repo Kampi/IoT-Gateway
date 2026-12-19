@@ -6385,7 +6385,7 @@
 		)
 		(uuid "888ec196-c74e-44ab-aa53-e87626074244")
 	)
-	(text_box "DESIGN NOTE:\nThe device supports 1.8 V I/O levels."
+	(text_box "DESIGN NOTE:\nOptional. I2C address 0x60."
 		(exclude_from_sim no)
 		(at 15.24 99.06 0)
 		(size 30.48 13.854)
@@ -6438,12 +6438,6 @@
 		(uuid "1779df4d-516c-49f0-97a5-955d3a717234")
 	)
 	(junction
-		(at 311.15 207.01)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "202bcd32-7980-4edb-99e7-a01453194734")
-	)
-	(junction
 		(at 281.94 162.56)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6454,6 +6448,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2a4fc964-e222-4d65-86ab-f2202586c289")
+	)
+	(junction
+		(at 314.96 209.55)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2dee4433-9a61-4b65-9aa4-faaf372f2e2f")
 	)
 	(junction
 		(at 273.05 162.56)
@@ -6586,6 +6586,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "e87fcbfe-227a-4db3-a6e4-51157f2b703b")
+	)
+	(junction
+		(at 314.96 207.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ebd4c667-1501-47c5-85c8-55f11b9e691b")
 	)
 	(junction
 		(at 322.58 44.45)
@@ -7175,6 +7181,16 @@
 		)
 		(uuid "3277ecf0-8eed-4d06-8d9b-4b4fce2bb181")
 	)
+	(wire
+		(pts
+			(xy 314.96 224.79) (xy 314.96 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36b5e205-249b-4aac-8dd0-cc0716d3ed38")
+	)
 	(bus
 		(pts
 			(xy 284.48 127) (xy 285.75 127)
@@ -7437,7 +7453,7 @@
 	)
 	(wire
 		(pts
-			(xy 311.15 209.55) (xy 311.15 207.01)
+			(xy 314.96 209.55) (xy 314.96 207.01)
 		)
 		(stroke
 			(width 0)
@@ -7474,16 +7490,6 @@
 			(type default)
 		)
 		(uuid "68ea45dd-2523-4b45-b704-785068401cc3")
-	)
-	(wire
-		(pts
-			(xy 311.15 207.01) (xy 318.77 207.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "692da65c-b7e1-4f58-aa7c-01ea7902f979")
 	)
 	(wire
 		(pts
@@ -7657,6 +7663,16 @@
 	)
 	(wire
 		(pts
+			(xy 314.96 209.55) (xy 318.77 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8631f637-bdf9-4f0c-81c8-b37df924e7d5")
+	)
+	(wire
+		(pts
 			(xy 347.98 114.3) (xy 347.98 115.57)
 		)
 		(stroke
@@ -7687,7 +7703,7 @@
 	)
 	(wire
 		(pts
-			(xy 298.45 207.01) (xy 311.15 207.01)
+			(xy 298.45 207.01) (xy 314.96 207.01)
 		)
 		(stroke
 			(width 0)
@@ -7784,16 +7800,6 @@
 			(type default)
 		)
 		(uuid "8ec9aca6-da5b-452d-af9b-8107da5837d7")
-	)
-	(wire
-		(pts
-			(xy 311.15 209.55) (xy 318.77 209.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "90587ed6-dcfb-4e19-a196-2ddb74a2572d")
 	)
 	(wire
 		(pts
@@ -8027,6 +8033,16 @@
 	)
 	(wire
 		(pts
+			(xy 314.96 209.55) (xy 314.96 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba9790d3-cdef-488f-842b-10e61965d0c1")
+	)
+	(wire
+		(pts
 			(xy 232.41 203.2) (xy 232.41 204.47)
 		)
 		(stroke
@@ -8054,6 +8070,16 @@
 			(type default)
 		)
 		(uuid "be8d8df6-3e86-4c57-a596-44376908be23")
+	)
+	(wire
+		(pts
+			(xy 314.96 207.01) (xy 318.77 207.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c008cdf9-914b-4955-b0e7-38bf1bff0cb2")
 	)
 	(wire
 		(pts
@@ -8836,7 +8862,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 269.24 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -9377,7 +9403,7 @@
 				)
 			)
 		)
-		(property "Description" "3k3 100mW 5%"
+		(property "Description" "3k3 125mW 5%"
 			(at 364.49 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -9410,7 +9436,7 @@
 				)
 			)
 		)
-		(property "mouser#" "652-CR0805-JW-332ELF"
+		(property "mouser#" "652-CR0805JW-332ELF"
 			(at 364.49 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -9509,7 +9535,7 @@
 				)
 			)
 		)
-		(property "Mouser SPN" "652-CR0805-JW-332ELF"
+		(property "Mouser SPN" "652-CR0805JW-332ELF"
 			(at 364.49 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -9603,7 +9629,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 363.22 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -9851,7 +9877,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 332.74 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -10202,6 +10228,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 314.96 226.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1fd90e0b-ddef-465f-acb1-db45e74ae852")
+		(property "Reference" "#PWR01437"
+			(at 314.96 232.41 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 314.96 231.14 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 314.96 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 314.96 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 314.96 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6cf47a8a-ca9b-41fb-addc-99702bee02a2")
+		)
+		(instances
+			(project "Gateway"
+				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/80a97db3-ff4e-4b40-a5b0-8dd5c51e4d83"
+					(reference "#PWR01437")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 328.93 176.53 0)
 		(unit 1)
@@ -10402,7 +10506,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 323.85 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -10894,7 +10998,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/PCF8563.pdf"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/118/1/PCF85063A.pdf"
 			(at 83.82 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -11143,7 +11247,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 341.63 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -11823,7 +11927,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 39.37 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -11834,7 +11938,7 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
+		(property "Description" "100n 50V 10% X7R"
 			(at 39.37 245.11 0)
 			(hide yes)
 			(show_name no)
@@ -12854,7 +12958,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 326.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -13674,7 +13778,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files no)
 		(dnp yes)
@@ -13712,7 +13816,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 57.15 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -13878,6 +13982,17 @@
 			)
 		)
 		(property "Storage Location" "Sortierregal"
+			(at 57.15 113.03 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Config" ""
 			(at 57.15 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -14237,7 +14352,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 281.94 167.64 0)
 			(hide yes)
 			(show_name no)
@@ -15056,7 +15171,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 232.41 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -15790,7 +15905,7 @@
 				)
 			)
 		)
-		(property "mouser#" "652-CR0805-JW-270ELF"
+		(property "mouser#" "652-CR0805JW-270ELF"
 			(at 246.38 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -16105,7 +16220,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "www.ti.com/lit/ds/symlink/txs0108e.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/txs0108e.pdf"
 			(at 356.87 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -16430,7 +16545,7 @@
 				)
 			)
 		)
-		(property "mouser#" "652-CR0805-JW-270ELF"
+		(property "mouser#" "652-CR0805JW-270ELF"
 			(at 246.38 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -16540,6 +16655,131 @@
 			(project "Gateway"
 				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/80a97db3-ff4e-4b40-a5b0-8dd5c51e4d83"
 					(reference "#PWR01413")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 314.96 220.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e426c407-2877-4e79-ba05-d1061178b9d3")
+		(property "Reference" "R1408"
+			(at 312.42 219.7099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100k"
+			(at 312.42 222.2499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
+			(at 313.182 220.98 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RT_1_to_0_01_RoHS_L_15-3461507.pdf"
+			(at 314.96 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100k 125mW 1%"
+			(at 314.96 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "manf" "YAGEO"
+			(at 314.96 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "manf#" "RT0805FRE13100KL"
+			(at 314.96 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" "603-RT0805FRE13100KL"
+			(at 314.96 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Config" ""
+			(at 314.96 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9fa9879a-a6eb-4543-ad86-4fffb14e6fd6")
+		)
+		(pin "2"
+			(uuid "c111ceb8-f15e-4d50-990d-d261d9df0678")
+		)
+		(instances
+			(project "Gateway"
+				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/80a97db3-ff4e-4b40-a5b0-8dd5c51e4d83"
+					(reference "R1408")
 					(unit 1)
 				)
 			)
@@ -17105,7 +17345,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 347.98 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -17351,7 +17591,7 @@
 				)
 			)
 		)
-		(property "Description" "3k3 100mW 5%"
+		(property "Description" "3k3 125mW 5%"
 			(at 361.95 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -17384,7 +17624,7 @@
 				)
 			)
 		)
-		(property "mouser#" "652-CR0805-JW-332ELF"
+		(property "mouser#" "652-CR0805JW-332ELF"
 			(at 361.95 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -17483,7 +17723,7 @@
 				)
 			)
 		)
-		(property "Mouser SPN" "652-CR0805-JW-332ELF"
+		(property "Mouser SPN" "652-CR0805JW-332ELF"
 			(at 361.95 67.31 0)
 			(hide yes)
 			(show_name no)

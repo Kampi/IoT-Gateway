@@ -1032,7 +1032,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Sensor_Energy:INA219AxD"
+		(symbol "Sensor_Energy:INA219BxD"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1048,7 +1048,7 @@
 					)
 				)
 			)
-			(property "Value" "INA219AxD"
+			(property "Value" "INA219BxD"
 				(at 5.08 8.89 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1080,7 +1080,7 @@
 					)
 				)
 			)
-			(property "Description" "Zero-Drift, Bidirectional Current/Power Monitor (0-26V) With I2C Interface, SOIC-8"
+			(property "Description" "Zero-Drift, HighAccuracy, Bidirectional Current/Power Monitor (0-26V) With I2C Interface, SOIC-8"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1113,7 +1113,7 @@
 					)
 				)
 			)
-			(symbol "INA219AxD_0_1"
+			(symbol "INA219BxD_0_1"
 				(rectangle
 					(start -7.62 7.62)
 					(end 7.62 -7.62)
@@ -1126,7 +1126,7 @@
 					)
 				)
 			)
-			(symbol "INA219AxD_1_1"
+			(symbol "INA219BxD_1_1"
 				(pin input line
 					(at 10.16 -2.54 180)
 					(length 2.54)
@@ -3435,8 +3435,8 @@
 	)
 	(text_box "Input selection"
 		(exclude_from_sim no)
-		(at 64.77 231.14 0)
-		(size 163.83 8.89)
+		(at 16.51 231.14 0)
+		(size 212.09 8.89)
 		(margins 1.9049 1.9049 1.9049 1.9049)
 		(stroke
 			(width -0.0001)
@@ -3573,7 +3573,7 @@
 		)
 		(uuid "c038cece-a622-42c8-bf16-201d15b1f892")
 	)
-	(text_box "DESIGN NOTE:\nMax. current set to 3.4 A."
+	(text_box "DESIGN NOTE:\nMax. current set to 4.35 A."
 		(exclude_from_sim no)
 		(at 165.1 218.44 0)
 		(size 36.83 11.43)
@@ -6683,7 +6683,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 279.4 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -7494,7 +7494,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Sensor_Energy:INA219AxD")
+		(lib_id "Sensor_Energy:INA219BxD")
 		(at 275.59 118.11 0)
 		(unit 1)
 		(body_style 1)
@@ -7515,7 +7515,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "INA219AxD"
+		(property "Value" "INA219BxD"
 			(at 267.97 127 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7548,7 +7548,7 @@
 				)
 			)
 		)
-		(property "Description" "Zero-Drift, Bidirectional Current/Power Monitor (0-26V) With I2C Interface, SOIC-8"
+		(property "Description" "Zero-Drift, HighAccuracy, Bidirectional Current/Power Monitor (0-26V) With I2C Interface, SOIC-8"
 			(at 275.59 118.11 0)
 			(hide yes)
 			(show_name no)
@@ -8710,7 +8710,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
+		(property "Description" "10k 125mW 1%"
 			(at 90.17 204.47 0)
 			(hide yes)
 			(show_name no)

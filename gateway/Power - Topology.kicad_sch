@@ -39,7 +39,7 @@
 		)
 		(uuid "a45710fa-44e6-44b9-8060-80cdd32ce581")
 	)
-	(text_box "Spec 2"
+	(text_box "+5V:"
 		(exclude_from_sim no)
 		(at 335.28 215.9 0)
 		(size 43.18 7.62)
@@ -87,7 +87,7 @@
 		)
 		(uuid "6343a3a4-b665-4b45-b613-d6c929be8466")
 	)
-	(text_box "Spec 4"
+	(text_box "V_{SSD}:"
 		(exclude_from_sim no)
 		(at 335.28 231.14 0)
 		(size 44.45 7.62)
@@ -111,10 +111,10 @@
 		)
 		(uuid "7c0a3193-f68c-495e-89ba-c6056c9cecf1")
 	)
-	(text_box "7 - 16 V"
+	(text_box "12 V, max. 16 V"
 		(exclude_from_sim no)
-		(at 381 208.28 0)
-		(size 24.13 9.3123)
+		(at 372.11 208.28 0)
+		(size 33.02 9.3123)
 		(margins 2.2859 2.2859 2.2859 2.2859)
 		(stroke
 			(width -0.0001)
@@ -157,10 +157,10 @@
 		)
 		(uuid "a2f8884a-2d81-4e19-994d-7e0cb95faadf")
 	)
-	(text_box "??"
+	(text_box "3.29 V"
 		(exclude_from_sim no)
-		(at 381 231.14 0)
-		(size 24.13 7.62)
+		(at 372.11 231.14 0)
+		(size 33.02 7.62)
 		(margins 2.2859 2.2859 2.2859 2.2859)
 		(stroke
 			(width -0.0001)
@@ -202,10 +202,10 @@
 		)
 		(uuid "a624de2a-ad8b-42b4-b886-5d0f8480f452")
 	)
-	(text_box "??"
+	(text_box "3.31 V"
 		(exclude_from_sim no)
-		(at 381 223.52 0)
-		(size 24.13 7.62)
+		(at 372.11 223.52 0)
+		(size 33.02 7.62)
 		(margins 2.2859 2.2859 2.2859 2.2859)
 		(stroke
 			(width -0.0001)
@@ -224,7 +224,7 @@
 		)
 		(uuid "d0a29ba0-dff0-43e4-8dcb-4b6d849e6352")
 	)
-	(text_box "Spec 3"
+	(text_box "+3V3:"
 		(exclude_from_sim no)
 		(at 335.28 223.52 0)
 		(size 41.91 7.62)
@@ -248,10 +248,10 @@
 		)
 		(uuid "e6d756d3-cd8d-403e-bc9c-ee573d654575")
 	)
-	(text_box "??"
+	(text_box "5.17 V"
 		(exclude_from_sim no)
-		(at 381 215.9 0)
-		(size 24.13 7.62)
+		(at 372.11 215.9 0)
+		(size 33.02 7.62)
 		(margins 2.2859 2.2859 2.2859 2.2859)
 		(stroke
 			(width -0.0001)
@@ -269,5 +269,719 @@
 			(justify left top)
 		)
 		(uuid "fb4daffd-d583-4e02-886e-d9143aca708c")
+	)
+	(table
+		(column_count 5)
+		(border
+			(external yes)
+			(header yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(separators
+			(rows yes)
+			(cols yes)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+		)
+		(column_widths 25.4 91.44 38.1 100.33 104.14)
+		(row_heights 6.35 5.08 5.08 5.08 5.08 5.08 5.08 5.08)
+		(uuid "768e4d28-f911-4cee-8269-4fc957c8aa99")
+		(cells
+			(table_cell "Rail"
+				(exclude_from_sim no)
+				(at 30.48 60.96 0)
+				(size 25.4 6.35)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 2.54 2.54)
+						(thickness 0.3175)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "85337343-102b-48b6-a224-a3296ec73d93")
+			)
+			(table_cell "Source"
+				(exclude_from_sim no)
+				(at 55.88 60.96 0)
+				(size 91.44 6.35)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 2.54 2.54)
+						(thickness 0.3175)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "c98e2a79-7bcc-4b5a-94f0-c7bd6b0ee867")
+			)
+			(table_cell "Voltage"
+				(exclude_from_sim no)
+				(at 147.32 60.96 0)
+				(size 38.1 6.35)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 2.54 2.54)
+						(thickness 0.3175)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "9b58edc0-3296-4f96-b70b-cc1ebfbee234")
+			)
+			(table_cell "Max. current"
+				(exclude_from_sim no)
+				(at 185.42 60.96 0)
+				(size 100.33 6.35)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 2.54 2.54)
+						(thickness 0.3175)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "cfd0dd55-4654-4fe9-9e70-999a41256195")
+			)
+			(table_cell "Loads"
+				(exclude_from_sim no)
+				(at 285.75 60.96 0)
+				(size 104.14 6.35)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 2.54 2.54)
+						(thickness 0.3175)
+						(bold yes)
+					)
+					(justify left top)
+				)
+				(uuid "13c3ba4c-5e9b-4991-b993-e2135ade3fbf")
+			)
+			(table_cell "V_{In}"
+				(exclude_from_sim no)
+				(at 30.48 67.31 0)
+				(size 25.4 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "53dd2ee2-11cf-4716-a0ef-176639f92591")
+			)
+			(table_cell "IC602 (TPS2121): DC jack or PoE"
+				(exclude_from_sim no)
+				(at 55.88 67.31 0)
+				(size 91.44 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "95f336f1-581d-49e7-97bc-e6a9cee90031")
+			)
+			(table_cell "12 V"
+				(exclude_from_sim no)
+				(at 147.32 67.31 0)
+				(size 38.1 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "6a7ca31d-bd99-4736-8f74-143baa614a6c")
+			)
+			(table_cell "4.35 A (current limit)"
+				(exclude_from_sim no)
+				(at 185.42 67.31 0)
+				(size 100.33 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "b8cf33f0-77f1-43b7-9ffa-8f9bc2f6e876")
+			)
+			(table_cell "IC701, IC801, IC1501"
+				(exclude_from_sim no)
+				(at 285.75 67.31 0)
+				(size 104.14 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "7b1e8ff5-64a9-4a45-8c67-49a6640a6437")
+			)
+			(table_cell "V_{Sys}"
+				(exclude_from_sim no)
+				(at 30.48 72.39 0)
+				(size 25.4 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "ef1a3570-3ce1-4019-af2f-2730f916205b")
+			)
+			(table_cell "IC701 (LM62460) from V_{In}"
+				(exclude_from_sim no)
+				(at 55.88 72.39 0)
+				(size 91.44 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "8126c7f2-4ad2-4cdb-82b3-6dcb9dba2349")
+			)
+			(table_cell "5.17 V"
+				(exclude_from_sim no)
+				(at 147.32 72.39 0)
+				(size 38.1 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "2ae9864a-08eb-4ef7-b92a-bf20aeb73c64")
+			)
+			(table_cell "6 A"
+				(exclude_from_sim no)
+				(at 185.42 72.39 0)
+				(size 100.33 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "1ea614a9-aca7-4e1f-8666-56a3be5d6490")
+			)
+			(table_cell "IC703, IN1"
+				(exclude_from_sim no)
+				(at 285.75 72.39 0)
+				(size 104.14 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "8f4a4f6a-cae7-4d5d-b05a-c1dcc0cf0232")
+			)
+			(table_cell "V_{Batt}"
+				(exclude_from_sim no)
+				(at 30.48 77.47 0)
+				(size 25.4 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "359e8e1f-ac5e-458d-bf11-f931fe6ef0bd")
+			)
+			(table_cell "BAT801 through IC802 (TPS22965)"
+				(exclude_from_sim no)
+				(at 55.88 77.47 0)
+				(size 91.44 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "b745157b-ba11-496e-ae95-a17c0aef7b41")
+			)
+			(table_cell "3 V to 4.05 V"
+				(exclude_from_sim no)
+				(at 147.32 77.47 0)
+				(size 38.1 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "0d5346c7-1e91-4f3e-a250-b1615b93d843")
+			)
+			(table_cell "1.8 A (battery protection, worst case)"
+				(exclude_from_sim no)
+				(at 185.42 77.47 0)
+				(size 100.33 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "7b7a777c-e85f-4e82-abee-e89beedd9cd2")
+			)
+			(table_cell "IC702"
+				(exclude_from_sim no)
+				(at 285.75 77.47 0)
+				(size 104.14 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "322fb1fd-4200-4557-a4cf-07eb14c49def")
+			)
+			(table_cell "V_{Backup}"
+				(exclude_from_sim no)
+				(at 30.48 82.55 0)
+				(size 25.4 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "673e4113-5fbb-4fb4-a579-a7e23fd93a58")
+			)
+			(table_cell "IC702 (ADP1614) from V_{Batt}"
+				(exclude_from_sim no)
+				(at 55.88 82.55 0)
+				(size 91.44 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "bfaabf31-2b23-459d-8bbe-53151ca75189")
+			)
+			(table_cell "5.09 V"
+				(exclude_from_sim no)
+				(at 147.32 82.55 0)
+				(size 38.1 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "f32f1c8b-8fa5-4cdc-be1f-aa4b3a854861")
+			)
+			(table_cell "1.9 A at V_{Batt} = 3 V (switch limit of IC702)"
+				(exclude_from_sim no)
+				(at 185.42 82.55 0)
+				(size 100.33 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "e135a09b-cd3b-43b1-afd6-573b65aff8bd")
+			)
+			(table_cell "IC703, IN2"
+				(exclude_from_sim no)
+				(at 285.75 82.55 0)
+				(size 104.14 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "ab79da0c-eac7-4216-8239-a0531bd09242")
+			)
+			(table_cell "+5V"
+				(exclude_from_sim no)
+				(at 30.48 87.63 0)
+				(size 25.4 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "ca03f6bb-0f5c-46ca-944a-147b2d6efb81")
+			)
+			(table_cell "IC703 (TPS2121): V_{Sys} or V_{Backup}"
+				(exclude_from_sim no)
+				(at 55.88 87.63 0)
+				(size 91.44 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "ec88c46f-a8fd-4d7c-9517-451999138b00")
+			)
+			(table_cell "5.17 V / 5.09 V"
+				(exclude_from_sim no)
+				(at 147.32 87.63 0)
+				(size 38.1 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "f60c203c-ad77-4b3a-9742-c7a6928a09a1")
+			)
+			(table_cell "4.5 A"
+				(exclude_from_sim no)
+				(at 185.42 87.63 0)
+				(size 100.33 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "3cfc8c52-f5f5-421d-9276-7a9c2bc33367")
+			)
+			(table_cell "CM4, IC704, USB-A port (IC1702, 0.5 A)"
+				(exclude_from_sim no)
+				(at 285.75 87.63 0)
+				(size 104.14 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "6c024959-4eea-4222-a781-32155074b414")
+			)
+			(table_cell "+3V3"
+				(exclude_from_sim no)
+				(at 30.48 92.71 0)
+				(size 25.4 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "99521b7a-bf25-4ba9-bd47-411d73ae5f16")
+			)
+			(table_cell "IC704 (SY21113I) from +5V, enabled by the CM4"
+				(exclude_from_sim no)
+				(at 55.88 92.71 0)
+				(size 91.44 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "f48a5268-cd6e-4649-8c39-5561cd3990be")
+			)
+			(table_cell "3.31 V"
+				(exclude_from_sim no)
+				(at 147.32 92.71 0)
+				(size 38.1 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "a7135ab5-fe73-4628-a70d-6aa6248380e4")
+			)
+			(table_cell "3 A"
+				(exclude_from_sim no)
+				(at 185.42 92.71 0)
+				(size 100.33 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "2732bd21-1e70-4e1f-883d-afac61f4a6cd")
+			)
+			(table_cell "Radio modules, ESP32-C3, USB hub, peripherals"
+				(exclude_from_sim no)
+				(at 285.75 92.71 0)
+				(size 104.14 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "4afb2453-5d76-42c6-9f50-8f62bd369632")
+			)
+			(table_cell "V_{SSD}"
+				(exclude_from_sim no)
+				(at 30.48 97.79 0)
+				(size 25.4 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "018b9391-75b4-41cf-a40c-25637c54cb57")
+			)
+			(table_cell "IC1501 (ST1S14) from V_{In}"
+				(exclude_from_sim no)
+				(at 55.88 97.79 0)
+				(size 91.44 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "4f2acef3-7f2d-4edd-be37-d6938a983303")
+			)
+			(table_cell "3.29 V"
+				(exclude_from_sim no)
+				(at 147.32 97.79 0)
+				(size 38.1 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "2db90ebe-0ec0-4c8b-adb0-183ea30bfc12")
+			)
+			(table_cell "3 A"
+				(exclude_from_sim no)
+				(at 185.42 97.79 0)
+				(size 100.33 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "6b22f3d8-e328-48bf-86fa-fe1494e98ae5")
+			)
+			(table_cell "NVMe SSD, not backed up by the battery"
+				(exclude_from_sim no)
+				(at 285.75 97.79 0)
+				(size 104.14 5.08)
+				(margins 1.4288 1.4288 1.4288 1.4288)
+				(span 1 1)
+				(fill
+					(type none)
+				)
+				(effects
+					(font
+						(size 1.905 1.905)
+					)
+					(justify left top)
+				)
+				(uuid "41cc7aee-8d7d-4684-9caa-13d6afbada56")
+			)
+		)
 	)
 )

@@ -1224,13 +1224,13 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Regulator_Switching:AP3211K"
+		(symbol "Silergy:SY21113IADC"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
+			(property "Reference" "IC"
 				(at -7.62 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1241,7 +1241,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "AP3211K"
+			(property "Value" "SY21113IADC"
 				(at 0 6.35 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1252,29 +1252,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-				(at 17.78 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP3211.pdf"
-				(at 0 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "1.5A, Adjustable Step-Down Voltage Regulator, 1.4MHz Frequency, Vin=4.5..18V, Vout=0.81..15V, SOT-23-6"
+			(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1285,7 +1263,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "Step-Down PWM buck Voltage Regulator"
+			(property "Datasheet" "https://www.silergy.com/download/downloadFile?id=3604&type=product&ftype=note"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1296,7 +1274,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "SOT?23*"
+			(property "Description" "3A, Synchronous Step-Down Regulator, 500kHz, Vin=4.2..18V, Vref=0.6V, Enable, TSOT-23-6"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1307,7 +1285,62 @@
 					)
 				)
 			)
-			(symbol "AP3211K_0_1"
+			(property "manf" "Silergy"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "manf#" "SY21113IADC"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "mouser#" "445-SY21113IADC"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Step-Down buck synchronous DC/DC Voltage Regulator"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TSOT?23?6*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SY21113IADC_0_1"
 				(rectangle
 					(start -7.62 5.08)
 					(end 7.62 -5.08)
@@ -1320,7 +1353,7 @@
 					)
 				)
 			)
-			(symbol "AP3211K_1_1"
+			(symbol "SY21113IADC_1_1"
 				(pin passive line
 					(at 10.16 0 180)
 					(length 2.54)
@@ -1414,7 +1447,7 @@
 				(pin passive line
 					(at 10.16 2.54 180)
 					(length 2.54)
-					(name "SW"
+					(name "LX"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5492,8 +5525,8 @@
 		(uuid "3eeb4494-4484-4d5e-88b9-f7ececb87eb0")
 	)
 	(rectangle
-		(start 44.45 143.51)
-		(end 54.61 148.59)
+		(start 43.18 143.51)
+		(end 54.61 163.83)
 		(stroke
 			(width 0.254)
 			(type dot)
@@ -5570,7 +5603,7 @@
 		(uuid "8ebf31cb-3454-4e45-97dd-96f944f4fcda")
 	)
 	(rectangle
-		(start 290.83 186.69)
+		(start 280.67 186.69)
 		(end 405.13 241.3)
 		(stroke
 			(width 1)
@@ -5671,10 +5704,10 @@
 		)
 		(uuid "05bfacc9-a60b-4ba5-beb9-fd6b724d07f0")
 	)
-	(text_box "Priority Power MUX"
+	(text_box "3.3 V power supply"
 		(exclude_from_sim no)
-		(at 292.1 232.41 0)
-		(size 111.76 7.62)
+		(at 281.94 232.41 0)
+		(size 121.92 7.62)
 		(margins 1.9049 1.9049 1.9049 1.9049)
 		(stroke
 			(width -0.0001)
@@ -5694,7 +5727,7 @@
 		)
 		(uuid "232f4488-31db-4706-872f-cc24503acedb")
 	)
-	(text_box "DESIGN NOTE:\nSelected for 4.35 A."
+	(text_box "DESIGN NOTE:\nSelected for 5.2 A."
 		(exclude_from_sim no)
 		(at 337.82 148.59 0)
 		(size 30.48 11.43)
@@ -5763,7 +5796,7 @@
 		)
 		(uuid "5bb6b9e2-231f-4bbe-a02a-8392f506aea4")
 	)
-	(text_box "DESIGN NOTE:\nIN2 selected at V < 4.88 V and IN1 selected at V > 4.96 V."
+	(text_box "DESIGN NOTE:\nIN2 selected at V < 4.83 V and IN1 selected at V > 4.91 V."
 		(exclude_from_sim no)
 		(at 274.32 52.07 0)
 		(size 46.99 13.854)
@@ -5855,7 +5888,7 @@
 		)
 		(uuid "6f3c1bf0-a45c-4b9c-9421-fc01f5dec5b7")
 	)
-	(text_box "DESIGN NOTE:\nSet the CP2 threshold to 4.154 V."
+	(text_box "DESIGN NOTE:\nSet the CP2 threshold to 4.12 V."
 		(exclude_from_sim no)
 		(at 246.38 165.1 0)
 		(size 45.72 10.494)
@@ -5993,10 +6026,10 @@
 		)
 		(uuid "c33c5367-4aa1-49d0-952f-4f42093fa5c1")
 	)
-	(text_box "DESIGN NOTE:\nSelected for 2 MHz."
+	(text_box "DESIGN NOTE:\nSelected for 2.2 MHz."
 		(exclude_from_sim no)
-		(at 29.21 166.036 0)
-		(size 29.21 10.494)
+		(at 29.21 169.846 0)
+		(size 33.02 10.494)
 		(margins 2 2 2 2)
 		(stroke
 			(width 1)
@@ -6086,7 +6119,7 @@
 		(uuid "e3efd3e1-795b-4979-a3e5-6d399018e1e9")
 	)
 	(junction
-		(at 307.34 200.66)
+		(at 299.72 200.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0a6ef50f-1425-4059-8d4c-685c69b83f0e")
@@ -6096,6 +6129,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "0b5c6998-8547-46e8-ab5f-f9fc651bf7b1")
+	)
+	(junction
+		(at 391.16 200.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0f2925da-c2d7-4e09-ab9c-79cd41a2d267")
 	)
 	(junction
 		(at 229.87 120.65)
@@ -6182,7 +6221,7 @@
 		(uuid "4639580a-ce2b-4a76-af57-b8d63c68a2ac")
 	)
 	(junction
-		(at 349.25 200.66)
+		(at 341.63 200.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "47818857-2824-4514-955d-03704fe6549a")
@@ -6212,12 +6251,6 @@
 		(uuid "613435a1-1fb8-455c-8c0b-22bd42ab4d18")
 	)
 	(junction
-		(at 361.95 200.66)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "64ace5d1-430b-49d1-8ae3-9cb8c7f73fb9")
-	)
-	(junction
 		(at 71.12 83.82)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6236,7 +6269,7 @@
 		(uuid "7315b7ea-78bc-4a25-96d2-13164afa2498")
 	)
 	(junction
-		(at 374.65 200.66)
+		(at 378.46 200.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "77533582-e2ed-45bb-b016-1aa73b3f4778")
@@ -6266,22 +6299,10 @@
 		(uuid "7b914a02-da6a-4421-854b-e6ca112e2d2a")
 	)
 	(junction
-		(at 349.25 203.2)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7c43a7a4-9686-484f-8344-caaa755517a5")
-	)
-	(junction
 		(at 85.09 121.92)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7d9100c6-8ccd-43d5-be84-5e4ff15683f1")
-	)
-	(junction
-		(at 45.72 142.24)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7e2a6099-7e55-4cc0-9885-09c2bf53810c")
 	)
 	(junction
 		(at 162.56 111.76)
@@ -6300,6 +6321,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "88d5cff1-a73b-457c-9608-379ce6ed35ba")
+	)
+	(junction
+		(at 365.76 200.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8c6522de-2911-4d43-ae8a-32b71e5f2f35")
 	)
 	(junction
 		(at 175.26 111.76)
@@ -6380,6 +6407,12 @@
 		(uuid "d64a8ff9-4fc8-4094-a964-36fd2c5f9305")
 	)
 	(junction
+		(at 354.33 200.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e48f99c8-a570-4264-a293-9cb625f1699e")
+	)
+	(junction
 		(at 325.12 97.79)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -6398,7 +6431,7 @@
 		(uuid "f38c1c93-ed3e-4e82-ac6c-0a86214e88aa")
 	)
 	(junction
-		(at 361.95 210.82)
+		(at 354.33 210.82)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f8b5808e-c2d7-41ce-804c-eebc82804813")
@@ -6545,7 +6578,7 @@
 	)
 	(polyline
 		(pts
-			(xy 49.53 148.59) (xy 46.99 166.37)
+			(xy 48.26 163.83) (xy 45.72 170.18)
 		)
 		(stroke
 			(width 0.254)
@@ -6657,16 +6690,6 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 199.39) (xy 374.65 200.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d423e73-1e4b-4f5d-a5be-1ffd1bca9100")
-	)
-	(wire
-		(pts
 			(xy 162.56 168.91) (xy 234.95 168.91)
 		)
 		(stroke
@@ -6758,7 +6781,7 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 214.63) (xy 307.34 220.98)
+			(xy 299.72 214.63) (xy 299.72 220.98)
 		)
 		(stroke
 			(width 0)
@@ -6768,7 +6791,7 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 200.66) (xy 307.34 207.01)
+			(xy 299.72 200.66) (xy 299.72 207.01)
 		)
 		(stroke
 			(width 0)
@@ -6825,6 +6848,16 @@
 			(type default)
 		)
 		(uuid "2bb6dc0e-6891-4e31-8c16-0441196971e1")
+	)
+	(wire
+		(pts
+			(xy 378.46 200.66) (xy 391.16 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d53731d-6319-44f8-bfa5-e19dfad3a544")
 	)
 	(polyline
 		(pts
@@ -6909,7 +6942,7 @@
 	)
 	(wire
 		(pts
-			(xy 361.95 200.66) (xy 361.95 201.93)
+			(xy 354.33 200.66) (xy 354.33 201.93)
 		)
 		(stroke
 			(width 0)
@@ -7030,7 +7063,7 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 200.66) (xy 314.96 200.66)
+			(xy 299.72 200.66) (xy 307.34 200.66)
 		)
 		(stroke
 			(width 0)
@@ -7100,7 +7133,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 203.2) (xy 340.36 203.2)
+			(xy 327.66 203.2) (xy 332.74 203.2)
 		)
 		(stroke
 			(width 0)
@@ -7120,7 +7153,7 @@
 	)
 	(wire
 		(pts
-			(xy 361.95 210.82) (xy 361.95 212.09)
+			(xy 354.33 210.82) (xy 354.33 212.09)
 		)
 		(stroke
 			(width 0)
@@ -7177,6 +7210,16 @@
 			(type default)
 		)
 		(uuid "4c32b0e9-17ad-4546-b27f-b0c6709b4d1e")
+	)
+	(wire
+		(pts
+			(xy 391.16 212.09) (xy 391.16 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c6bd241-27d1-4d77-bd99-743b9758e2b1")
 	)
 	(wire
 		(pts
@@ -7450,23 +7493,13 @@
 	)
 	(wire
 		(pts
-			(xy 307.34 199.39) (xy 307.34 200.66)
+			(xy 299.72 199.39) (xy 299.72 200.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "65668e30-347e-41b1-a855-2ca907e30795")
-	)
-	(wire
-		(pts
-			(xy 39.37 142.24) (xy 45.72 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "696b6141-869a-4565-b930-88e7fe7f1b2e")
 	)
 	(wire
 		(pts
@@ -7520,7 +7553,17 @@
 	)
 	(wire
 		(pts
-			(xy 349.25 200.66) (xy 350.52 200.66)
+			(xy 365.76 200.66) (xy 378.46 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f42607c-0bc2-4d52-9669-70277f81b463")
+	)
+	(wire
+		(pts
+			(xy 341.63 200.66) (xy 342.9 200.66)
 		)
 		(stroke
 			(width 0)
@@ -7608,6 +7651,16 @@
 			(type default)
 		)
 		(uuid "7aca0742-67bd-463d-80fa-b79d09345709")
+	)
+	(wire
+		(pts
+			(xy 354.33 210.82) (xy 365.76 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ba8401d-8803-4e0a-9c82-5eb702e6f8ec")
 	)
 	(wire
 		(pts
@@ -7711,7 +7764,7 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 205.74) (xy 341.63 205.74)
+			(xy 327.66 205.74) (xy 334.01 205.74)
 		)
 		(stroke
 			(width 0)
@@ -7781,7 +7834,7 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 212.09) (xy 374.65 220.98)
+			(xy 378.46 212.09) (xy 378.46 220.98)
 		)
 		(stroke
 			(width 0)
@@ -7808,6 +7861,16 @@
 			(type default)
 		)
 		(uuid "958ac163-90d2-4a74-be31-7e828c9a8497")
+	)
+	(wire
+		(pts
+			(xy 391.16 200.66) (xy 391.16 199.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "958c9c33-b489-4d26-857f-127ec1cdb75a")
 	)
 	(wire
 		(pts
@@ -7892,6 +7955,16 @@
 	)
 	(wire
 		(pts
+			(xy 45.72 144.78) (xy 45.72 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9eaf3aec-c54b-4951-826e-eed5bb81e391")
+	)
+	(wire
+		(pts
 			(xy 120.65 113.03) (xy 120.65 111.76)
 		)
 		(stroke
@@ -7922,7 +7995,7 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 203.2) (xy 349.25 203.2)
+			(xy 340.36 203.2) (xy 341.63 203.2)
 		)
 		(stroke
 			(width 0)
@@ -7932,7 +8005,7 @@
 	)
 	(wire
 		(pts
-			(xy 361.95 200.66) (xy 374.65 200.66)
+			(xy 354.33 200.66) (xy 365.76 200.66)
 		)
 		(stroke
 			(width 0)
@@ -7969,6 +8042,16 @@
 			(type default)
 		)
 		(uuid "a9d86a42-04af-4026-9209-726fb7b1208e")
+	)
+	(wire
+		(pts
+			(xy 391.16 200.66) (xy 391.16 204.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa365261-17b7-4015-9279-fd68646825b3")
 	)
 	(wire
 		(pts
@@ -8133,7 +8216,7 @@
 	)
 	(wire
 		(pts
-			(xy 374.65 200.66) (xy 374.65 204.47)
+			(xy 378.46 200.66) (xy 378.46 204.47)
 		)
 		(stroke
 			(width 0)
@@ -8173,6 +8256,16 @@
 	)
 	(wire
 		(pts
+			(xy 365.76 201.93) (xy 365.76 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c36cc37b-dd3d-4b9b-b0da-3b001a75fb74")
+	)
+	(wire
+		(pts
 			(xy 374.65 118.11) (xy 374.65 119.38)
 		)
 		(stroke
@@ -8193,7 +8286,7 @@
 	)
 	(wire
 		(pts
-			(xy 349.25 203.2) (xy 349.25 200.66)
+			(xy 341.63 203.2) (xy 341.63 200.66)
 		)
 		(stroke
 			(width 0)
@@ -8263,7 +8356,7 @@
 	)
 	(wire
 		(pts
-			(xy 314.96 205.74) (xy 313.69 205.74)
+			(xy 307.34 205.74) (xy 306.07 205.74)
 		)
 		(stroke
 			(width 0)
@@ -8313,13 +8406,13 @@
 	)
 	(wire
 		(pts
-			(xy 349.25 220.98) (xy 349.25 212.09)
+			(xy 365.76 210.82) (xy 365.76 209.55)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cfe6dccd-787a-4331-adbc-a98b5030b909")
+		(uuid "d20ec55e-89d5-4c3b-89d9-fb54d30f2fa2")
 	)
 	(wire
 		(pts
@@ -8373,7 +8466,7 @@
 	)
 	(wire
 		(pts
-			(xy 361.95 219.71) (xy 361.95 220.98)
+			(xy 354.33 219.71) (xy 354.33 220.98)
 		)
 		(stroke
 			(width 0)
@@ -8414,7 +8507,7 @@
 	)
 	(wire
 		(pts
-			(xy 341.63 205.74) (xy 341.63 210.82)
+			(xy 334.01 205.74) (xy 334.01 210.82)
 		)
 		(stroke
 			(width 0)
@@ -8514,7 +8607,7 @@
 	)
 	(wire
 		(pts
-			(xy 349.25 200.66) (xy 335.28 200.66)
+			(xy 341.63 200.66) (xy 327.66 200.66)
 		)
 		(stroke
 			(width 0)
@@ -8544,7 +8637,7 @@
 	)
 	(wire
 		(pts
-			(xy 325.12 210.82) (xy 325.12 220.98)
+			(xy 317.5 210.82) (xy 317.5 220.98)
 		)
 		(stroke
 			(width 0)
@@ -8572,16 +8665,6 @@
 			(color 255 0 0 1)
 		)
 		(uuid "edde54aa-8191-460c-a03e-9790cca8a81e")
-	)
-	(wire
-		(pts
-			(xy 45.72 142.24) (xy 45.72 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eeb7d3cd-d0b8-4213-9794-e8e841a61660")
 	)
 	(wire
 		(pts
@@ -8625,7 +8708,7 @@
 	)
 	(wire
 		(pts
-			(xy 358.14 200.66) (xy 361.95 200.66)
+			(xy 350.52 200.66) (xy 354.33 200.66)
 		)
 		(stroke
 			(width 0)
@@ -8676,7 +8759,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 142.24) (xy 48.26 142.24)
+			(xy 39.37 142.24) (xy 48.26 142.24)
 		)
 		(stroke
 			(width 0)
@@ -8706,7 +8789,7 @@
 	)
 	(wire
 		(pts
-			(xy 361.95 210.82) (xy 361.95 209.55)
+			(xy 354.33 210.82) (xy 354.33 209.55)
 		)
 		(stroke
 			(width 0)
@@ -8726,7 +8809,7 @@
 	)
 	(wire
 		(pts
-			(xy 341.63 210.82) (xy 361.95 210.82)
+			(xy 334.01 210.82) (xy 354.33 210.82)
 		)
 		(stroke
 			(width 0)
@@ -8743,16 +8826,6 @@
 			(type default)
 		)
 		(uuid "fcb0542e-b6f1-4188-a9ea-bbf8d2d06a10")
-	)
-	(wire
-		(pts
-			(xy 349.25 203.2) (xy 349.25 204.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fcf52337-6e99-495a-bb7a-f3dc135a483f")
 	)
 	(wire
 		(pts
@@ -8818,7 +8891,7 @@
 	)
 	(hierarchical_label "Power-Enable-3V3"
 		(shape input)
-		(at 313.69 205.74 180)
+		(at 306.07 205.74 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -10094,6 +10167,120 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 365.76 205.74 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1ca864d0-a7e3-49e4-a9ab-480b58fff17c")
+		(property "Reference" "C726"
+			(at 369.57 204.4699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100p"
+			(at 369.57 207.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 364.7948 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf"
+			(at 365.76 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "100p 50V 5% C0G"
+			(at 365.76 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "manf" "KYOCERA AVX"
+			(at 365.76 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "manf#" "08055A101JAT2A"
+			(at 365.76 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" "581-08055A101J"
+			(at 365.76 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "403c0454-3116-4540-8f48-b0c8dcc3a603")
+		)
+		(pin "1"
+			(uuid "42db3927-ba36-4235-8c0b-f588f62f5ffd")
+		)
+		(instances
+			(project "Gateway"
+				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/f06537ee-772d-44d3-8c50-e0ba41038c9c"
+					(reference "C726")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 107.95 110.49 0)
 		(unit 1)
@@ -10544,8 +10731,86 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 45.72 157.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1f7531da-5fee-4374-9254-465b30884992")
+		(property "Reference" "#PWR0743"
+			(at 45.72 163.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 45.72 162.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 45.72 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 45.72 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 45.72 157.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a9141b61-6fa2-4f40-8440-cfc2ba5abed8")
+		)
+		(instances
+			(project "Gateway"
+				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/f06537ee-772d-44d3-8c50-e0ba41038c9c"
+					(reference "#PWR0743")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
-		(at 344.17 203.2 90)
+		(at 336.55 203.2 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10556,7 +10821,7 @@
 		(fields_autoplaced yes)
 		(uuid "294b147b-c96a-48be-bdaf-4f0f73bec23e")
 		(property "Reference" "C723"
-			(at 344.17 195.58 90)
+			(at 336.55 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10565,8 +10830,8 @@
 				)
 			)
 		)
-		(property "Value" "10n"
-			(at 344.17 198.12 90)
+		(property "Value" "100n"
+			(at 336.55 198.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10576,7 +10841,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 347.98 202.2348 0)
+			(at 340.36 202.2348 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10586,8 +10851,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.de/datasheet/3/5926/1/AutoMLCCKAM.pdf"
-			(at 344.17 203.2 0)
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
+			(at 336.55 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10597,8 +10862,8 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 344.17 203.2 0)
+		(property "Description" "100n 50V 10% X7R"
+			(at 336.55 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10609,7 +10874,7 @@
 			)
 		)
 		(property "manf" "KYOCERA AVX"
-			(at 344.17 203.2 0)
+			(at 336.55 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10619,8 +10884,8 @@
 				)
 			)
 		)
-		(property "manf#" "08055C103K4T4A"
-			(at 344.17 203.2 0)
+		(property "manf#" "08055C104K4Z4A"
+			(at 336.55 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10630,8 +10895,8 @@
 				)
 			)
 		)
-		(property "mouser#" "581-08055C103K4T4A"
-			(at 344.17 203.2 0)
+		(property "mouser#" "581-08055C104K4Z4A"
+			(at 336.55 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10642,7 +10907,7 @@
 			)
 		)
 		(property "Config" ""
-			(at 344.17 203.2 0)
+			(at 336.55 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10653,7 +10918,7 @@
 			)
 		)
 		(property "Manufacturer" "KYOCERA AVX"
-			(at 344.17 203.2 90)
+			(at 336.55 203.2 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10663,8 +10928,8 @@
 				)
 			)
 		)
-		(property "MPN" "08055C103K4T4A"
-			(at 344.17 203.2 90)
+		(property "MPN" "08055C104K4Z4A"
+			(at 336.55 203.2 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10674,8 +10939,19 @@
 				)
 			)
 		)
-		(property "Mouser SPN" "581-08055C103K4T4A"
-			(at 344.17 203.2 90)
+		(property "Mouser SPN" "581-08055C104K4Z4A"
+			(at 336.55 203.2 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part-DB URL" "https://inventory.lan/de/part/109/info"
+			(at 336.55 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10686,7 +10962,18 @@
 			)
 		)
 		(property "Category" "Kondensator/MLCC"
-			(at 344.17 203.2 90)
+			(at 336.55 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part-DB ID" "109"
+			(at 336.55 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11190,8 +11477,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Switching:AP3211K")
-		(at 325.12 203.2 0)
+		(lib_id "Silergy:SY21113IADC")
+		(at 317.5 203.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11201,7 +11488,7 @@
 		(dnp no)
 		(uuid "33832388-bd18-469b-92ab-f5694bf00917")
 		(property "Reference" "IC704"
-			(at 319.024 197.104 0)
+			(at 311.404 197.104 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11210,8 +11497,8 @@
 				)
 			)
 		)
-		(property "Value" "AP3211K"
-			(at 321.564 209.55 0)
+		(property "Value" "SY21113IADC"
+			(at 309.245 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11220,8 +11507,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-			(at 342.9 210.82 0)
+		(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+			(at 335.28 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11231,8 +11518,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP3211.pdf"
-			(at 325.12 194.31 0)
+		(property "Datasheet" "https://www.silergy.com/download/downloadFile?id=3604&type=product&ftype=note"
+			(at 317.5 194.31 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11242,8 +11529,8 @@
 				)
 			)
 		)
-		(property "Description" "1.5A, Adjustable Step-Down Voltage Regulator, 1.4MHz Frequency, Vin=4.5..18V, Vout=0.81..15V, SOT-23-6"
-			(at 325.12 203.2 0)
+		(property "Description" "3A, Synchronous Step-Down Regulator, 500kHz, Vin=4.2..18V, Vref=0.6V, Enable, TSOT-23-6"
+			(at 317.5 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11253,8 +11540,8 @@
 				)
 			)
 		)
-		(property "manf" "Diodes Incorporated"
-			(at 325.12 203.2 0)
+		(property "manf" "Silergy"
+			(at 317.5 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11264,8 +11551,8 @@
 				)
 			)
 		)
-		(property "manf#" "AP3211KTR-G1"
-			(at 325.12 203.2 0)
+		(property "manf#" "SY21113IADC"
+			(at 317.5 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11275,8 +11562,8 @@
 				)
 			)
 		)
-		(property "mouser#" "621-AP3211KTR-G1"
-			(at 325.12 203.2 0)
+		(property "mouser#" "445-SY21113IADC"
+			(at 317.5 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11287,7 +11574,7 @@
 			)
 		)
 		(property "Config" ""
-			(at 325.12 203.2 0)
+			(at 317.5 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11297,8 +11584,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Diodes Incorporated"
-			(at 325.12 203.2 0)
+		(property "Manufacturer" "Silergy"
+			(at 317.5 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11308,8 +11595,8 @@
 				)
 			)
 		)
-		(property "MPN" "AP3211KTR-G1"
-			(at 325.12 203.2 0)
+		(property "MPN" "SY21113IADC"
+			(at 317.5 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11319,8 +11606,8 @@
 				)
 			)
 		)
-		(property "Mouser SPN" "621-AP3211KTR-G1"
-			(at 325.12 203.2 0)
+		(property "Mouser SPN" "445-SY21113IADC"
+			(at 317.5 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11797,7 +12084,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 361.95 220.98 0)
+		(at 354.33 220.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11807,7 +12094,7 @@
 		(dnp no)
 		(uuid "3c5654c9-7533-4cfe-a84e-f9c1a7d7adac")
 		(property "Reference" "#PWR0738"
-			(at 361.95 227.33 0)
+			(at 354.33 227.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11818,7 +12105,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 361.95 226.06 0)
+			(at 354.33 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11828,7 +12115,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 361.95 220.98 0)
+			(at 354.33 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11839,7 +12126,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 361.95 220.98 0)
+			(at 354.33 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11850,7 +12137,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 361.95 220.98 0)
+			(at 354.33 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12389,7 +12676,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 361.95 215.9 0)
+		(at 354.33 215.9 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12400,7 +12687,7 @@
 		(fields_autoplaced yes)
 		(uuid "47b4d753-0e12-4f9e-929a-4c36fa8f154a")
 		(property "Reference" "R722"
-			(at 364.49 214.6299 0)
+			(at 356.87 214.6299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12410,8 +12697,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
-			(at 364.49 217.1699 0)
+		(property "Value" "22k1"
+			(at 356.87 217.1699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12422,7 +12709,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 360.172 215.9 90)
+			(at 352.552 215.9 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12432,8 +12719,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/3/40/1/cr.pdf"
-			(at 361.95 215.9 0)
+		(property "Datasheet" "https://www.mouser.de/datasheet/3/72/1/PYU_RT_1_TO_0_01_ROHS_L.pdf"
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12444,7 +12731,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 361.95 215.9 0)
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12454,8 +12741,8 @@
 				)
 			)
 		)
-		(property "manf" "Bourns"
-			(at 361.95 215.9 0)
+		(property "manf" "YAGEO"
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12465,8 +12752,8 @@
 				)
 			)
 		)
-		(property "manf#" "CR0805-FX-1002ELF"
-			(at 361.95 215.9 0)
+		(property "manf#" "RT0805BRD0722K1L"
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12476,8 +12763,8 @@
 				)
 			)
 		)
-		(property "mouser#" "652-CR0805FX-1002ELF"
-			(at 361.95 215.9 0)
+		(property "mouser#" "603-RT0805BRD0722K1L"
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12488,7 +12775,7 @@
 			)
 		)
 		(property "digikey#" ""
-			(at 361.95 215.9 0)
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12499,7 +12786,7 @@
 			)
 		)
 		(property "Config" ""
-			(at 361.95 215.9 0)
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12509,8 +12796,8 @@
 				)
 			)
 		)
-		(property "Part-DB URL" "https://inventory.lan/de/part/343/info"
-			(at 361.95 215.9 0)
+		(property "Manufacturer" "YAGEO"
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12520,8 +12807,8 @@
 				)
 			)
 		)
-		(property "Category" "Widerstand/Dickfilmwiderstand"
-			(at 361.95 215.9 0)
+		(property "MPN" "RT0805BRD0722K1L"
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12531,85 +12818,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns"
-			(at 361.95 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "CR0805-FX-1002ELF"
-			(at 361.95 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturing Status" "Active"
-			(at 361.95 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part-DB Footprint" "0805"
-			(at 361.95 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mass" "0.006 g"
-			(at 361.95 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Part-DB ID" "343"
-			(at 361.95 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser SPN" "652-CR0805FX-1002ELF"
-			(at 361.95 215.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Stock" "0"
-			(at 361.95 215.9 0)
+		(property "Mouser SPN" "603-RT0805BRD0722K1L"
+			(at 354.33 215.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12636,7 +12846,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 307.34 220.98 0)
+		(at 299.72 220.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12646,7 +12856,7 @@
 		(dnp no)
 		(uuid "4949709d-ec49-447b-bc4d-950fefa4492a")
 		(property "Reference" "#PWR0730"
-			(at 307.34 227.33 0)
+			(at 299.72 227.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12657,7 +12867,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 307.34 226.06 0)
+			(at 299.72 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12667,7 +12877,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 307.34 220.98 0)
+			(at 299.72 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12678,7 +12888,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 307.34 220.98 0)
+			(at 299.72 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12689,7 +12899,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 307.34 220.98 0)
+			(at 299.72 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13587,6 +13797,83 @@
 			(project "Gateway"
 				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/f06537ee-772d-44d3-8c50-e0ba41038c9c"
 					(reference "R705")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 391.16 220.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "53963073-aef7-45d8-a820-1ef5ff061d08")
+		(property "Reference" "#PWR0744"
+			(at 391.16 227.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 391.16 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 391.16 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 391.16 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 391.16 220.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7abb2a10-e59c-48ad-8398-8dc10f535e6b")
+		)
+		(instances
+			(project "Gateway"
+				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/f06537ee-772d-44d3-8c50-e0ba41038c9c"
+					(reference "#PWR0744")
 					(unit 1)
 				)
 			)
@@ -14840,7 +15127,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/330/info"
+		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MLAST21GBB5226MTNC12&u=M"
 			(at 146.05 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -15100,7 +15387,7 @@
 	)
 	(symbol
 		(lib_id "power:+5V")
-		(at 307.34 199.39 0)
+		(at 299.72 199.39 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15111,7 +15398,7 @@
 		(fields_autoplaced yes)
 		(uuid "7461ec3b-a3b3-47cb-9a49-6d94a550aef2")
 		(property "Reference" "#PWR0729"
-			(at 307.34 203.2 0)
+			(at 299.72 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15122,7 +15409,7 @@
 			)
 		)
 		(property "Value" "+5V"
-			(at 307.34 194.31 0)
+			(at 299.72 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15132,7 +15419,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 307.34 199.39 0)
+			(at 299.72 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15143,7 +15430,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 307.34 199.39 0)
+			(at 299.72 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15154,7 +15441,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 307.34 199.39 0)
+			(at 299.72 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16335,7 +16622,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 308.61 135.89 0)
 			(hide yes)
 			(show_name no)
@@ -16528,7 +16815,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 374.65 199.39 0)
+		(at 391.16 199.39 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16539,7 +16826,7 @@
 		(fields_autoplaced yes)
 		(uuid "8eaef00c-5113-4822-a2c7-8ceac6d9c54f")
 		(property "Reference" "#PWR0741"
-			(at 374.65 203.2 0)
+			(at 391.16 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16550,7 +16837,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 374.65 194.31 0)
+			(at 391.16 194.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16560,7 +16847,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 374.65 199.39 0)
+			(at 391.16 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16571,7 +16858,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 374.65 199.39 0)
+			(at 391.16 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16582,7 +16869,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 374.65 199.39 0)
+			(at 391.16 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16713,7 +17000,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL5030-XXX"
+		(property "Footprint" "Inductor_SMD:L_Bourns_SRP5030T"
 			(at 76.2 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -16724,7 +17011,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.de/datasheet/3/995/1/xal50xx.pdf"
+		(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/srp5030t.pdf"
 			(at 76.2 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -16746,7 +17033,7 @@
 				)
 			)
 		)
-		(property "manf" "Coilcraft"
+		(property "manf" "Bourns"
 			(at 76.2 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -16757,7 +17044,7 @@
 				)
 			)
 		)
-		(property "manf#" "XAL5030-472MEC"
+		(property "manf#" "SRP5030T-4R7M"
 			(at 76.2 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -16768,7 +17055,7 @@
 				)
 			)
 		)
-		(property "mouser#" "994-XAL5030-472MEC"
+		(property "mouser#" "652-SRP5030T-4R7M"
 			(at 76.2 204.47 0)
 			(hide yes)
 			(show_name no)
@@ -17175,242 +17462,6 @@
 			(project "Gateway"
 				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/f06537ee-772d-44d3-8c50-e0ba41038c9c"
 					(reference "R712")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 349.25 220.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9747fd6b-1d3e-4066-b4a2-64e19f446562")
-		(property "Reference" "#PWR0737"
-			(at 349.25 227.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 349.25 226.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 349.25 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 349.25 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 349.25 220.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "32fff65f-b679-426a-859f-cf67b486dea8")
-		)
-		(instances
-			(project "Gateway"
-				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/f06537ee-772d-44d3-8c50-e0ba41038c9c"
-					(reference "#PWR0737")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Schottky")
-		(at 349.25 208.28 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "97699fb6-a4de-42be-a33c-428061a45167")
-		(property "Reference" "D702"
-			(at 351.79 206.6924 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "B230A"
-			(at 351.79 209.2324 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SMA"
-			(at 349.25 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.diodes.com/part/view/B230A"
-			(at 349.25 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Schottky diode"
-			(at 349.25 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "manf" "Diodes Incorporated"
-			(at 349.25 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "manf#" "B230A-13-F"
-			(at 349.25 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "mouser#" "621-B230A-F"
-			(at 349.25 208.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Config" ""
-			(at 349.25 208.28 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Diodes Incorporated"
-			(at 349.25 208.28 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "B230A-13-F"
-			(at 349.25 208.28 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser SPN" "621-B230A-F"
-			(at 349.25 208.28 270)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a0bf6d7e-2b4e-4efe-9249-9f9f67980018")
-		)
-		(pin "2"
-			(uuid "abe86f30-8b42-4d29-8b16-5644f39a88c8")
-		)
-		(instances
-			(project "Gateway"
-				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/f06537ee-772d-44d3-8c50-e0ba41038c9c"
-					(reference "D702")
 					(unit 1)
 				)
 			)
@@ -17867,6 +17918,230 @@
 		)
 	)
 	(symbol
+		(lib_id "partdb:MLAST21GBB5226MTNC12")
+		(at 391.16 208.28 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a0c4ac80-d398-46fc-a01b-2ce575377bfa")
+		(property "Reference" "C725"
+			(at 394.97 207.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "22u"
+			(at 394.97 209.5499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 390.1948 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MLAST21GBB5226MTNC12&u=M"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "22u 25V 20% X5R"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "manf" "TAIYO YUDEN"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "manf#" "MLAST21GBB5226MTNC12"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "mouser#" "963-MLAST21GBB5226MT"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Config" ""
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part-DB URL" "https://inventory.lan/de/part/330/info"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Category" "Kondensator/MLCC"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "TAIYO YUDEN"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MLAST21GBB5226MTNC12"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturing Status" "Active"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part-DB Footprint" "0805"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Part-DB ID" "330"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser SPN" "963-MLAST21GBB5226MT"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Stock" "0"
+			(at 391.16 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "b483bc37-a6d0-4b69-b358-7e1320b32de1")
+		)
+		(pin "1"
+			(uuid "1af6a572-0fed-4859-a431-283ffc3ddf43")
+		)
+		(instances
+			(project "Gateway"
+				(path "/d5742f03-3b1a-42e5-a384-018bd4b919aa/c5103ceb-5325-4a84-a025-9638a412984e/f06537ee-772d-44d3-8c50-e0ba41038c9c"
+					(reference "C725")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 229.87 143.51 0)
 		(unit 1)
@@ -17988,7 +18263,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/330/info"
+		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MLAST21GBB5226MTNC12&u=M"
 			(at 120.65 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -18405,7 +18680,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 361.95 205.74 0)
+		(at 354.33 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18416,7 +18691,7 @@
 		(fields_autoplaced yes)
 		(uuid "b2e071db-2292-4fde-9159-7fb27789a0fa")
 		(property "Reference" "R721"
-			(at 364.49 204.4699 0)
+			(at 356.87 204.4699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18426,8 +18701,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "30k9"
-			(at 364.49 207.0099 0)
+		(property "Value" "100k"
+			(at 356.87 207.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18438,7 +18713,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 360.172 205.74 90)
+			(at 352.552 205.74 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18448,8 +18723,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/3/40/1/cr.pdf"
-			(at 361.95 205.74 0)
+		(property "Datasheet" "https://www.mouser.com/datasheet/2/447/PYu_RT_1_to_0_01_RoHS_L_15-3461507.pdf"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18459,8 +18734,8 @@
 				)
 			)
 		)
-		(property "Description" "Resistor"
-			(at 361.95 205.74 0)
+		(property "Description" "100k 125mW 1%"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18470,8 +18745,8 @@
 				)
 			)
 		)
-		(property "manf" "Bourns"
-			(at 361.95 205.74 0)
+		(property "manf" "YAGEO"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18481,8 +18756,8 @@
 				)
 			)
 		)
-		(property "manf#" "CR0805-FX-3092ELF"
-			(at 361.95 205.74 0)
+		(property "manf#" "RT0805FRE13100KL"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18492,8 +18767,8 @@
 				)
 			)
 		)
-		(property "mouser#" "652-CR0805FX-3092ELF"
-			(at 361.95 205.74 0)
+		(property "mouser#" "603-RT0805FRE13100KL"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18504,7 +18779,7 @@
 			)
 		)
 		(property "Config" ""
-			(at 361.95 205.74 0)
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18514,8 +18789,8 @@
 				)
 			)
 		)
-		(property "Category" "Widerstand/Dickfilmwiderstand"
-			(at 361.95 205.74 0)
+		(property "Manufacturer" "YAGEO"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18525,8 +18800,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Bourns"
-			(at 361.95 205.74 0)
+		(property "MPN" "RT0805FRE13100KL"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18536,8 +18811,8 @@
 				)
 			)
 		)
-		(property "MPN" "CR0805-FX-3092ELF"
-			(at 361.95 205.74 0)
+		(property "Mouser SPN" "603-RT0805FRE13100KL"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18547,8 +18822,8 @@
 				)
 			)
 		)
-		(property "Manufacturing Status" "Active"
-			(at 361.95 205.74 0)
+		(property "Part-DB URL" "https://inventory.lan/de/part/66/info"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18558,8 +18833,8 @@
 				)
 			)
 		)
-		(property "Mass" "0.006 g"
-			(at 361.95 205.74 0)
+		(property "Category" "Widerstand/Dünnfilmwiderstand"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18569,8 +18844,8 @@
 				)
 			)
 		)
-		(property "Mouser SPN" "652-CR0805FX-3092ELF"
-			(at 361.95 205.74 0)
+		(property "Part-DB ID" "66"
+			(at 354.33 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18865,7 +19140,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 325.12 220.98 0)
+		(at 317.5 220.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18875,7 +19150,7 @@
 		(dnp no)
 		(uuid "bd03be94-b2e1-4faf-bfef-d81bcd2cf071")
 		(property "Reference" "#PWR0736"
-			(at 325.12 227.33 0)
+			(at 317.5 227.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18886,7 +19161,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 325.12 226.06 0)
+			(at 317.5 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18896,7 +19171,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 325.12 220.98 0)
+			(at 317.5 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18907,7 +19182,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 325.12 220.98 0)
+			(at 317.5 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18918,7 +19193,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 325.12 220.98 0)
+			(at 317.5 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19644,7 +19919,7 @@
 	)
 	(symbol
 		(lib_id "partdb:MLAST21GBB5226MTNC12")
-		(at 374.65 208.28 180)
+		(at 378.46 208.28 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19654,7 +19929,7 @@
 		(dnp no)
 		(uuid "c2f273ca-7af5-42b9-a1bb-7fc5a3ce6e8a")
 		(property "Reference" "C724"
-			(at 378.46 207.0099 0)
+			(at 382.27 207.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19665,7 +19940,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at 378.46 209.5499 0)
+			(at 382.27 209.5499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19676,7 +19951,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 373.6848 204.47 0)
+			(at 377.4948 204.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19686,8 +19961,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/330/info"
-			(at 374.65 208.28 0)
+		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MLAST21GBB5226MTNC12&u=M"
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19698,7 +19973,7 @@
 			)
 		)
 		(property "Description" "22u 25V 20% X5R"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19709,7 +19984,7 @@
 			)
 		)
 		(property "manf" "TAIYO YUDEN"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19720,7 +19995,7 @@
 			)
 		)
 		(property "manf#" "MLAST21GBB5226MTNC12"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19731,7 +20006,7 @@
 			)
 		)
 		(property "mouser#" "963-MLAST21GBB5226MT"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19742,7 +20017,7 @@
 			)
 		)
 		(property "Config" ""
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19753,7 +20028,7 @@
 			)
 		)
 		(property "Part-DB URL" "https://inventory.lan/de/part/330/info"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19764,7 +20039,7 @@
 			)
 		)
 		(property "Category" "Kondensator/MLCC"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19775,7 +20050,7 @@
 			)
 		)
 		(property "Manufacturer" "TAIYO YUDEN"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19786,7 +20061,7 @@
 			)
 		)
 		(property "MPN" "MLAST21GBB5226MTNC12"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19797,7 +20072,7 @@
 			)
 		)
 		(property "Manufacturing Status" "Active"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19808,7 +20083,7 @@
 			)
 		)
 		(property "Part-DB Footprint" "0805"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19819,7 +20094,7 @@
 			)
 		)
 		(property "Part-DB ID" "330"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19830,7 +20105,7 @@
 			)
 		)
 		(property "Mouser SPN" "963-MLAST21GBB5226MT"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19841,7 +20116,7 @@
 			)
 		)
 		(property "Stock" "0"
-			(at 374.65 208.28 0)
+			(at 378.46 208.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20386,7 +20661,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 307.34 210.82 0)
+		(at 299.72 210.82 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -20397,7 +20672,7 @@
 		(dnp no)
 		(uuid "d1327dac-9540-4753-8b02-682ebb1718b6")
 		(property "Reference" "C719"
-			(at 303.53 209.5499 0)
+			(at 295.91 209.5499 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20408,7 +20683,7 @@
 			)
 		)
 		(property "Value" "10u"
-			(at 303.53 212.0899 0)
+			(at 295.91 212.0899 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20419,7 +20694,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 306.3748 214.63 0)
+			(at 298.7548 214.63 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20430,7 +20705,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/KGM_Series_e.pdf"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20440,8 +20715,8 @@
 				)
 			)
 		)
-		(property "Description" "Unpolarized capacitor"
-			(at 307.34 210.82 0)
+		(property "Description" "10u 25V 10% X6S"
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20452,7 +20727,7 @@
 			)
 		)
 		(property "manf" "KYOCERA AVX"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20463,7 +20738,7 @@
 			)
 		)
 		(property "manf#" "KGM21FS61E106KU"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20474,7 +20749,7 @@
 			)
 		)
 		(property "mouser#" "581-KGM21FS61E106KU"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20485,7 +20760,7 @@
 			)
 		)
 		(property "Part-DB URL" "https://inventory.lan/de/part/393/info"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20496,7 +20771,7 @@
 			)
 		)
 		(property "Category" "Kondensator/MLCC"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20507,7 +20782,7 @@
 			)
 		)
 		(property "Manufacturer" "KYOCERA AVX"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20518,7 +20793,7 @@
 			)
 		)
 		(property "MPN" "KGM21FS61E106KU"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20529,7 +20804,7 @@
 			)
 		)
 		(property "Manufacturing Status" "Active"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20540,7 +20815,7 @@
 			)
 		)
 		(property "Part-DB Footprint" "0805"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20551,7 +20826,7 @@
 			)
 		)
 		(property "Part-DB ID" "393"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20562,7 +20837,7 @@
 			)
 		)
 		(property "Mouser SPN" "581-KGM21FS61E106KU"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20573,7 +20848,7 @@
 			)
 		)
 		(property "Stock" "0"
-			(at 307.34 210.82 0)
+			(at 299.72 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20720,7 +20995,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/330/info"
+		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MLAST21GBB5226MTNC12&u=M"
 			(at 133.35 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -21058,7 +21333,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/330/info"
+		(property "Datasheet" "https://ds.yuden.co.jp/TYCOMPAS/or/detail?pn=MLAST21GBB5226MTNC12&u=M"
 			(at 107.95 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -21355,7 +21630,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 374.65 220.98 0)
+		(at 378.46 220.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21365,7 +21640,7 @@
 		(dnp no)
 		(uuid "dc26328b-a348-48de-8544-0e89d292504e")
 		(property "Reference" "#PWR0742"
-			(at 374.65 227.33 0)
+			(at 378.46 227.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21376,7 +21651,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 374.65 226.06 0)
+			(at 378.46 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21386,7 +21661,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 374.65 220.98 0)
+			(at 378.46 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21397,7 +21672,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 374.65 220.98 0)
+			(at 378.46 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21408,7 +21683,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 374.65 220.98 0)
+			(at 378.46 220.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21843,7 +22118,7 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 354.33 200.66 90)
+		(at 346.71 200.66 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21854,7 +22129,7 @@
 		(fields_autoplaced yes)
 		(uuid "e7bbf047-ac47-46b9-a345-f9d90c3a8573")
 		(property "Reference" "L703"
-			(at 354.33 195.58 90)
+			(at 346.71 195.58 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21864,7 +22139,7 @@
 			)
 		)
 		(property "Value" "4u7"
-			(at 354.33 198.12 90)
+			(at 346.71 198.12 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21873,8 +22148,8 @@
 				)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_Coilcraft_XAL5030-XXX"
-			(at 354.33 200.66 0)
+		(property "Footprint" "Inductor_SMD:L_Bourns_SRP5030T"
+			(at 346.71 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21884,8 +22159,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.coilcraft.com/pdfs/xal50xx.pdf"
-			(at 354.33 200.66 0)
+		(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/srp5030t.pdf"
+			(at 346.71 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21896,7 +22171,7 @@
 			)
 		)
 		(property "Description" "Inductor"
-			(at 354.33 200.66 0)
+			(at 346.71 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21906,8 +22181,8 @@
 				)
 			)
 		)
-		(property "manf" "Coilcraft"
-			(at 354.33 200.66 0)
+		(property "manf" "Bourns"
+			(at 346.71 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21917,8 +22192,8 @@
 				)
 			)
 		)
-		(property "manf#" "XAL5030-472MEC"
-			(at 354.33 200.66 0)
+		(property "manf#" "SRP5030T-4R7M"
+			(at 346.71 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21928,8 +22203,8 @@
 				)
 			)
 		)
-		(property "mouser#" "994-XAL5030-472MEC"
-			(at 354.33 200.66 0)
+		(property "mouser#" "652-SRP5030T-4R7M"
+			(at 346.71 200.66 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21940,7 +22215,7 @@
 			)
 		)
 		(property "Config" ""
-			(at 354.33 200.66 90)
+			(at 346.71 200.66 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21950,8 +22225,8 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Coilcraft"
-			(at 354.33 200.66 90)
+		(property "Manufacturer" "Bourns"
+			(at 346.71 200.66 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21961,8 +22236,8 @@
 				)
 			)
 		)
-		(property "MPN" "XAL5030-472MEC"
-			(at 354.33 200.66 90)
+		(property "MPN" "SRP5030T-4R7M"
+			(at 346.71 200.66 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21972,8 +22247,8 @@
 				)
 			)
 		)
-		(property "Mouser SPN" "994-XAL5030-472MEC"
-			(at 354.33 200.66 90)
+		(property "Mouser SPN" "652-SRP5030T-4R7M"
+			(at 346.71 200.66 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22447,7 +22722,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://inventory.lan/de/part/109/info"
+		(property "Datasheet" "https://www.mouser.com/datasheet/3/5926/1/AutoMLCCKAF.pdf"
 			(at 95.25 116.84 0)
 			(hide yes)
 			(show_name no)

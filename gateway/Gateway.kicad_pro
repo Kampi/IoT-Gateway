@@ -78,11 +78,11 @@
       ],
       "drc_exclusions": [
         [
-          "courtyards_overlap|271105000|206105000|069ac545-cc06-4720-84db-fa28134de898|8e848fc8-871d-46f4-831b-0b168d1e8483",
+          "courtyards_overlap|274853946|207383315|069ac545-cc06-4720-84db-fa28134de898|8e848fc8-871d-46f4-831b-0b168d1e8483",
           "Abstandsbolzen"
         ],
         [
-          "courtyards_overlap|303695000|206205000|1a0db9f5-7bd3-4537-bc9a-f78eb5833ab1|8e848fc8-871d-46f4-831b-0b168d1e8483",
+          "courtyards_overlap|299053946|207483315|1a0db9f5-7bd3-4537-bc9a-f78eb5833ab1|8e848fc8-871d-46f4-831b-0b168d1e8483",
           "Abstandsbolzen"
         ]
       ],
@@ -188,7 +188,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -200,7 +199,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -212,7 +210,6 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
-          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -612,8 +609,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": {},
-    "netclass_assignments": {},
+    "net_colors": null,
+    "netclass_assignments": null,
     "netclass_patterns": [
       {
         "netclass": "Ethernet_100",
@@ -835,6 +832,54 @@
           "label": "digikey#",
           "name": "digikey#",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "HIGH_PROFILE:Description",
+          "name": "HIGH_PROFILE:Description",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "HIGH_PROFILE:manf#",
+          "name": "HIGH_PROFILE:manf#",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Device",
+          "name": "Sim.Device",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Pins",
+          "name": "Sim.Pins",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Sim.Type",
+          "name": "Sim.Type",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "HIGH_PROFILE:mouser#",
+          "name": "HIGH_PROFILE:mouser#",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "assembly",
+          "name": "assembly",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "HIGH_PROFILE:Datasheet",
+          "name": "HIGH_PROFILE:Datasheet",
+          "show": false
         }
       ],
       "filter_string": "",
@@ -961,7 +1006,7 @@
         "uuid": "d5742f03-3b1a-42e5-a384-018bd4b919aa"
       }
     ],
-    "used_designators": "#FLG601,#FLG701-704,#FLG801-802,#FLG1401,#FLG1501,#FLG1601,#FLG1701,#PWR601-616,#PWR701-742,#PWR801-821,#PWR901-917,#PWR1001-1008,#PWR1101-1108,#PWR1201-1212,#PWR1301-1307,#PWR1401-1436,#PWR1501-1516,#PWR1601-1609,#PWR1701-1725,#PWR1801-1812,AE901,AE1001,AE1101,AE1201,AE1301,AE1801,BAT801,BAT1401,C601-603,C701-724,C801-809,C1001-1003,C1101-1102,C1201-1202,C1301-1302,C1401-1411,C1501-1511,C1601-1607,C1701-1713,C1801-1803,D701-702,D1401-1402,D1501,D1601-1604,H901-912,H1001-1002,H1501-1502,IC601-603,IC701-704,IC801-804,IC901,IC1401-1407,IC1501,IC1601,IC1701-1702,JP801,JP1401,JP1801,L701-703,L801,L1501,LED901-902,LED1001,LED1101,LED1201-1202,LED1301,LED1801,M901,M1001,M1101,M1201,M1301,M1501,M1601,M1801,MP901-902,MP1001,MP1101,MP1201,MP1301,MP1801,Q701,Q801-803,Q1001,Q1101,Q1201,Q1301,Q1801,R601-611,R701-723,R801-815,R901-909,R1001-1002,R1101-1105,R1201-1208,R1301-1304,R1401-1407,R1501-1507,R1601-1607,R1701-1707,R1801-1804,SW901,TH801,TP601-603,TP701-705,TP801-804,TP901-902,TP1101,TP1201-1202,TP1301,TP1501-1502,TP1601-1605,TP1801,U601,X601,X901-903,X1001,X1201-1202,X1401-1403,X1501,X1601,X1701,X1801,Y1401,Y1701",
+    "used_designators": "C726",
     "variants": []
   },
   "sheets": [
