@@ -12,6 +12,7 @@
 - Add an RS485 port X1405 with the USB-UART IC1406 (FT230XQ) on port 1 of the hub, the transceiver IC1407 (THVD1400D), the TVS diode D1402 (SM712) and a switchable 120 Ohm termination (JP1402) (#9)
 - Add the ESP32-C3 module M1801 (ESP32-C3-WROOM-02U-N4) as ESP-NOW bridge on port 4 of the hub, ESP-Enable on P2 of the GPIO expander IC902 (#9)
 - Add the surge protection IC601 (TVS1800DRVR) on the DC input: hot plugging a 12 V adapter causes spikes above 30 V, the absolute maximum of the TPS2121 IC602 is 24 V (#41)
+- Add the reverse polarity protection Q601 (P-channel MOSFET DMP4015SK3Q-13) with the gate resistor R612 (10k) between the DC jack X601 and IC601: with a reversed adapter the TVS diode IC601 shorted the input (#41)
 - Add the global 3.3 V buck converter IC704 (SY21113IADC, 3 A, synchronous) on the Power sheet for the radio modules and the USB hub: inductor L703 (4.7 uH, SRP5030T-4R7M like L701), feedback divider R721/R722 (100k/22k1) with the feedforward capacitor C726 (100 pF) for 3.31 V (#41)
 - Add the second PoE bridge rectifier D1605 to D1608 for the second pair set and the TVS diode D1609 (SMAJ58A) on the input of the PoE module M1601, bridge rectifiers with 100 V diodes B2100A-13-F instead of SS36 (#41)
 
@@ -21,6 +22,8 @@
 - Replace the obsolete I/O expander IC1404 PCF8574ATS with PCF8574APWR, same pinout and I2C address, footprint TSSOP-20 (#41)
 - Replace the thermistor TH801 with TX08F103F3435ER, the NCP21XH103J03RB is not available, the temperature window of IC801 is unchanged (#41)
 - Replace the inductor L701 XAL5030-472MEC with SRP5030T-4R7M, the XAL5030-472MEC is not in stock (#41)
+- Replace the 1 uF capacitors C702 and C1801 with 08055C105KAT2A (50 V, X7R), the Y5V type 08053G105MAT2A loses a large part of its capacitance over temperature and voltage (#41)
+- Update `docs/Calculations.xlsx`: 3.3 V loads through the buck converter IC704, charge current of 1 A, current references (#41)
 - Update the GitHub Actions of the PCB pipeline to Node.js 24 and repair the caches of the 3D models and KiCost (#41)
 - Unify the test points: Value ~, TP801, TP901 and TP902 excluded from the position files, TP1301 without the Config +WMBUS (KiBot stops with an error in the assembly document) (#41)
 - Rename the jumpers J801 and J1801 to JP801 and JP1801, change the Value of the M.2 socket X1501 from mPCIe to NVMe, of the debug connector X1201 from DEBUG to SWD and the text size of X1402 to 0.8 mm (#41)
