@@ -1,0 +1,40 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# Flash the ESP-NOW bridge firmware of the ESP32-C3 over its USB Serial/JTAG
+# port with esptool.
+#
+#   flash-espnow [image]      default: @ESPNOW_FW@
+#
+# The image contains bootloader, partition table and application (offset 0).
+# The USB controller resets the chip into its bootloader. If a broken firmware
+# disabled the USB port, close JP1801 (boot mode) and reset the ESP32-C3:
+# systemctl restart module-reset@esp
+set -eu
+
+IMAGE=${1:-@ESPNOW_FW@}
+DEV=/dev/espnow
+
+log() { echo "[flash-espnow] $*"; }
+
+[ -f "${IMAGE}" ] || { log "image ${IMAGE} not found"; exit 1; }
+[ -e "${DEV}" ] || { log "${DEV} not found"; exit 1; }
+
+cleanup() {
+    systemctl unmask --runtime --quiet espnow2mqtt
+    log "starting espnow2mqtt again"
+    systemctl start --no-block espnow2mqtt || true
+}
+trap cleanup EXIT
+
+# Masked: the port can appear again during the resets and udev would start it
+log "stopping espnow2mqtt (releases ${DEV})"
+systemctl mask --runtime --quiet --now espnow2mqtt
+
+log "writing ${IMAGE}"
+esptool.py --chip esp32c3 --port "${DEV}" --before usb_reset --after hard_reset \
+    write_flash 0x0 "${IMAGE}"
+# Let the new firmware enumerate before the bridge starts
+sleep 2
+log "done"

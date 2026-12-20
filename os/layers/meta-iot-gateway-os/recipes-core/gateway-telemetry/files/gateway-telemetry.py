@@ -13,6 +13,7 @@ import subprocess
 import sys
 import threading
 import time
+
 import paho.mqtt.client as mqtt
 
 log = logging.getLogger("gateway-telemetry")
@@ -55,6 +56,9 @@ RECEIVER_DEVICES = {
 # gateway offline.
 LORA_STATS_TIMEOUT_S = 90
 
+# Wi-Fi interface of the signal strength sensor (empty = no sensor)
+WIFI_IFACE = os.environ.get("WIFI_IFACE", "wlan0")
+
 SYSTEMD_UNIT_DIRS = ("/etc/systemd/system", "/usr/lib/systemd/system", "/lib/systemd/system")
 
 
@@ -79,7 +83,8 @@ def unit_active_seconds(unit):
     """Seconds the unit has been active without interruption, None if not active."""
     out = subprocess.run(
         ["systemctl", "show", unit, "-p", "ActiveState", "-p", "ActiveEnterTimestampMonotonic"],
-        capture_output=True, text=True,
+        capture_output=True,
+        text=True,
     ).stdout
     props = dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
     if props.get("ActiveState") != "active":
@@ -91,7 +96,8 @@ def unit_active_seconds(unit):
 def unit_active(unit):
     out = subprocess.run(
         ["systemctl", "show", unit, "-p", "ActiveState", "-p", "ActiveEnterTimestampMonotonic"],
-        capture_output=True, text=True,
+        capture_output=True,
+        text=True,
     ).stdout
     props = dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
     if props.get("ActiveState") != "active":
@@ -103,8 +109,9 @@ def unit_active(unit):
 
 def unit_holds_device(unit, device):
     """True if the unit's main process has the device open."""
-    pid = subprocess.run(["systemctl", "show", unit, "-p", "MainPID", "--value"],
-                         capture_output=True, text=True).stdout.strip()
+    pid = subprocess.run(
+        ["systemctl", "show", unit, "-p", "MainPID", "--value"], capture_output=True, text=True
+    ).stdout.strip()
     if not pid or pid == "0":
         return False
     target = os.path.realpath(device)
@@ -323,8 +330,8 @@ def gpio_values(lines):
 
 
 def read_supply_source():
-    """Mainboard supply: TPS2121 IC704 (mains / battery, POWER_SOURCE_LINES
-    first line, 1 = battery) and IC601 (DC jack / PoE, second line, 1 = DC
+    """Mainboard supply: TPS2121 IC703 (mains / battery, POWER_SOURCE_LINES
+    first line, 1 = battery) and IC602 (DC jack / PoE, second line, 1 = DC
     jack, not inverted)."""
     lines = os.environ.get("POWER_SOURCE_LINES", "").split()
     if len(lines) != 2:
@@ -336,17 +343,6 @@ def read_supply_source():
     if battery:
         return "Battery"
     return "DC" if dc_jack else "PoE"
-
-
-def find_iio(name):
-    for path in sorted(glob.glob("/sys/bus/iio/devices/iio:device*")):
-        try:
-            with open(os.path.join(path, "name")) as f:
-                if f.read().strip() == name:
-                    return path
-        except OSError:
-            continue
-    return None
 
 
 def find_hwmon(name):
@@ -383,9 +379,70 @@ def read_mem_used_percent():
     return (total - available) / total * 100.0
 
 
-def read_disk_used_percent(path="/"):
+def read_disk_used_percent(path="/data"):
+    # DATA partition: everything the gateway writes ends up there, the rootfs
+    # is read-only and never changes its usage.
     stat = os.statvfs(path)
     return (stat.f_blocks - stat.f_bfree) / stat.f_blocks * 100.0
+
+
+# eMMC wear (JEDEC life time estimation of type A and B cells, "0x01 0x02")
+EMMC_LIFE_TIME_FILE = "/sys/block/mmcblk0/device/life_time"
+
+
+def read_emmc_wear_percent():
+    """Used eMMC life time in steps of 10 %, upper end of the range (0x01 =
+    0-10 % -> 10), the worse of both cell types. 110 = estimated life time
+    exceeded (0x0B), None = not reported by the eMMC."""
+    with open(EMMC_LIFE_TIME_FILE) as f:
+        worst = max((int(value, 16) for value in f.read().split()), default=0)
+    return worst * 10 if 1 <= worst <= 11 else None
+
+
+def read_wifi_signal_dbm():
+    """Signal of the access point, None while not connected."""
+    try:
+        out = subprocess.run(["iw", "dev", WIFI_IFACE, "link"], capture_output=True, text=True, timeout=5).stdout
+    except subprocess.TimeoutExpired:
+        return None
+    match = re.search(r"signal:\s*(-?\d+)", out)
+    return int(match.group(1)) if match else None
+
+
+# gateway-backup: configuration and the result of the last runs
+BACKUP_CONF = "/etc/default/gateway-backup"
+BACKUP_STATE_DIR = "/var/lib/gateway-backup"
+# The backup runs daily, older than this = at least one run was missed
+BACKUP_MAX_AGE_S = 48 * 3600
+
+
+def backup_configured():
+    """A destination is set (GATEWAY_BACKUP_REMOTE), otherwise every run is skipped."""
+    try:
+        with open(BACKUP_CONF) as f:
+            for line in f:
+                key, _, value = line.strip().partition("=")
+                if key == "GATEWAY_BACKUP_REMOTE":
+                    return bool(value.strip("\"' "))
+    except OSError:
+        pass
+    return False
+
+
+def read_backup_state():
+    """(time of the last successful backup, problem), None = not known yet."""
+    try:
+        last_success = read_int(os.path.join(BACKUP_STATE_DIR, "last-success"))
+    except (OSError, ValueError):
+        last_success = None
+    try:
+        with open(os.path.join(BACKUP_STATE_DIR, "last-result")) as f:
+            failed = f.read().strip() != "ok"
+    except OSError:
+        failed = None
+    if last_success is not None and time.time() - last_success > BACKUP_MAX_AGE_S:
+        return last_success, True
+    return last_success, failed
 
 
 def read_uptime_seconds():
@@ -403,7 +460,9 @@ class Sensor:
         self.precision = precision
 
     def read(self):
-        return round(self.read_fn(), self.precision)
+        # None = no value at the moment, "unknown" in Home Assistant
+        value = self.read_fn()
+        return None if value is None else round(value, self.precision)
 
 
 def build_sensors():
@@ -415,40 +474,38 @@ def build_sensors():
         Sensor("uptime", "Uptime", "s", read_uptime_seconds, device_class="duration", precision=0),
     ]
 
-    # INA219 power monitor (ina2xx hwmon driver): bus voltage in mV (in1),
+    # INA219 power monitor (ina2xx hwmon driver): bus voltage V_In in mV (in1),
     # current in mA (curr1), power in uW (power1)
     ina = find_hwmon("ina219")
     if ina:
         sensors += [
-            Sensor("supply_voltage", "Supply Voltage", "V",
-                   lambda: read_int(os.path.join(ina, "in1_input")) / 1000.0, device_class="voltage", precision=2),
-            Sensor("supply_current", "Supply Current", "mA",
-                   lambda: read_int(os.path.join(ina, "curr1_input")), device_class="current", precision=0),
-            Sensor("supply_power", "Supply Power", "W",
-                   lambda: read_int(os.path.join(ina, "power1_input")) / 1000000.0, device_class="power", precision=2),
+            Sensor(
+                "supply_voltage",
+                "Supply Voltage",
+                "V",
+                lambda: read_int(os.path.join(ina, "in1_input")) / 1000.0,
+                device_class="voltage",
+                precision=2,
+            ),
+            Sensor(
+                "supply_current",
+                "Supply Current",
+                "mA",
+                lambda: read_int(os.path.join(ina, "curr1_input")),
+                device_class="current",
+                precision=0,
+            ),
+            Sensor(
+                "supply_power",
+                "Supply Power",
+                "W",
+                lambda: read_int(os.path.join(ina, "power1_input")) / 1000000.0,
+                device_class="power",
+                precision=2,
+            ),
         ]
     else:
         log.info("No INA219 power monitor found under /sys/class/hwmon, skipping supply sensors")
-
-    # Input voltage: channel of an IIO ADC (INPUT_VOLTAGE_IIO_DEVICE, e.g.
-    # ads1015) behind a resistor divider. Rev 2.0.0 has no ADC: V_In is the
-    # bus voltage of the INA219 ("Supply Voltage") and the channel is empty.
-    channel = os.environ.get("INPUT_VOLTAGE_CHANNEL", "")
-    iio_name = os.environ.get("INPUT_VOLTAGE_IIO_DEVICE", "ads1015")
-    adc = find_iio(iio_name) if channel else None
-    if adc:
-        divider = float(os.environ.get("INPUT_VOLTAGE_DIVIDER", "1"))
-        raw = os.path.join(adc, f"in_voltage{channel}_raw")
-        scale = os.path.join(adc, f"in_voltage{channel}_scale")
-
-        def read_input_voltage():
-            with open(raw) as f_raw, open(scale) as f_scale:
-                return int(f_raw.read()) * float(f_scale.read()) * divider / 1000.0
-
-        sensors.append(Sensor("input_voltage", "Input Voltage", "V", read_input_voltage,
-                              device_class="voltage", precision=2))
-    elif channel:
-        log.info("No %s ADC found under /sys/bus/iio, skipping input voltage sensor", iio_name)
 
     battery_path = find_battery_capacity_path()
     if battery_path:
@@ -457,6 +514,36 @@ def build_sensors():
         )
     else:
         log.info("No battery fuel gauge found under /sys/class/power_supply, skipping battery sensor")
+
+    try:
+        emmc_wear = read_emmc_wear_percent()
+    except (OSError, ValueError):
+        emmc_wear = None
+    if emmc_wear is not None:
+        sensors.append(Sensor("emmc_wear", "eMMC Wear", "%", read_emmc_wear_percent, precision=0))
+    else:
+        log.info("eMMC reports no life time estimation, skipping wear sensor")
+
+    nvme = find_hwmon("nvme")
+    if nvme:
+        sensors.append(
+            Sensor(
+                "nvme_temp",
+                "NVMe Temperature",
+                "°C",
+                lambda: read_int(os.path.join(nvme, "temp1_input")) / 1000.0,
+                device_class="temperature",
+            )
+        )
+    else:
+        log.info("No NVMe SSD found under /sys/class/hwmon, skipping temperature sensor")
+
+    if WIFI_IFACE:
+        sensors.append(
+            Sensor(
+                "wifi_signal", "Wi-Fi Signal", "dBm", read_wifi_signal_dbm, device_class="signal_strength", precision=0
+            )
+        )
 
     return sensors
 
@@ -470,6 +557,7 @@ class GatewayTelemetry:
         self.restart_topic = f"gateway/{self.device_id}/command/restart"
         self.service_topic = f"gateway/{self.device_id}/service"
         self.power_topic = f"gateway/{self.device_id}/power"
+        self.backup_topic = f"gateway/{self.device_id}/backup"
         self.status_services = {
             key: units for key, (_, units) in SERVICE_STATUS.items() if all(unit_installed(u) for u in units)
         }
@@ -587,53 +675,104 @@ class GatewayTelemetry:
         # Mains/battery (gateway-power-monitor): binary sensor + events
         # (on_battery, mains_restored, shutdown) for Home Assistant automations
         power = [
-            (f"{self.args.discovery_prefix}/binary_sensor/{self.device_id}/mains_power/config", {
-                "name": "Mains Power",
-                "unique_id": f"{self.device_id}_mains_power",
-                "state_topic": f"{self.power_topic}/mains",
-                "availability_topic": self.availability_topic,
-                "device_class": "power",
-                "device": device,
-            }),
-            (f"{self.args.discovery_prefix}/event/{self.device_id}/power_event/config", {
-                "name": "Power Event",
-                "unique_id": f"{self.device_id}_power_event",
-                "state_topic": f"{self.power_topic}/event",
-                "event_types": ["on_battery", "mains_restored", "shutdown"],
-                "device": device,
-            }),
+            (
+                f"{self.args.discovery_prefix}/binary_sensor/{self.device_id}/mains_power/config",
+                {
+                    "name": "Mains Power",
+                    "unique_id": f"{self.device_id}_mains_power",
+                    "state_topic": f"{self.power_topic}/mains",
+                    "availability_topic": self.availability_topic,
+                    "device_class": "power",
+                    "device": device,
+                },
+            ),
+            (
+                f"{self.args.discovery_prefix}/event/{self.device_id}/power_event/config",
+                {
+                    "name": "Power Event",
+                    "unique_id": f"{self.device_id}_power_event",
+                    "state_topic": f"{self.power_topic}/event",
+                    "event_types": ["on_battery", "mains_restored", "shutdown"],
+                    "device": device,
+                },
+            ),
         ]
         monitored = os.path.exists(POWER_STATE_FILE)
         topic = f"{self.args.discovery_prefix}/sensor/{self.device_id}/power_source/config"
         if read_supply_source():
-            self.client.publish(topic, json.dumps({
-                "name": "Power Source",
-                "unique_id": f"{self.device_id}_power_source",
-                "state_topic": f"{self.power_topic}/source",
-                "availability_topic": self.availability_topic,
-                "device_class": "enum",
-                "options": ["DC", "PoE", "Battery"],
-                "icon": "mdi:power-plug",
-                "device": device,
-            }), qos=1, retain=True)
+            self.client.publish(
+                topic,
+                json.dumps(
+                    {
+                        "name": "Power Source",
+                        "unique_id": f"{self.device_id}_power_source",
+                        "state_topic": f"{self.power_topic}/source",
+                        "availability_topic": self.availability_topic,
+                        "device_class": "enum",
+                        "options": ["DC", "PoE", "Battery"],
+                        "icon": "mdi:power-plug",
+                        "device": device,
+                    }
+                ),
+                qos=1,
+                retain=True,
+            )
         else:
             self.client.publish(topic, "", qos=1, retain=True)
         for topic, payload in power:
             self.client.publish(topic, json.dumps(payload) if monitored else "", qos=1, retain=True)
 
+        # Daily backup (gateway-backup), only with a destination
+        backup = [
+            (
+                f"{self.args.discovery_prefix}/sensor/{self.device_id}/backup_last/config",
+                {
+                    "name": "Last Backup",
+                    "unique_id": f"{self.device_id}_backup_last",
+                    "state_topic": f"{self.backup_topic}/last_success",
+                    "availability_topic": self.availability_topic,
+                    "device_class": "timestamp",
+                    "entity_category": "diagnostic",
+                    "device": device,
+                },
+            ),
+            (
+                f"{self.args.discovery_prefix}/binary_sensor/{self.device_id}/backup_problem/config",
+                {
+                    "name": "Backup",
+                    "unique_id": f"{self.device_id}_backup_problem",
+                    "state_topic": f"{self.backup_topic}/problem",
+                    "availability_topic": self.availability_topic,
+                    "device_class": "problem",
+                    "entity_category": "diagnostic",
+                    "device": device,
+                },
+            ),
+        ]
+        configured = backup_configured()
+        for topic, payload in backup:
+            self.client.publish(topic, json.dumps(payload) if configured else "", qos=1, retain=True)
+
         # OTA update entity (UPDATE_URL): install button + progress in Home Assistant
         topic = f"{self.args.discovery_prefix}/update/{self.device_id}/os_update/config"
         if UPDATE_URL:
-            self.client.publish(topic, json.dumps({
-                "name": "GatewayOS",
-                "unique_id": f"{self.device_id}_os_update",
-                "device_class": "firmware",
-                "state_topic": self.update_topic,
-                "command_topic": self.update_command_topic,
-                "payload_install": "install",
-                "availability_topic": self.availability_topic,
-                "device": device,
-            }), qos=1, retain=True)
+            self.client.publish(
+                topic,
+                json.dumps(
+                    {
+                        "name": "GatewayOS",
+                        "unique_id": f"{self.device_id}_os_update",
+                        "device_class": "firmware",
+                        "state_topic": self.update_topic,
+                        "command_topic": self.update_command_topic,
+                        "payload_install": "install",
+                        "availability_topic": self.availability_topic,
+                        "device": device,
+                    }
+                ),
+                qos=1,
+                retain=True,
+            )
         else:
             self.client.publish(topic, "", qos=1, retain=True)
 
@@ -667,41 +806,60 @@ class GatewayTelemetry:
 
         gw_id = read_lora_gateway_id()
         uid = f"chirpstack_gw_{gw_id}"
-        gateways.append({
-            "key": "lora",
-            "installed": "lora" in self.status_services and gw_id is not None,
-            "device": {"identifiers": [uid], "name": self.args.lora_device_name, "manufacturer": "ChirpStack",
-                       "model": "LoRaWAN Gateway", "serial_number": gw_id},
-            "version": read_bridge_version,
-            "icon": "mdi:radio-tower",
-            "status": (f"{prefix}/binary_sensor/{uid}_status/config", f"{uid}_status"),
-            "version_cfg": (f"{prefix}/sensor/{uid}_version/config", f"{uid}_version"),
-        })
+        gateways.append(
+            {
+                "key": "lora",
+                "installed": "lora" in self.status_services and gw_id is not None,
+                "device": {
+                    "identifiers": [uid],
+                    "name": self.args.lora_device_name,
+                    "manufacturer": "ChirpStack",
+                    "model": "LoRaWAN Gateway",
+                    "serial_number": gw_id,
+                },
+                "version": read_bridge_version,
+                "icon": "mdi:radio-tower",
+                "status": (f"{prefix}/binary_sensor/{uid}_status/config", f"{uid}_status"),
+                "version_cfg": (f"{prefix}/sensor/{uid}_version/config", f"{uid}_version"),
+            }
+        )
 
         ble_id = read_theengs_device_id()
         slug = re.sub(r"[^a-z0-9]+", "_", (ble_id or "").lower()).strip("_")
-        gateways.append({
-            "key": "bluetooth",
-            "installed": "bluetooth" in self.status_services and ble_id is not None,
-            "device": {"identifiers": [ble_id], "name": self.args.ble_device_name, "manufacturer": "Theengs",
-                       "model": "Theengs Gateway (Bluetooth LE to MQTT)"},
-            "version": read_theengs_version,
-            "icon": "mdi:bluetooth",
-            "status": (f"{prefix}/binary_sensor/{slug}_status/config", f"{slug}_status"),
-            "version_cfg": (f"{prefix}/sensor/{slug}_version/config", f"{slug}_version"),
-        })
+        gateways.append(
+            {
+                "key": "bluetooth",
+                "installed": "bluetooth" in self.status_services and ble_id is not None,
+                "device": {
+                    "identifiers": [ble_id],
+                    "name": self.args.ble_device_name,
+                    "manufacturer": "Theengs",
+                    "model": "Theengs Gateway (Bluetooth LE to MQTT)",
+                },
+                "version": read_theengs_version,
+                "icon": "mdi:bluetooth",
+                "status": (f"{prefix}/binary_sensor/{slug}_status/config", f"{slug}_status"),
+                "version_cfg": (f"{prefix}/sensor/{slug}_version/config", f"{slug}_version"),
+            }
+        )
 
         uid = f"{self.device_id}_wmbus"
-        gateways.append({
-            "key": "wmbus",
-            "installed": "wmbus" in self.status_services,
-            "device": {"identifiers": [uid], "name": self.args.wmbus_device_name, "manufacturer": "wmbusmeters",
-                       "model": "Wireless M-Bus receiver"},
-            "version": read_wmbusmeters_version,
-            "icon": "mdi:meter-electric",
-            "status": (f"{prefix}/binary_sensor/{uid}/status/config", f"{uid}_status"),
-            "version_cfg": (f"{prefix}/sensor/{uid}/version/config", f"{uid}_version"),
-        })
+        gateways.append(
+            {
+                "key": "wmbus",
+                "installed": "wmbus" in self.status_services,
+                "device": {
+                    "identifiers": [uid],
+                    "name": self.args.wmbus_device_name,
+                    "manufacturer": "wmbusmeters",
+                    "model": "Wireless M-Bus receiver",
+                },
+                "version": read_wmbusmeters_version,
+                "icon": "mdi:meter-electric",
+                "status": (f"{prefix}/binary_sensor/{uid}/status/config", f"{uid}_status"),
+                "version_cfg": (f"{prefix}/sensor/{uid}/version/config", f"{uid}_version"),
+            }
+        )
         return gateways
 
     def gateway_topic(self, key, what):
@@ -723,20 +881,26 @@ class GatewayTelemetry:
                 device["sw_version"] = version
 
             entities = [
-                (status_topic, {
-                    "name": "Connection state",
-                    "unique_id": status_uid,
-                    "object_id": status_uid,
-                    "state_topic": self.gateway_topic(gw["key"], "status"),
-                    "device_class": "connectivity",
-                }),
-                (version_topic, {
-                    "name": "Version",
-                    "unique_id": version_uid,
-                    "object_id": version_uid,
-                    "state_topic": self.gateway_topic(gw["key"], "version"),
-                    "icon": gw["icon"],
-                }),
+                (
+                    status_topic,
+                    {
+                        "name": "Connection state",
+                        "unique_id": status_uid,
+                        "object_id": status_uid,
+                        "state_topic": self.gateway_topic(gw["key"], "status"),
+                        "device_class": "connectivity",
+                    },
+                ),
+                (
+                    version_topic,
+                    {
+                        "name": "Version",
+                        "unique_id": version_uid,
+                        "object_id": version_uid,
+                        "state_topic": self.gateway_topic(gw["key"], "version"),
+                        "icon": gw["icon"],
+                    },
+                ),
             ]
             for topic, entity in entities:
                 payload = {**entity, "entity_category": "diagnostic", "device": device}
@@ -766,8 +930,17 @@ class GatewayTelemetry:
 
         source = read_power_source()
         if source:
-            self.client.publish(f"{self.power_topic}/mains", "ON" if source == "mains" else "OFF",
-                                qos=1, retain=True)
+            self.client.publish(f"{self.power_topic}/mains", "ON" if source == "mains" else "OFF", qos=1, retain=True)
+
+        if backup_configured():
+            last_success, problem = read_backup_state()
+            # "None" = unknown in Home Assistant
+            when = "None"
+            if last_success is not None:
+                when = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(last_success))
+            state = "None" if problem is None else "ON" if problem else "OFF"
+            self.client.publish(f"{self.backup_topic}/last_success", when, qos=1, retain=True)
+            self.client.publish(f"{self.backup_topic}/problem", state, qos=1, retain=True)
 
         running = {key: service_running(key, units) for key, units in self.status_services.items()}
         if "lora" in running:
@@ -780,8 +953,9 @@ class GatewayTelemetry:
         # Connection state of the radio gateway devices
         for key in ("lora", "bluetooth", "wmbus"):
             if key in running:
-                self.client.publish(self.gateway_topic(key, "status"), "ON" if running[key] else "OFF",
-                                    qos=1, retain=True)
+                self.client.publish(
+                    self.gateway_topic(key, "status"), "ON" if running[key] else "OFF", qos=1, retain=True
+                )
 
     def lora_watchdog(self):
         """Restart the packet forwarder if the concentrator hangs: the forwarder
@@ -801,10 +975,12 @@ class GatewayTelemetry:
         if running_for is None or running_for < timeout:
             return
         last = "never" if self.lora_last_stats is None else f"{now - self.lora_last_stats:.0f} s ago"
-        log.warning("LoRa watchdog: no gateway stats for %d s (last: %s), restarting lora-packet-forwarder",
-                    timeout, last)
-        result = subprocess.run(["systemctl", "restart", "--no-block", "lora-packet-forwarder.service"],
-                                capture_output=True, text=True)
+        log.warning(
+            "LoRa watchdog: no gateway stats for %d s (last: %s), restarting lora-packet-forwarder", timeout, last
+        )
+        result = subprocess.run(
+            ["systemctl", "restart", "--no-block", "lora-packet-forwarder.service"], capture_output=True, text=True
+        )
         if result.returncode != 0:
             log.error("LoRa watchdog: restart failed: %s", result.stderr.strip())
 
@@ -881,8 +1057,9 @@ class GatewayTelemetry:
     def install_update(self):
         log.info("Installing update from %s", UPDATE_URL)
         self.publish_update_state(in_progress=True, update_percentage=0, release_summary="Installing")
-        proc = subprocess.Popen(["rauc", "install", UPDATE_URL], stdout=subprocess.PIPE,
-                                stderr=subprocess.STDOUT, text=True, bufsize=1)
+        proc = subprocess.Popen(
+            ["rauc", "install", UPDATE_URL], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1
+        )
         output, line = [], ""
         while True:
             ch = proc.stdout.read(1)
@@ -901,17 +1078,20 @@ class GatewayTelemetry:
         self.update_installing = False
         if rc == 0:
             log.info("Update installed%s", ", rebooting" if UPDATE_REBOOT else "")
-            self.publish_update_state(in_progress=False, update_percentage=None,
-                                      release_summary="Installed, rebooting" if UPDATE_REBOOT
-                                      else "Installed, active after the next reboot")
+            self.publish_update_state(
+                in_progress=False,
+                update_percentage=None,
+                release_summary="Installed, rebooting" if UPDATE_REBOOT else "Installed, active after the next reboot",
+            )
             if UPDATE_REBOOT:
                 time.sleep(5)
                 subprocess.run(["systemctl", "reboot"])
         else:
             error = output[-1] if output else f"rauc install exit code {rc}"
             log.error("Update failed: %s", error)
-            self.publish_update_state(in_progress=False, update_percentage=None,
-                                      release_summary=f"Update failed: {error}")
+            self.publish_update_state(
+                in_progress=False, update_percentage=None, release_summary=f"Update failed: {error}"
+            )
 
     def install_update_async(self):
         if self.update_installing:
@@ -941,10 +1121,16 @@ class GatewayTelemetry:
         while True:
             time.sleep(self.args.interval)
             self.publish_state()
-            if UPDATE_URL and not self.update_installing and (
-                    self.update_last_check is None or time.monotonic() - self.update_last_check >= UPDATE_CHECK_INTERVAL):
+            if (
+                UPDATE_URL
+                and not self.update_installing
+                and (
+                    self.update_last_check is None or time.monotonic() - self.update_last_check >= UPDATE_CHECK_INTERVAL
+                )
+            ):
                 self.update_last_check = time.monotonic()
                 self.check_update_async()
+
 
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout)

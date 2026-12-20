@@ -29,7 +29,7 @@ MARKER_START = "<!-- USER_CONFIG_START -->"
 MARKER_END = "<!-- USER_CONFIG_END -->"
 
 _VAR_RE = re.compile(r'^([A-Z][A-Z0-9_]+)\s*\?=\s*"(.*)"')
-_DOC_RE = re.compile(r'^#\s*@USER_CONFIG:\s*(.*)')
+_DOC_RE = re.compile(r"^#\s*@USER_CONFIG:\s*(.*)")
 
 
 def collect_vars():
@@ -70,9 +70,7 @@ def build_table(rows):
         "| --- | --- | --- | --- |",
     ]
     for r in rows:
-        lines.append(
-            f"| `{r['var']}` | `{r['default']}` | {r['desc']} | `{r['recipe']}` |"
-        )
+        lines.append(f"| `{r['var']}` | `{r['default']}` | {r['desc']} | `{r['recipe']}` |")
     return "\n".join(lines) + "\n"
 
 

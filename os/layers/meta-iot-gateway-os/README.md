@@ -8,8 +8,7 @@ Yocto/OpenEmbedded layer for the IoT Gateway OS (GatewayOS 2.x) on the
 multi-protocol IoT gateway (LoRaWAN, Zigbee, Wireless M-Bus, Bluetooth LE,
 Thread/Matter) that publishes everything via MQTT to Home Assistant.
 
-Rev 1.x boards with the Toradex Verdin iMX8MM stay on GatewayOS 1.x (branch
-`OS_1.0.0`).
+Rev 1.x boards stay on GatewayOS 1.x (branch `OS_1.0.0`).
 
 [cm4]: https://www.raspberrypi.com/products/compute-module-4/
 
@@ -38,12 +37,15 @@ CM4102008 / CM4102016).
     - [UARTs](#uarts)
     - [Module reset](#module-reset)
     - [Battery and sensors](#battery-and-sensors)
+    - [Ready LED and power button](#ready-led-and-power-button)
+    - [USB](#usb)
     - [RS485](#rs485)
   - [Protocol Stack](#protocol-stack)
     - [LoRaWAN](#lorawan)
     - [Zigbee](#zigbee)
     - [Wireless M-Bus](#wireless-m-bus)
     - [Bluetooth LE](#bluetooth-le)
+    - [ESP-NOW](#esp-now)
     - [Thread](#thread)
     - [MQTT](#mqtt)
     - [GPIO header](#gpio-header)
@@ -66,7 +68,7 @@ Dependencies (all `scarthgap`): `openembedded-core`, `meta-yocto`,
 `meta-openembedded` (`meta-oe`, `meta-python`, `meta-networking`,
 `meta-multimedia`, `meta-filesystems`), `meta-raspberrypi`, `meta-rauc`
 (`os/local_manifest.xml`, fetched by `make repo` in `os/`). A checkout of
-GatewayOS 1.x has the Toradex layers in `os/layers/`: remove `os/.repo` and
+GatewayOS 1.x has other layers in `os/layers/`: remove `os/.repo` and
 `os/layers` (except `meta-iot-gateway-os`) once before `make repo`.
 
 Create the build directory from the template of this layer
@@ -160,9 +162,15 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `CC2652P_BSL_DEVICE` | `/dev/zigbee` | Serial device of the CC2652P for flash-cc2652p (ROM bootloader) | `cc2652p-firmware_20250321.bb` |
 | `CC2652P_BSL_BAUD` | `500000` | Baud rate of flash-cc2652p (ROM bootloader, auto baud up to 1.5 Mbaud) | `cc2652p-firmware_20250321.bb` |
 | `CHIRPSTACK_MQTT_SERVER` | `tcp://localhost:1883` | MQTT broker URL for ChirpStack Gateway Bridge (e.g. tcp://192.168.1.10:1883) | `chirpstack-gateway-bridge_4.0.11.bb` |
+| `ESPNOW_USB_PATH` | `${GATEWAY_USB_HUB}.4` | USB port (sysfs name) of the ESP32-C3 for /dev/espnow (empty = any port, CM4 IO Board) | `gateway-espnow_1.0.bb` |
+| `ESPNOW_CHANNEL` | `1` | Wi-Fi channel of ESP-NOW (1..13), all peers must use the same channel | `gateway-espnow_1.0.bb` |
+| `ESPNOW_PEERS` | `` | MAC addresses that always stay in the ESP-NOW peer list (space separated) | `gateway-espnow_1.0.bb` |
+| `ESPNOW_BASE_TOPIC` | `espnow` | MQTT base topic of espnow2mqtt, @GATEWAY_ID@ = gateway ID (unique per gateway) | `gateway-espnow_1.0.bb` |
+| `ESPNOW_MQTT_HOST` | `` | MQTT broker host for espnow2mqtt (empty = same as gateway-telemetry, TELEMETRY_MQTT_HOST) | `gateway-espnow_1.0.bb` |
 | `GATEWAY_FIREWALL_TCP_PORTS` | `` | Additional TCP ports open on all interfaces but uap0, space separated (e.g. 8080 for the Zigbee2MQTT frontend) | `gateway-firewall_1.0.bb` |
 | `GATEWAY_FIREWALL_UDP_PORTS` | `` | Additional UDP ports open on all interfaces but uap0, space separated | `gateway-firewall_1.0.bb` |
 | `LORA_SERVER_ADDRESS` | `localhost` | Address of the ChirpStack Gateway Bridge (Semtech UDP server) | `lora-packet-forwarder_2.1.0.bb` |
+| `LORA_USB_PATH` | `${GATEWAY_USB_HUB}.3` | USB port (sysfs name) of the RAK5146 for /dev/lora (empty = any port, CM4 IO Board) | `lora-packet-forwarder_2.1.0.bb` |
 | `NRF5340_FW_SRC` | `${TOPDIR}/../../firmware/nRF5340` | nRF5340 firmware sources (west manifest app/west.yml, configs, overlays) | `nrf5340-rcp-firmware_2.7.0.bb` |
 | `NRF5340_DFU_KEY` | `${GATEWAY_KEYS_DIR}/nrf5340/dfu_signing_key.pem` | MCUboot signing key of the nRF5340 (Ed25519, see os/keys/README.md) | `nrf5340-rcp-firmware_2.7.0.bb` |
 | `GATEWAY_SSH_AUTHORIZED_KEYS` | `${GATEWAY_KEYS_DIR}/gateway_ed25519.pub` | Public SSH key(s) allowed to log in as root (authorized_keys format) | `openssh_%.bbappend` |
@@ -175,7 +183,7 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `OTBR_OMR_PREFIX` | `fdf2:83ec:1caf:1::/64` | Fixed OMR (off-mesh routable) IPv6 prefix of the Thread network, e.g. "fdxx:xxxx:xxxx:1::/64" (random ULA, RFC 4193). Empty = border router picks a random one that changes with every new Thread network. A fixed prefix lets the LAN router keep one static route to the gateway. | `thread-network-init_1.0.bb` |
 | `OTBR_CHANNEL` | `20` | Thread channel (11-26). A new network is formed on it; an existing network on another channel is moved there with a pending dataset (5 min delay, devices follow without re-commissioning). Empty = keep the channel of the network | `thread-network-init_1.0.bb` |
 | `WMBUSMETERS_MQTT_SERVER` | `localhost` | MQTT broker hostname (or hostname:port) for wmbusmeters (e.g. 192.168.1.10 or 192.168.1.10:1883) | `wmbusmeters_1.18.0.bb` |
-| `WMBUSMETERS_DEVICE` | `/dev/wmbus:im871a:t1` | wM-Bus receiver for wmbusmeters (device:type:link modes, e.g. /dev/wmbus:im871a:t1) | `wmbusmeters_1.18.0.bb` |
+| `WMBUSMETERS_DEVICE` | `/dev/wmbus:iu891a:t1` | wM-Bus receiver for wmbusmeters (device:type:link modes, e.g. /dev/wmbus:iu891a:t1) | `wmbusmeters_1.18.0.bb` |
 | `ZIGBEE2MQTT_MQTT_SERVER` | `mqtt://localhost` | MQTT broker URL for Zigbee2MQTT (e.g. mqtt://192.168.1.10) | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_BASE_TOPIC` | `@GATEWAY_ID@/zigbee` | MQTT base topic of Zigbee2MQTT, unique per broker. @GATEWAY_ID@ = gateway ID from the CM4 serial number (gateway-id) | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_HA_BRIDGE_NAME` | `IoT-Gateway (Zigbee)` | Name of the Zigbee bridge device in Home Assistant, parent of all Zigbee devices | `zigbee2mqtt_2.12.0.bb` |
@@ -199,17 +207,15 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `POWER_SHUTDOWN_PERCENT` | `10` | Clean shutdown when the gateway runs on battery and the battery is at or below this charge in % | `gateway-power-monitor_1.0.bb` |
 | `POWER_SHUTDOWN_DELAY` | `5` | Ride-through time for mains dropouts: clean shutdown after this many seconds on battery (0 = only at POWER_SHUTDOWN_PERCENT) | `gateway-power-monitor_1.0.bb` |
 | `POWER_MODULE_SERVICES` | `zigbee2mqtt.service otbr-agent.service wmbusmeters.service` | Services of the radio modules, stopped on battery and started again when mains returns in time | `gateway-power-monitor_1.0.bb` |
+| `POWER_USB_PORT` | `/sys/bus/usb/devices/${GATEWAY_USB_HUB}:1.0/${GATEWAY_USB_HUB}-port2/disable` | sysfs attribute that switches the USB-A port X1701 off on battery (port 2 of the hub, empty = never) | `gateway-power-monitor_1.0.bb` |
 | `GATEWAY_RS485_PRODUCT` | `IoT-Gateway RS485` | USB product string written to the EEPROM of the FT230X (RS485 port), matched by the udev rule for /dev/rs485 | `gateway-rs485_1.0.bb` |
 | `GATEWAY_RS485_MANUFACTURER` | `Kampis Elektroecke` | USB manufacturer string written to the EEPROM of the FT230X (RS485 port) | `gateway-rs485_1.0.bb` |
-| `GATEWAY_RS485_USB_PATH` | `1-1.1` | sysfs name of the USB device of the RS485 FT230X (empty = never program an EEPROM) | `gateway-rs485_1.0.bb` |
+| `GATEWAY_RS485_USB_PATH` | `${GATEWAY_USB_HUB}.1` | sysfs name of the USB device of the RS485 FT230X (empty = never program an EEPROM) | `gateway-rs485_1.0.bb` |
 | `TELEMETRY_MQTT_HOST` | `localhost` | MQTT broker host for the gateway telemetry (Home Assistant device "IoT-Gateway") | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_DEVICE_NAME` | `IoT-Gateway` | Name of the gateway device in Home Assistant (CPU, memory, disk, battery, uptime) | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_LORA_DEVICE_NAME` | `IoT-Gateway (LoRa)` | Name of the LoRa gateway device in Home Assistant, parent of all LoRa sensors | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_BLE_DEVICE_NAME` | `IoT-Gateway (Bluetooth)` | Name of the Bluetooth gateway device in Home Assistant, parent of all BLE sensors | `gateway-telemetry_1.0.bb` |
 | `TELEMETRY_WMBUS_DEVICE_NAME` | `IoT-Gateway (wM-Bus)` | Name of the wM-Bus gateway device in Home Assistant (wmbusmeters status and version) | `gateway-telemetry_1.0.bb` |
-| `TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE` | `ads1015` | IIO device name of the input voltage ADC (/sys/bus/iio/devices/*/name) | `gateway-telemetry_1.0.bb` |
-| `TELEMETRY_INPUT_VOLTAGE_CHANNEL` | `` | ADC channel of the input voltage divider (empty = no Input Voltage sensor) | `gateway-telemetry_1.0.bb` |
-| `TELEMETRY_INPUT_VOLTAGE_DIVIDER` | `9.3333` | Ratio of the input voltage divider, (R_top + R_bottom) / R_bottom | `gateway-telemetry_1.0.bb` |
 | `GATEWAY_UPDATE_SERVER` | `` | Update server (base URL, e.g. http://192.168.0.1), bundle expected at <server>/bundles/gateway-os-bundle-<MACHINE>.raucb; GATEWAY_UPDATE_URL overrides the full URL (both empty = no update entity) | `gateway-telemetry_1.0.bb` |
 | `GATEWAY_UPDATE_CHECK_INTERVAL` | `3600` | Seconds between checks for a new bundle on the update server | `gateway-telemetry_1.0.bb` |
 | `GATEWAY_UPDATE_REBOOT` | `1` | Reboot into the new system after an install from Home Assistant (1/0) | `gateway-telemetry_1.0.bb` |
@@ -236,13 +242,14 @@ default ones.
 | LoRa | RAK5146 USB concentrator (`0483:5740`) on hub port 3, `/dev/lora`, reset `lora-reset` | RAK5146 USB concentrator on a USB port of the IO Board |
 | Zigbee | CC2652P module on UART4, `/dev/zigbee` | USB stick, `/dev/zigbee` by VID/PID (`ZIGBEE2MQTT_USB_VID`/`_PID`, default `10c4:ea60`). `zigbee2mqtt` starts when it is plugged in, skipped without it |
 | Thread RCP | Fanstel BT40 (nRF5340) on UART2, `/dev/thread` | nRF5340-DK on UART2 (40-pin header pin 27 TxD / 28 RxD), `/dev/thread` |
-| wM-Bus | iM871A on UART5, `/dev/wmbus` | none, wmbusmeters disabled |
+| wM-Bus | iM891A-XL on UART5, `/dev/wmbus` | none, wmbusmeters disabled |
 | RS485 | FT230XQ on hub port 1, `/dev/rs485` | none |
+| ESP-NOW | ESP32-C3 on hub port 4, `/dev/espnow` | ESP32-C3 on any USB port, `/dev/espnow` |
 | Power monitor, power source, GPIO header | yes | none (no power muxes, no expander) |
-| Debug console | mini UART (`ttyS0`, GPIO14/15), header X901 | mini UART (`ttyS0`), 40-pin header pins 8/10 |
+| Debug console | mini UART (`ttyS0`, GPIO14/15), header X903 | mini UART (`ttyS0`), 40-pin header pins 8/10 |
 
 The services always use the same device names (`/dev/thread`,
-`/dev/zigbee`, `/dev/lora`, `/dev/wmbus`, `/dev/rs485`); only the udev rules
+`/dev/zigbee`, `/dev/lora`, `/dev/wmbus`, `/dev/rs485`, `/dev/espnow`); only the udev rules
 differ per board. Both boards use the same devicetree.
 
 The nRF5340-DK's J-Link drives P1.00 through its virtual COM port, which
@@ -266,7 +273,7 @@ rootfs slot.
   SPI / unused I2C disabled. No `config.txt` overlays.
 - **Kernel fragments** (`linux-raspberrypi_%.bbappend`): `peripherals.cfg`
   (I2C, PCF857x, MAX17048, INA219, PCF85063, ATECC, FTDI / CP210x / ACM),
-  `wireless.cfg` (brcmfmac, Bluetooth over serdev), `rauc.cfg`, `system.cfg`
+  `usb-classes.cfg` (USB device classes, [USB](#usb)), `wireless.cfg` (brcmfmac, Bluetooth over serdev), `rauc.cfg`, `system.cfg`
   (watchdog, NVMe), `no-can.cfg` (CAN removed).
 - **Firmware:** `linux-firmware-rpidistro-bcm43455`,
   `bluez-firmware-rpidistro-bcm4345c0-hcd` (`synaptics-killswitch` license
@@ -299,10 +306,10 @@ services only use the `gpio-line-names` labels (libgpiod 2: `gpioget
 | 8 / 9 | Zigbee CC2652P TxD / RxD | `uart4` | |
 | 10 | Battery-Backup-Enable | `battery-backup-enable` | out, held high by the kernel (gpio-hog) |
 | 11 | wM-Bus.Reset | `wmbus-reset` | out, external pull-up |
-| 12 / 13 | wM-Bus iM871A TxD / RxD | `uart5` | |
-| 14 / 15 | debug console, header X901 | `uart1` (mini UART, `ttyS0`) | |
+| 12 / 13 | wM-Bus iM891A-XL TxD / RxD | `uart5` | |
+| 14 / 15 | debug console, header X903 | `uart1` (mini UART, `ttyS0`) | |
 | 16 | ESP-Enable (ESP32-C3) | `esp-enable` | out |
-| 17 | ~Battery-Alert | `battery-alert` | in, pull-up |
+| 17 | ~Battery-Alert | `battery-alert` | in, pull-up (also in `config.txt`) |
 | 18 / 23 | free | | |
 | 19 / 24 | Zigbee.Reset / Zigbee.Boot | `zigbee-reset` / `zigbee-boot` | out, external pull-up |
 | 20 | AT-DET (PoE) | `at-det` | in, pull-up |
@@ -310,7 +317,7 @@ services only use the `gpio-line-names` labels (libgpiod 2: `gpioget
 | 22 | Battery-Charge-Enable (~EN of the BQ25300) | `battery-charge-enable` | out, external pull-down (charging) |
 | 25 | LoRa-Reset | `lora-reset` | out, external pull-up (runs) |
 | 26 | SSD-Power-Enable | `ssd-power-enable` | out, held high by the kernel (gpio-hog) |
-| 27 | ~Battery-Charge | `battery-charge` | in, pull-up (0 = charging) |
+| 27 | ~Battery-Charge | `battery-charge` | in, pull-up (also in `config.txt`), 0 = charging |
 | 30 - 33 | Bluetooth (on the module): CTS0, RTS0, TxD0, RxD0 | `uart0` | ALT3, pinmux in the devicetree (`gateway_uart0_bt_pins`) |
 | 44 / 45 | I2C SDA0 / SCL0 | `i2c0if` → `/dev/i2c-0` | |
 
@@ -321,7 +328,7 @@ would remux GPIO0/1 of the Thread UART):
 | --- | --- | --- |
 | `0x36` | MAX17048 fuel gauge (IC803) | `max17040_battery`, `/sys/class/power_supply/max17040-0/` |
 | `0x38` | PCF8574A IC1404, GPIO header X1402 | `gpio-pcf857x`, lines `gpio-num0..7` |
-| `0x40` | INA219 (IC602), shunt R606 10 mΩ | `ina2xx`, hwmon `ina219` |
+| `0x40` | INA219 (IC603), shunt R607 10 mΩ | `ina2xx`, hwmon `ina219` |
 | `0x51` | PCF85063 RTC (IC1402) | `rtc-pcf85063`, `/dev/rtc0` |
 | `0x60` | ATECC608B (IC1401) | no kernel driver, `cryptoauthlib` over `/dev/i2c-0` |
 
@@ -333,10 +340,10 @@ events for its lines, `gateway-io` polls the header inputs.
 | CM4 UART | Linux | GPIO TxD / RxD (RTS / CTS) | `mainboard` | `cm4io` |
 | --- | --- | --- | --- | --- |
 | UART0 (PL011) | `ttyAMA0`, `serdev` | 32 / 33 (31 / 30) | Bluetooth (CYW43455, `hci0`) | Bluetooth |
-| mini UART | `ttyS0` | 14 / 15 | **Debug console** X901, 115200 8N1, 3.3 V (`SERIAL_CONSOLES`) | 40-pin header 8 / 10 |
+| mini UART | `ttyS0` | 14 / 15 | **Debug console** X903, 115200 8N1, 3.3 V (`SERIAL_CONSOLES`) | 40-pin header 8 / 10 |
 | UART2 (PL011, `fe201400`) | `ttyAMA*` → `/dev/thread` | 0 / 1 (3 / 2) | **Thread RCP** nRF5340, 115200, RTS/CTS routed (not used by the RCP yet) | nRF5340-DK, header 27 / 28 |
 | UART4 (PL011, `fe201800`) | `ttyAMA*` → `/dev/zigbee` | 8 / 9 | **Zigbee** CC2652P, 115200 | unused (Zigbee is a USB stick) |
-| UART5 (PL011, `fe201a00`) | `ttyAMA*` → `/dev/wmbus` | 12 / 13 | **wM-Bus** iM871A | unused |
+| UART5 (PL011, `fe201a00`) | `ttyAMA*` → `/dev/wmbus` | 12 / 13 | **wM-Bus** iM891A-XL | unused |
 
 The `ttyAMA` numbers depend on the probe order: the udev rules match the
 controller address (`KERNELS=="fe201400.serial"`), so the services see fixed
@@ -357,7 +364,7 @@ low keeps a module in reset.
 | ESP32-C3 (USB hub port 4) | GPIO16 `esp-enable` | – | `module-reset@esp` | `multi-user.target` at boot |
 | Zigbee (CC2652P) | GPIO19 `zigbee-reset` | GPIO24 `zigbee-boot` (BSL) | `module-reset@zigbee` | `zigbee2mqtt.service` (`Requires=`) |
 | Thread (nRF5340, Fanstel BT40) | GPIO5 `thread-reset` | GPIO6 `thread-boot` (MCUboot serial recovery) | `module-reset@thread` | `otbr-agent.service` (drop-in `10-module-reset.conf`) |
-| wM-Bus (iM871A) | GPIO11 `wmbus-reset` | – | `module-reset@wmbus` | `wmbusmeters.service` (`Requires=`) |
+| wM-Bus (iM891A-XL) | GPIO11 `wmbus-reset` | – | `module-reset@wmbus` | `wmbusmeters.service` (`Requires=`) |
 
 `module-reset@<module>.service` (`gateway-module-reset`) gives the module a
 reset pulse (`MODULE_RESET_PULSE`, 0.1 s), then holds reset and boot high
@@ -387,32 +394,31 @@ all loads.
 | `battery-charge-enable` (GPIO22) | ~EN of the BQ25300 charger: the external pull-down R801 keeps charging on |
 | `battery-charge` (GPIO27), `battery-alert` (GPIO17) | charger status / MAX17048 alert (inputs, active low) |
 | MAX17048 (`0x36`) | state of charge, `/sys/class/power_supply/max17040-0/{capacity,voltage_now}` |
-| INA219 (`0x40`) | input of the board after the power mux IC601 = `V_In`: hwmon `ina219`, `in1_input` mV, `curr1_input` mA, `power1_input` µW (shunt 10 mΩ). Home Assistant "Supply Voltage/Current/Power" |
+| INA219 (`0x40`) | input of the board after the power mux IC602 = `V_In`: hwmon `ina219`, `in1_input` mV, `curr1_input` mA, `power1_input` µW (shunt 10 mΩ). Home Assistant "Supply Voltage/Current/Power" |
 | CPU temperature | `/sys/class/thermal/thermal_zone0/temp` (BCM2711), "CPU Temperature" |
 
-There is no ADC on rev 2.0.0 (the CM4 has none either): `V_In` comes from
-the INA219. `TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE` / `_CHANNEL` /
-`_DIVIDER` add an "Input Voltage" sensor for an IIO ADC added later (the
-ADS1015 driver is built as module); empty channel (default) = off.
+There is no ADC on rev 2.0.0: `V_In` comes from the INA219.
 
 **Power source (mainboard):** two TPS2121 power muxes:
 
 | Mux | IN1 / IN2 | Line | Level |
 | --- | --- | --- | --- |
-| IC601 | DC jack / PoE | GPIO21 `input-status` | **1 = DC, 0 = PoE** (not inverted) |
-| IC704 | mains (LM62460 buck) / battery (ADP1614 boost) | GPIO7 `powermux-status` | **0 = mains, 1 = battery** (`POWER_BATTERY_LEVEL`) |
+| IC602 | DC jack / PoE | GPIO21 `input-status` | **1 = DC, 0 = PoE** (not inverted) |
+| IC703 | mains (LM62460 buck) / battery (ADP1614 boost) | GPIO7 `powermux-status` | **0 = mains, 1 = battery** (`POWER_BATTERY_LEVEL`) |
 
 Home Assistant sensor "Power Source": `DC` / `PoE` / `Battery`
 (`TELEMETRY_POWER_SOURCE_LINES`).
 
 `gateway-power-monitor` (mainboard only):
 
-- **On battery** (debounced, polled every second): stops the services of the
+- **On battery** (debounced, polled every second): switches the USB-A port
+  X1701 off (`POWER_USB_PORT`, [USB](#usb)), stops the services of the
   radio modules (`POWER_MODULE_SERVICES`) and holds LoRa, ESP32-C3, Zigbee,
   Thread and wM-Bus in reset at once (`module-reset hold all`), sends the
   Home Assistant event `on_battery`.
 - **Ride-through:** mains back within `POWER_SHUTDOWN_DELAY` seconds (default
-  5): the modules are released and their services started again
+  5): the modules are released, their services started again and the USB-A
+  port is switched on
   (`mains_restored`).
 - **Otherwise:** publishes the event `shutdown` and a retained `offline` on
   `POWER_OFFLINE_TOPICS` (the availability topics of `gateway-telemetry` and
@@ -431,6 +437,57 @@ shown as "Hardware" in Home Assistant comes from the devicetree, property
 `/proc/device-tree/kampis-elektroecke,hw-revision`). The CM4 IO Board uses
 the same devicetree and shows the same revision.
 
+### Ready LED and power button
+
+- **Ready LED (LED901)** on `LED_nACT` of the CM4, Linux LED
+  `/sys/class/leds/ACT`. `gateway-ready-led.service` switches it on after
+  `multi-user.target` and off when the shutdown starts. The eMMC trigger is
+  disabled in the devicetree and in `config.txt`. The firmware still uses the
+  LED for its error patterns during boot.
+- **Power button (SW901)** pulls `GLOBAL_EN` of the CM4 low: it **cuts the
+  power at once, without a shutdown**, and the OS cannot read it. Shut down
+  through the software first (`poweroff`), then press SW901 to start the CM4
+  again.
+
+A hard power cut is survivable: the rootfs is mounted read-only, `DATA` is
+ext4 with a journal. Data written in the last seconds can be lost. `BOOT` is
+FAT and holds the U-Boot environment, which is written at every boot (boot
+counter) and by RAUC: do not press SW901 during the boot or an update.
+
+### USB
+
+The USB 2.0 port of the CM4 (`dwc2`, host only) goes to the hub IC1701
+(`GATEWAY_USB_HUB`, sysfs `1-1`):
+
+| Port | Device | Name |
+| --- | --- | --- |
+| 1 | RS485, FT230XQ | `/dev/rs485` |
+| 2 | USB-A port X1701 (0.5 A) | - |
+| 3 | LoRa, RAK5146 | `/dev/lora` |
+| 4 | ESP32-C3 | `/dev/espnow` |
+
+The udev rules of the on-board devices match the hub port as well as the USB
+ID: an FTDI adapter or an ESP32 on X1701 never takes over their names.
+
+**USB-A port X1701:** USB serial adapters (ACM, FTDI, CP210x, CH341, PL2303)
+and storage work. The kernel has no drivers for keyboards, network adapters,
+printers and audio (`usb-classes.cfg`); this also applies to the USB ports of
+the CM4 IO Board.
+
+**USB sticks** (FAT, exFAT, NTFS, ext4) appear as `/run/media/<device>`, e.g.
+`/run/media/sda1` (`gateway-usb-storage`). They are mounted on the first
+access and unmounted after 5 s without one, so a stick can be pulled out when
+nothing uses it. Programs on a stick cannot be executed (`noexec`).
+
+VBUS of X1701 is the port power of hub port 2,
+`gateway-power-monitor` switches it off on battery. By hand:
+
+```bash
+echo 1 > /sys/bus/usb/devices/1-1:1.0/1-1-port2/disable   # off, 0 = on
+```
+
+An overcurrent of the port is not reported.
+
 ### RS485
 
 FT230XQ (IC1403, USB hub port 1) with a THVD1400 transceiver (issue #38).
@@ -441,14 +498,14 @@ and `ftdi_sio` needs no RS485 settings.
 `gateway-rs485`:
 
 - `rs485-provision@<usb device>.service`, started by udev when the FT230X
-  on `GATEWAY_RS485_USB_PATH` (default `1-1.1`) appears: reads the EEPROM
+  on `GATEWAY_RS485_USB_PATH` (default: port 1 of the hub, `1-1.1`) appears: reads the EEPROM
   back with `ftdi_eeprom` (libftdi) and only writes it when `CBUS0` or the
   product string differ (limited MTP write cycles): `CBUS0 = TXDEN`,
   `CBUS1..3 = TRISTATE`, manufacturer / product `IoT-Gateway RS485`
   (`GATEWAY_RS485_PRODUCT`), serial `RS485-<gateway serial>`, self powered.
   Then the device re-enumerates. FT230X adapters on other USB ports are
   never touched. Force a rewrite: `FORCE=1 /usr/libexec/gateway-os/rs485-provision`.
-- udev rule: `/dev/rs485` for the FT230X with the product string.
+- udev rule: `/dev/rs485` for the FT230X with the product string on that port.
 
 To do on the hardware: check `GATEWAY_RS485_USB_PATH` (`ls
 /sys/bus/usb/devices/`), Modbus RTU loopback at 9600 / 115200 baud, `DE`
@@ -521,8 +578,8 @@ otherwise the next update needs JTAG.
 
 ### Wireless M-Bus
 
-- **Device:** `/dev/wmbus` (iM871A, mainboard only), mode `auto:t1`
-- **Reset (mainboard):** `module-reset@wmbus` releases the iM871A from reset
+- **Device:** `/dev/wmbus` (iM891A-XL, mainboard only), `iu891a:t1` at 115200 baud (`WMBUSMETERS_DEVICE`)
+- **Reset (mainboard):** `module-reset@wmbus` releases the iM891A-XL from reset
   (`wmbus-reset`) before `wmbusmeters` starts ([Module reset](#module-reset))
 - **Service:** `wmbusmeters`, config in `/etc/wmbusmeters.d/`, log in
   `/var/log/wmbusmeters/`
@@ -541,6 +598,35 @@ otherwise the next update needs JTAG.
   `_MEMORY_MAX`)
 - Python dependencies missing in scarthgap: `recipes-devtools/python/`
 - Test firmware: `firmware/device/ESP32_BLE` (BTHome v2)
+
+### ESP-NOW
+
+The ESP32-C3 (hub port 4, `/dev/espnow`) receives and sends ESP-NOW frames,
+`espnow2mqtt` (`gateway-espnow`) connects it to MQTT. Started by udev when the
+ESP32-C3 appears. `<mac>` = 12 lower case hex digits:
+
+| Topic (below `ESPNOW_BASE_TOPIC`, default `espnow`) | Content |
+| --- | --- |
+| `<mac>/rx` | received frame: `{"payload": "<hex>", "text": "...", "rssi": -61, "channel": 1, "dst": "ffffffffffff", "broadcast": true}`, `text` only for printable UTF-8 |
+| `<mac>/tx` | send a frame: `{"payload": "<hex>"}` or `{"text": "..."}`, `ffffffffffff` = broadcast |
+| `<mac>/tx/result` | `{"status": "ok"}` or `{"status": "error", "error": "not acknowledged"}` |
+| `bridge/state`, `bridge/info` | `online` / `offline`, firmware, MAC, channel, peers, lost frames (retained) |
+| `bridge/channel/set` | channel, until the next restart of the service |
+| `bridge/peer/add`, `bridge/peer/remove` | MAC address |
+
+- **Channel:** all ESP-NOW devices must use the **same Wi-Fi channel** as the
+  ESP32-C3 (`ESPNOW_CHANNEL`, default 1). A device that is also connected to
+  a Wi-Fi network always uses the channel of its access point: then
+  `ESPNOW_CHANNEL` must be that channel. See [Radio channels](#radio-channels).
+- **Peers:** a destination is added to the peer list with its first frame. The
+  ESP32-C3 has room for 20, the oldest one is replaced. `ESPNOW_PEERS` are
+  always kept. Receiving needs no entry.
+- Frames are not encrypted. Up to 250 bytes (ESP-NOW v1) or 1470 bytes (v2).
+- **Firmware:** `flash-espnow [image]` stops the service, writes the firmware
+  of the image (`/usr/share/espnow/espnow-bridge.bin`) with `esptool` over USB
+  and starts the service again. **A new ESP32-C3 is empty: run it once.** If a
+  broken firmware disabled the USB port, close JP1801 and run `systemctl
+  restart module-reset@esp` first. Source and protocol: `firmware/ESP32-C3`.
 
 ### Thread
 
@@ -624,7 +710,11 @@ set up yet) it keeps retrying the broker (5 to 60 s) instead of exiting:
 | Hardware (device card) | `Rev. <hw-revision>` from the devicetree (`kampis-elektroecke,hw-revision`) |
 | Serial number (device card) | CM4 serial number (`GATEWAY_SERIAL`, gateway-id) |
 | Diagnostic entities (one per line; the device card shows no line breaks inside a field) | Linux Kernel, Bootloader (`/proc/device-tree/chosen/u-boot,version`), GatewayOS Layer (`/etc/os-release`: `VERSION_ID` = `DISTRO_VERSION`, `BUILD_ID` = git revision of this layer), Hardware Version |
-| Sensors | CPU temperature/load, memory, disk, uptime, battery (MAX17048), Supply Voltage/Current/Power (INA219, = `V_In`), Input Voltage (optional IIO ADC, off by default) |
+| Sensors | CPU temperature/load, memory, disk (`DATA` partition), uptime, battery (MAX17048), Supply Voltage/Current/Power (INA219, = `V_In`) |
+| eMMC Wear | used eMMC life time in steps of 10 %, upper end of the range (10 = 0-10 %, 110 = exceeded) |
+| NVMe Temperature | only with an NVMe SSD |
+| Wi-Fi Signal | dBm, unknown while not connected (`WIFI_IFACE` in `/etc/default/gateway-telemetry`, empty = no sensor) |
+| Last Backup, Backup | time of the last successful backup; problem if the last run failed or the last success is older than 48 h. Only with `GATEWAY_BACKUP_REMOTE` (see [Backup](#backup)) |
 | Power Source | `DC` / `PoE` / `Battery` from the two TPS2121 power muxes (mainboard) |
 | Mains Power, Power Event | power source and events of `gateway-power-monitor` (mainboard) |
 | GatewayOS (update) | installed / latest version, install button (`GATEWAY_UPDATE_SERVER`, see Updates) |
@@ -660,12 +750,14 @@ gateway-telemetry.
 
 ### Radio channels
 
-Four radios share the 2.4 GHz band (Wi-Fi, Bluetooth, Zigbee, Thread). The
-channels are planned so that they do not overlap:
+Five radios share the 2.4 GHz band (Wi-Fi, ESP-NOW, Bluetooth, Zigbee,
+Thread). The channels are planned so that they do not overlap (ESP-NOW shares
+the channel of the Wi-Fi network):
 
 | Radio | Channel | Frequency | Set by |
 |---|---|---|---|
 | Wi-Fi (home network) | 1 | 2401–2423 MHz | access point (router) |
+| ESP-NOW | 1 | 2401–2423 MHz | `ESPNOW_CHANNEL` (`gateway-espnow`) |
 | Bluetooth LE | adaptive | 2402–2480 MHz | hops around busy channels by itself |
 | Thread | 20 | 2450 MHz | `OTBR_CHANNEL` (`thread-network-init`) |
 | Zigbee | 25 | 2475 MHz | `ZIGBEE2MQTT_CHANNEL` (`zigbee2mqtt`) |
@@ -944,6 +1036,11 @@ GNU tar with xattrs, a few MB) is pushed via `rsync`/ssh to
 `GATEWAY_BACKUP_REMOTE` (`local.conf`, on the gateway
 `/etc/default/gateway-backup`). Without a destination the run is skipped.
 Old archives are not deleted on the backup host.
+
+The result of each run is kept in `/var/lib/gateway-backup/` (`last-result`,
+`last-success`) and shown in Home Assistant as "Last Backup" and "Backup"
+(problem), see [MQTT](#mqtt). Both are unknown until the first run. After setting the destination on
+the gateway: `systemctl restart gateway-telemetry`.
 
 Setup:
 

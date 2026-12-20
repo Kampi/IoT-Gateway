@@ -39,8 +39,9 @@ TIMEOUT = int(os.environ.get("HEALTH_TIMEOUT", "300"))
 
 
 def rauc_status():
-    out = subprocess.run(["rauc", "status", "--detailed", "--output-format=json"],
-                         capture_output=True, text=True, timeout=60)
+    out = subprocess.run(
+        ["rauc", "status", "--detailed", "--output-format=json"], capture_output=True, text=True, timeout=60
+    )
     if out.returncode != 0:
         raise RuntimeError(out.stderr.strip() or "rauc status failed")
     return json.loads(out.stdout)
@@ -58,8 +59,11 @@ STABLE_S = int(os.environ.get("HEALTH_STABLE", "30"))
 
 
 def unit_state(unit):
-    out = subprocess.run(["systemctl", "show", unit, "-p", "ActiveState", "-p", "ActiveEnterTimestampMonotonic"],
-                         capture_output=True, text=True).stdout
+    out = subprocess.run(
+        ["systemctl", "show", unit, "-p", "ActiveState", "-p", "ActiveEnterTimestampMonotonic"],
+        capture_output=True,
+        text=True,
+    ).stdout
     props = dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
     state = props.get("ActiveState", "unknown")
     if state != "active":
@@ -77,8 +81,9 @@ def required_units():
     # unusual unit file states still count: the unit is installed.
     result = []
     for unit in units:
-        out = subprocess.run(["systemctl", "show", unit, "-p", "LoadState", "-p", "UnitFileState"],
-                             capture_output=True, text=True).stdout
+        out = subprocess.run(
+            ["systemctl", "show", unit, "-p", "LoadState", "-p", "UnitFileState"], capture_output=True, text=True
+        ).stdout
         props = dict(line.split("=", 1) for line in out.splitlines() if "=" in line)
         if props.get("LoadState") != "loaded":
             continue
@@ -128,8 +133,14 @@ def main():
         return 0
 
     units = required_units()
-    log.info("New system in slot %s (bundle %s %s), waiting up to %d s for: %s",
-             booted, bundle.get("version", "?"), key[:12], TIMEOUT, " ".join(units))
+    log.info(
+        "New system in slot %s (bundle %s %s), waiting up to %d s for: %s",
+        booted,
+        bundle.get("version", "?"),
+        key[:12],
+        TIMEOUT,
+        " ".join(units),
+    )
     deadline = time.monotonic() + TIMEOUT
     while True:
         states = {unit: unit_state(unit) for unit in units}
@@ -142,8 +153,7 @@ def main():
             break
         time.sleep(5)
 
-    log.error("Health check failed, not active: %s",
-              ", ".join(f"{u} ({states[u]})" for u in missing))
+    log.error("Health check failed, not active: %s", ", ".join(f"{u} ({states[u]})" for u in missing))
     if other_slot is None or other_slot.get("boot_status") != "good":
         log.error("No good slot to fall back to, keeping slot %s running (not marked good)", booted)
         return 1

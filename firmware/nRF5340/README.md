@@ -11,7 +11,7 @@
   - [Toolchain](#toolchain)
   - [Setup](#setup)
   - [Building](#building)
-  - [Dev setup: nRF5340-DK on the Verdin Dahlia](#dev-setup-nrf5340-dk-on-the-verdin-dahlia)
+  - [Dev setup: nRF5340-DK on the CM4 IO Board](#dev-setup-nrf5340-dk-on-the-cm4-io-board)
   - [Heartbeat LED](#heartbeat-led)
   - [DFU / Bootloader](#dfu--bootloader)
   - [Notes](#notes)
@@ -22,7 +22,7 @@ The GatewayOS image builds this firmware itself (recipe
 `os/layers/meta-iot-gateway-os/recipes-connectivity/nrf5340-rcp-firmware`):
 it fetches the nRF Connect SDK of `app/west.yml` (only the needed projects)
 and the Zephyr SDK ARM toolchain into the Yocto `downloads/`, builds the
-`dk` (Dahlia, `GATEWAY_BOARD = "dahlia"`) or `gateway` variant and installs
+`dk` (CM4 IO Board, `GATEWAY_BOARD = "cm4io"`) or `gateway` variant and installs
 it with `flash-nrf5340` (update over `/dev/thread` via MCUboot serial
 recovery, see the layer README, section "Thread"). No local NCS installation
 is needed for that; the Makefile below is for development on the firmware.
@@ -33,9 +33,9 @@ Firmware for the Nordic nRF5340 that acts as the OpenThread Radio
 Co-Processor (RCP) for the gateway's Thread Border Router. It runs
 Nordic's `ot_coprocessor` sample from the nRF Connect SDK on the nRF5340's
 network core, and talks Spinel over HDLC-over-UART to `otbr-agent` on the
-Verdin (`/dev/thread`, UART_4 - see
+CM4 (`/dev/thread`, UART2 - see
 [os/layers/meta-iot-gateway-os/README.md](../../os/layers/meta-iot-gateway-os/README.md),
-sections "Thread - nRF5340 RCP (UART_4)" and "SODIMM Pin Mapping").
+sections "Thread" and "Pin assignment").
 
 This directory sets up a self-contained [west](https://docs.zephyrproject.org/latest/develop/west/index.html)
 workspace so the sample can be fetched and built with two commands, without
@@ -182,19 +182,19 @@ third, separate image to the **application core**
 (`nrf/samples/nrf5340/empty_app_core`, into `build_appcore/`) - see
 "Heartbeat LED" below for why this is needed.
 
-## Dev setup: nRF5340-DK on the Verdin Dahlia
+## Dev setup: nRF5340-DK on the CM4 IO Board
 
 `TARGET=dk` is used as Thread RCP for the gateway dev setup (Yocto
-`GATEWAY_BOARD = "dahlia"`, see the meta-iot-gateway-os README):
+`GATEWAY_BOARD = "cm4io"`, see the meta-iot-gateway-os README):
 
-| DK (net core UART0) | | Dahlia X20 / Verdin |
+| DK (net core UART0) | | 40-pin header of the CM4 IO Board |
 | --- | --- | --- |
-| P1.01 TxD | → | pin 12/13, UART_1 RxD (`/dev/ttymxc1` = `/dev/thread`) |
-| P1.00 RxD | ← | pin 12/13, UART_1 TxD |
+| P1.01 TxD | → | pin 28, GPIO1, UART2 RxD (`/dev/thread`) |
+| P1.00 RxD | ← | pin 27, GPIO0, UART2 TxD |
 | GND | — | GND |
 
-Level shifter in between (DK 3.3 V, Verdin 1.8 V). Only TxD/RxD: 115200 baud,
-no flow control (otbr-agent default `spinel+hdlc+uart:///dev/thread`).
+Both sides use 3.3 V, no level shifter. Only TxD/RxD: 115200 baud, no flow
+control (otbr-agent default `spinel+hdlc+uart:///dev/thread`).
 
 - **Disable the DK's J-Link VCOM** once: J-Link Commander `vcom disable`, then
   power-cycle the DK. Otherwise the onboard J-Link drives P1.00 through its
@@ -334,7 +334,3 @@ default is RSA-2048, which expects a different key file/format.
   setting it for nRF52-series boards and nRF54L15 (see
   `nrf/samples/openthread/coprocessor/boards/`), but not for nRF5340; both
   `app/boards/nrf5340dk_nrf5340_cpunet.overlay` and `gateway.overlay` add it.
-- The gateway's `uart4` devicetree node is currently `status = "disabled"`
-  in `os/layers/meta-iot-gateway-os/recipes-kernel/linux/linux-toradex/iot-gateway-imx8mm.dts`
-  (reserved for the Cortex-M4 core) - it must be enabled there before the
-  RCP link can actually be used end-to-end.

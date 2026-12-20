@@ -4,7 +4,7 @@
 SUMMARY = "Z-Stack 3.x coordinator firmware for CC2652P and flash-cc2652p"
 DESCRIPTION = "Pre-compiled Z-Stack 3.x coordinator firmware for TI CC2652P \
 used with Zigbee2MQTT (launchpad build: UART on DIO12/13, ROM bootloader on \
-DIO15 active low, like the RF-BM-2652 on the mainboard and the Sonoff \
+DIO15 active low, RF switch on DIO28/29, like the RF-BM-2652P2I on the mainboard and the Sonoff \
 ZBDongle-P). Flash on the gateway with 'flash-cc2652p' (cc2538-bsl over the \
 UART of the module, bootloader entered via zigbee-boot / zigbee-reset)."
 HOMEPAGE = "https://github.com/Koenkk/Z-Stack-firmware"

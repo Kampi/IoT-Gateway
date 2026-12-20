@@ -121,11 +121,12 @@ IMAGE_INSTALL:append = " \
     gateway-module-reset \
     gateway-io \
     gateway-rs485 \
+    gateway-espnow \
+    gateway-usb-storage \
+    gateway-ready-led \
     gateway-firewall \
     zram \
 "
-
-# No CAN in rev 2.0.0 (no controller on the CM4, no transceiver)
 
 # Diagnostics: NVMe SSD, eMMC health, hardware sensors, bootloader EEPROM
 IMAGE_INSTALL:append = " \

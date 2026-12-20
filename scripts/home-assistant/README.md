@@ -43,8 +43,8 @@ Then add a static route on the router:
 
 | Field | Value | How to find it |
 | --- | --- | --- |
-| Network / prefix length | the fixed OMR prefix, Dahlia setup: `fdf2:83ec:1caf:1::` / `64` | `OTBR_OMR_PREFIX` in the layer, on the gateway `ot-ctl br omrprefix` (line `Favored:`) |
-| Gateway | the gateway's fixed IPv6 on the LAN interface, `fd8f:e72d:8065:0:3f1e:f55:3464:19db` | `OTBR_INFRA_IPV6_ADDRESS` in the layer, on the gateway `ip -6 addr show mlan0` |
+| Network / prefix length | the fixed OMR prefix, default: `fdf2:83ec:1caf:1::` / `64` | `OTBR_OMR_PREFIX` in the layer, on the gateway `ot-ctl br omrprefix` (line `Favored:`) |
+| Gateway | the gateway's fixed IPv6 on the LAN interface, `fd8f:e72d:8065:0:3f1e:f55:3464:19db` | `OTBR_INFRA_IPV6_ADDRESS` in the layer, on the gateway `ip -6 addr show wlan0` |
 
 FritzBox: *Home Network → Network → Network Settings → IPv6 Routes → New
 IPv6 Route*.
@@ -54,7 +54,7 @@ section of the `meta-iot-gateway-os` README), so the route stays valid when
 the Thread network is recreated or the gateway is re-flashed. Without it the
 border router picks a random prefix per network and the route must follow.
 
-On the gateway itself, otbr-agent must use the LAN interface (`-B mlan0` in
+On the gateway itself, otbr-agent must use the LAN interface (`-B wlan0` in
 `/etc/default/otbr-agent`) and IPv6 forwarding must be on
 (`/etc/sysctl.d/60-otbr-ipv6-forwarding.conf`). The `meta-iot-gateway-os`
 layer sets both.

@@ -115,7 +115,7 @@ credentials to the device. This is the most common reason commissioning fails.
 > no credentials).
 >
 > The LAN router needs a static IPv6 route to the gateway's fixed OMR prefix
-> (Dahlia setup: `fdf2:83ec:1caf:1::/64`), see
+> (default: `fdf2:83ec:1caf:1::/64`), see
 > [scripts/home-assistant/README.md](../../scripts/home-assistant/README.md).
 
 ### Without a phone (on-network commissioning)
@@ -143,14 +143,14 @@ it over the network with the manual code `34970112332`.
 
 This needs border routing and the SRP server running on the gateway
 (`ot-ctl br state` and `ot-ctl srp server state` = `running`), which requires
-IPv6 on otbr-agent's infra interface (`-B`). On the Dahlia setup that is
-`mlan0`, not `end0`.
+IPv6 on otbr-agent's infra interface (`-B`). That is `wlan0`
+(`OTBR_INFRA_IFACE`).
 
 ### Troubleshooting (found during first bring-up)
 
 | Symptom | Cause / fix |
 | --- | --- |
-| `ot-ctl br state` = `stopped`, SRP server `disabled` | otbr-agent's infra interface (`-B`) has no IPv6. Use the LAN interface (`mlan0` on the Dahlia). |
+| `ot-ctl br state` = `stopped`, SRP server `disabled` | otbr-agent's infra interface (`-B`) has no IPv6. Use the LAN interface (`wlan0`). |
 | Device found via mDNS, but no packets reach `wpan0` | IPv6 forwarding off on the gateway (`net.ipv6.conf.all.forwarding=1`). |
 | LAN hosts cannot reach the OMR prefix (`fdf2:83ec:1caf:1::/64`) | Host ignores route info in RAs (e.g. Synology). Add a static IPv6 route on the router: OMR prefix via the gateway's LAN address. Keep the prefix fixed with `OTBR_OMR_PREFIX`. |
 | Matter server: `Cannot assign requested address` | Matter server container has no IPv6 (e.g. IPv4-only macvlan). Run it with `network_mode: host` and `--primary-interface <lan-if>`. |

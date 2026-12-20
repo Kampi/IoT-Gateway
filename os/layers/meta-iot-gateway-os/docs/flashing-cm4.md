@@ -108,5 +108,5 @@ are signed in any case (ota-rauc.md, "Keys").
 | `eMMC of the CM4 did not show up` | `mass-storage-gadget64` missing in `USBBOOT_DIR` (old usbboot: legacy `msd/`, slow), or the drive needs more than 60 s: give `--device` |
 | IO Board: `lsusb` shows only the root hub, no `/dev/lora` / `/dev/zigbee` | USB cable still on J11: unplug it |
 | `smaller than the image` | Lite module (no eMMC) or `GATEWAY_ROOTFS_SLOT_SIZE` too large for the eMMC (default 2048 MiB fits 8 GB) |
-| gateway does not boot, no output on X901 | `BOOT_UART=1` in `boot.conf` shows the bootloader output on the debug console; check `BOOT_ORDER` with `rpi-eeprom-config` on a running system |
+| gateway does not boot, no output on X903 | `BOOT_UART=1` in `boot.conf` shows the bootloader output on the debug console; check `BOOT_ORDER` with `rpi-eeprom-config` on a running system |
 | boots, but always the same slot after an update | U-Boot environment on `BOOT` (`uboot.env`): `fw_printenv BOOT_ORDER`, ota-rauc.md "Troubleshooting" |

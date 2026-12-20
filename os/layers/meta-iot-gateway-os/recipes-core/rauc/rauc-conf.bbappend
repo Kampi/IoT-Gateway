@@ -5,7 +5,7 @@ FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 # Bundles carry the same compatible string (gateway-os-bundle.bb), so a CM4
 # IO Board bundle cannot be installed on a mainboard gateway, nor a rev 1.x
-# (Verdin) bundle on a CM4 (GATEWAY_RAUC_COMPATIBLE, gateway-os.conf).
+# bundle on a CM4 (GATEWAY_RAUC_COMPATIBLE, gateway-os.conf).
 RAUC_COMPATIBLE = "${GATEWAY_RAUC_COMPATIBLE}"
 
 # Keyring: CA of the bundle signing keys, from GATEWAY_KEYS_DIR (os/keys/README.md)

@@ -148,9 +148,16 @@ class GpioBridge:
                 else:
                     self.by_fd[line.request.fd] = line
             self.lines.append(line)
-            log.info("GPIO %s (%s line %d): %s%s%s, %s", line.name, path, offset, line.mode,
-                     " inverted" if line.inverted else "", " polled" if line.polled else "",
-                     "on" if line.state else "off")
+            log.info(
+                "GPIO %s (%s line %d): %s%s%s, %s",
+                line.name,
+                path,
+                offset,
+                line.mode,
+                " inverted" if line.inverted else "",
+                " polled" if line.polled else "",
+                "on" if line.state else "off",
+            )
 
     def set(self, line, on):
         line.request.set_value(line.offset, self.Value.ACTIVE if on else self.Value.INACTIVE)
@@ -209,8 +216,11 @@ class GatewayIO:
         self.prefix = cfg["discovery_prefix"]
         self.stop = threading.Event()
 
-        self.gpio = GpioBridge(parse_gpio_config(cfg["gpio_config"]), cfg["gpio_debounce_ms"],
-                               cfg["gpio_poll_ms"]) if cfg["gpio_config"].split() else None
+        self.gpio = (
+            GpioBridge(parse_gpio_config(cfg["gpio_config"]), cfg["gpio_debounce_ms"], cfg["gpio_poll_ms"])
+            if cfg["gpio_config"].split()
+            else None
+        )
         self.gpio_lines = {line.key: line for line in self.gpio.lines} if self.gpio else {}
 
         self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"gateway-io-{self.device_id}")
@@ -282,7 +292,7 @@ class GatewayIO:
         log.warning("Disconnected from MQTT broker: %s", reason_code)
 
     def on_message(self, client, userdata, msg):
-        parts = msg.topic[len(self.base_topic) + 1:].split("/")
+        parts = msg.topic[len(self.base_topic) + 1 :].split("/")
         payload = msg.payload.decode(errors="replace").strip()
         try:
             if len(parts) == 3 and parts[0] == "gpio" and parts[2] == "set":
@@ -312,8 +322,7 @@ class GatewayIO:
         self.client.loop_start()
 
         if self.gpio:
-            threading.Thread(target=self.gpio.watch, args=(self.publish_gpio_state, self.stop),
-                             daemon=True).start()
+            threading.Thread(target=self.gpio.watch, args=(self.publish_gpio_state, self.stop), daemon=True).start()
 
         while not self.stop.wait(self.cfg["state_interval"]):
             # Periodic resync: retained states stay right even if an update was lost

@@ -1,16 +1,12 @@
 # Yocto build output
 build/
-# GatewayOS 1.x checkout (Toradex layers, old build), moved aside for 2.x
+# GatewayOS 1.x checkout (layers, old build), moved aside for 2.x
 legacy-1.x/
 sstate-cache/
 downloads/
 
 # keys/ holds public DEBUG keys and is tracked (keys/README.md). Own keys
 # for the field belong outside the repository (GATEWAY_KEYS_DIR).
-
-# Leftovers of GatewayOS 1.x (Toradex Easy Installer), branch OS_1.0.0
-*.zip
-Verdin-*/
 
 # Export directory (deploy artifacts)
 export/
@@ -21,19 +17,6 @@ layers/meta-raspberrypi/
 layers/meta-rauc/
 layers/meta-yocto/
 layers/openembedded-core/
-# Layers of GatewayOS 1.x (Toradex BSP), branch OS_1.0.0
-layers/meta-arm/
-layers/meta-freescale/
-layers/meta-freescale-3rdparty/
-layers/meta-freescale-distro/
-layers/meta-qt5/
-layers/meta-security/
-layers/meta-ti/
-layers/meta-toradex-bsp-common/
-layers/meta-toradex-demos/
-layers/meta-toradex-distro/
-layers/meta-toradex-nxp/
-layers/meta-toradex-ti/
 
 # Repo tool
 .repo/

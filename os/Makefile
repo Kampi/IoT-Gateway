@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: clean repo setup dtb flash
+.PHONY: clean repo setup dtb flash espnow-firmware
 
 LAYERS_DIR := ${PWD}/layers/
 MACHINE ?= raspberrypi4-64
@@ -59,3 +59,12 @@ repo:
 #   make flash [IMAGE=<.wic.bz2>] [DEVICE=/dev/sdX]
 flash:
 	@IMAGE="$(IMAGE)" DEVICE="$(DEVICE)" MACHINE="$(MACHINE)" ./scripts/flash-cm4.sh
+
+# Build the firmware of the ESP32-C3 (PlatformIO) and copy it into the layer
+PIO ?= $(firstword $(shell command -v pio) $(wildcard ${HOME}/.platformio/penv/bin/pio))
+ESPNOW_FW_DIR := $(CURDIR)/../firmware/ESP32-C3
+espnow-firmware:
+	@[ -n "$(PIO)" ] || { echo "PlatformIO (pio) not found"; exit 1; } && \
+	$(PIO) run -d ${ESPNOW_FW_DIR} -e release && \
+	cp ${ESPNOW_FW_DIR}/.pio/build/release/espnow-bridge.bin \
+		$(CURDIR)/layers/meta-iot-gateway-os/recipes-connectivity/gateway-espnow/files/

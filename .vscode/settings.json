@@ -5,24 +5,24 @@
 
     "files.watcherExclude": {
         "**/os/.repo/**": true,
+        "**/os/legacy-1.x/**": true,
         "**/os/build/**": true,
         "**/os/downloads/**": true,
         "**/os/sstate-cache/**": true,
-        "**/os/Verdin-iMX8MM_ToradexEasyInstaller_*/**": true,
-        "**/os/layers/{openembedded-core,meta-arm,meta-freescale,meta-freescale-3rdparty,meta-freescale-distro,meta-openembedded,meta-qt5,meta-security,meta-ti,meta-toradex-bsp-common,meta-toradex-demos,meta-toradex-distro,meta-toradex-nxp,meta-toradex-ti,meta-yocto}/**": true,
+        "**/os/layers/{openembedded-core,meta-openembedded,meta-raspberrypi,meta-rauc,meta-yocto}/**": true,
         "**/firmware/nRF5340/{.west,zephyr,nrf,modules,bootloader,nrfxlib,test,tools,mbedtls,bsim,build,build_appcore,.venv}/**": true,
-        "**/firmware/ESP32_*/.pio/**": true
+        "**/firmware/{ESP32-C3,device/ESP32_*}/.pio/**": true
     },
 
     "search.exclude": {
         "os/.repo": true,
+        "os/legacy-1.x": true,
         "os/build": true,
         "os/downloads": true,
         "os/sstate-cache": true,
-        "os/Verdin-iMX8MM_ToradexEasyInstaller_*": true,
-        "os/layers/{openembedded-core,meta-arm,meta-freescale,meta-freescale-3rdparty,meta-freescale-distro,meta-openembedded,meta-qt5,meta-security,meta-ti,meta-toradex-bsp-common,meta-toradex-demos,meta-toradex-distro,meta-toradex-nxp,meta-toradex-ti,meta-yocto}": true,
+        "os/layers/{openembedded-core,meta-openembedded,meta-raspberrypi,meta-rauc,meta-yocto}": true,
         "firmware/nRF5340/{.west,zephyr,nrf,modules,bootloader,nrfxlib,test,tools,mbedtls,bsim,build,build_appcore,.venv}": true,
-        "firmware/ESP32_*/.pio": true,
+        "firmware/{ESP32-C3,device/ESP32_*}/.pio": true,
         "**/npm-shrinkwrap.json": true
     },
 
@@ -31,7 +31,7 @@
     "C_Cpp.files.exclude": {
         "os/**": true,
         "firmware/nRF5340/{.west,zephyr,nrf,modules,bootloader,nrfxlib,test,tools,mbedtls,bsim,build,build_appcore,.venv}/**": true,
-        "firmware/ESP32_*/.pio/**": true
+        "firmware/{ESP32-C3,device/ESP32_*}/.pio/**": true
     },
 
     // Python (Pylance): only our own scripts.
@@ -50,9 +50,15 @@
         "os/downloads/**": true,
         "os/sstate-cache/**": true,
         "os/.repo/**": true,
-        "os/Verdin-iMX8MM_ToradexEasyInstaller_*/**": true,
-        "os/layers/{openembedded-core,meta-arm,meta-freescale,meta-freescale-3rdparty,meta-freescale-distro,meta-openembedded,meta-qt5,meta-security,meta-ti,meta-toradex-bsp-common,meta-toradex-demos,meta-toradex-distro,meta-toradex-nxp,meta-toradex-ti,meta-yocto}/**": true,
+        "os/legacy-1.x/**": true,
+        "os/layers/{openembedded-core,meta-openembedded,meta-raspberrypi,meta-rauc,meta-yocto}/**": true,
         "firmware/nRF5340/{zephyr,nrf,modules,bootloader,nrfxlib,test,tools,mbedtls,bsim}/**": true
+    },
+
+    // Python: ruff.toml in the repository root
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff",
+        "editor.formatOnSave": true
     },
 
     // Yocto BitBake extension: point it at the real build setup.

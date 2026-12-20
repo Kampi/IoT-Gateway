@@ -14,9 +14,11 @@
   - [Wi-Fi Configuration (nmcli)](#wi-fi-configuration-nmcli)
   - [Flashing Station (Raspberry Pi)](#flashing-station-raspberry-pi)
   - [Firmware - nRF5340 (OpenThread RCP)](#firmware---nrf5340-openthread-rcp)
+  - [Firmware - ESP32-C3 (ESP-NOW bridge)](#firmware---esp32-c3-esp-now-bridge)
   - [Firmware - nRF54L15 (Matter test light)](#firmware---nrf54l15-matter-test-light)
   - [Firmware - ESP32 LoRa (LoRaWAN test sensor)](#firmware---esp32-lora-lorawan-test-sensor)
   - [Firmware - ESP32 BLE (BLE test sensor)](#firmware---esp32-ble-ble-test-sensor)
+  - [Firmware - ESP32 ESP-NOW (ESP-NOW test sensor)](#firmware---esp32-esp-now-esp-now-test-sensor)
   - [Ressources](#ressources)
   - [Maintainer](#maintainer)
 
@@ -54,8 +56,8 @@ Please check the [wiki](https://github.com/Kampi/IoT-Gateway/wiki) for more info
 
 The gateway OS (GatewayOS 2.x for the Raspberry Pi CM4, IoT-Gateway rev
 2.0.0) is built with Yocto/OpenEmbedded from the `os` directory using the
-provided `Makefile`. Rev 1.x boards with the Toradex Verdin iMX8MM use
-GatewayOS 1.x on the branch `OS_1.0.0`.
+provided `Makefile`. Rev 1.x boards use GatewayOS 1.x on the branch
+`OS_1.0.0`.
 
 ```bash
 cd os
@@ -149,6 +151,20 @@ make build TARGET=gateway
 See [firmware/nRF5340/README.md](firmware/nRF5340/README.md) for the full
 workspace layout, prerequisites, and board overlay details.
 
+## Firmware - ESP32-C3 (ESP-NOW bridge)
+
+`firmware/ESP32-C3` is the firmware of the gateway's ESP32-C3: it forwards
+ESP-NOW frames over USB to `espnow2mqtt` on the CM4 and sends frames for it.
+PlatformIO with ESP-IDF. The image of GatewayOS contains the built firmware:
+
+```bash
+cd os
+make espnow-firmware     # build it and copy it into the Yocto layer
+```
+
+See [firmware/ESP32-C3/README.md](firmware/ESP32-C3/README.md) for the
+protocol between the ESP32-C3 and the gateway.
+
 ## Firmware - nRF54L15 (Matter test light)
 
 `firmware/device/nRF54L15_Matter` turns an nRF54L15-DK into a Matter-over-Thread
@@ -196,6 +212,20 @@ pio run -e debug -t upload --upload-port /dev/ttyUSB1
 
 See [firmware/device/ESP32_BLE/README.md](firmware/device/ESP32_BLE/README.md)
 for the advertisement format.
+
+## Firmware - ESP32 ESP-NOW (ESP-NOW test sensor)
+
+`firmware/device/ESP32_ESPNOW` is a simple ESP-NOW example for an
+ESP-WROVER-KIT: it broadcasts a random temperature and humidity every 10 s,
+the gateway publishes them on `espnow/<mac>/rx`. PlatformIO with ESP-IDF.
+
+```bash
+cd firmware/device/ESP32_ESPNOW
+pio run -e debug -t upload --upload-port /dev/ttyUSB1
+```
+
+See [firmware/device/ESP32_ESPNOW/README.md](firmware/device/ESP32_ESPNOW/README.md)
+for a test with `mosquitto_sub` and Home Assistant.
 
 ## Ressources
 

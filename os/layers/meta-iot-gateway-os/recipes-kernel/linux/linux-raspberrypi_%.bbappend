@@ -13,6 +13,7 @@ SRC_URI:append = " \
     file://rauc.cfg \
     file://system.cfg \
     file://no-can.cfg \
+    file://usb-classes.cfg \
 "
 
 # KERNEL_DEVICETREE (gateway-os.conf) lists broadcom/iot-gateway-cm4.dtb, the

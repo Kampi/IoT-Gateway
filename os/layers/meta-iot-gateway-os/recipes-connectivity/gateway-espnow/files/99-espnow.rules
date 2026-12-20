@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# ESP32-C3 (ESP-NOW bridge), USB Serial/JTAG controller -> /dev/espnow.
+# KERNELS matches the port of the USB hub: an ESP32 on the USB-A port has the
+# same USB ID. SYSTEMD_WANTS starts espnow2mqtt whenever the ESP appears.
+SUBSYSTEM=="tty", KERNELS=="@ESPNOW_USB_PATH@", ATTRS{idVendor}=="303a", ATTRS{idProduct}=="1001", SYMLINK+="espnow", MODE="0660", GROUP="dialout", TAG+="systemd", ENV{SYSTEMD_WANTS}+="espnow2mqtt.service"

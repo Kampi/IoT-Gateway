@@ -37,8 +37,30 @@ DATA=/data
 STAGE_ROOT=/var/volatile/gateway-backup
 ARCHIVE=${STAGE_ROOT}/${NAME}-$(date +%Y%m%d-%H%M%S).tar.gz
 
+# Result for Home Assistant (gateway-telemetry): last-result "ok" / "failed",
+# last-success = time of the last successful backup (Unix time)
+STATE_DIR=/var/lib/gateway-backup
+
+write_state() {
+    mkdir -p "${STATE_DIR}" && \
+        echo "$2" > "${STATE_DIR}/$1.tmp" && \
+        mv "${STATE_DIR}/$1.tmp" "${STATE_DIR}/$1"
+}
+
+finish() {
+    rc=$?
+    rm -f "${ARCHIVE}"
+    if [ "${rc}" -eq 0 ]; then
+        write_state last-success "$(date +%s)" || true
+        write_state last-result ok || true
+    else
+        write_state last-result failed || true
+    fi
+    exit "${rc}"
+}
+trap finish EXIT
+
 mkdir -p "${STAGE_ROOT}"
-trap 'rm -f "${ARCHIVE}"' EXIT
 
 dirs=""
 for d in overlay-etc overlay-var-lib overlay-home overlay-root; do
@@ -52,7 +74,7 @@ fi
 # GNU tar with xattrs: overlayfs marks deleted files with whiteout device
 # nodes and replaced directories with trusted.overlay.* attributes.
 # Not needed for a restore: the journal archive (only logs, up to 256 MB) and
-# leftovers of the old staging directory.
+# the state of the backup itself (STATE_DIR).
 # shellcheck disable=SC2086
 tar -C "${DATA}" -czf "${ARCHIVE}" \
     --xattrs --xattrs-include='trusted.*' --numeric-owner \

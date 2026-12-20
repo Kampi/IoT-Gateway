@@ -25,14 +25,14 @@ DEPENDS = "rtlsdr icu libxml2 mosquitto"
 inherit pkgconfig systemd
 
 RDEPENDS:${PN} = "rtlsdr icu libmosquitto1 mosquitto-clients logrotate"
-# Releases the iM871A from reset before wmbusmeters starts (Requires=module-reset@wmbus.service)
+# Releases the iM891A-XL from reset before wmbusmeters starts (Requires=module-reset@wmbus.service)
 RDEPENDS:${PN} += "gateway-module-reset"
 
 # @USER_CONFIG: MQTT broker hostname (or hostname:port) for wmbusmeters (e.g. 192.168.1.10 or 192.168.1.10:1883)
 WMBUSMETERS_MQTT_SERVER ?= "localhost"
 
-# @USER_CONFIG: wM-Bus receiver for wmbusmeters (device:type:link modes, e.g. /dev/wmbus:im871a:t1)
-WMBUSMETERS_DEVICE ?= "/dev/wmbus:im871a:t1"
+# @USER_CONFIG: wM-Bus receiver for wmbusmeters (device:type:link modes, e.g. /dev/wmbus:iu891a:t1)
+WMBUSMETERS_DEVICE ?= "/dev/wmbus:iu891a:t1"
 
 # The Makefile strips binaries itself; let Yocto handle stripping instead.
 EXTRA_OEMAKE += "STRIP=true"

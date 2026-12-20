@@ -41,18 +41,6 @@ TELEMETRY_WMBUS_DEVICE_NAME ?= "IoT-Gateway (wM-Bus)"
 TELEMETRY_POWER_SOURCE_LINES ?= "powermux-status input-status"
 TELEMETRY_POWER_SOURCE_LINES:board-cm4io = ""
 
-# Input voltage sensor "Input Voltage": channel of an IIO ADC and divider
-# ratio. Rev 2.0.0 has no ADC (the CM4 has none either): V_In is measured by
-# the INA219 ("Supply Voltage" sensor), so the sensor is off by default. For
-# an ADC added later (e.g. ADS1015, kernel module enabled in peripherals.cfg)
-# set its IIO name, channel and divider.
-# @USER_CONFIG: IIO device name of the input voltage ADC (/sys/bus/iio/devices/*/name)
-TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE ?= "ads1015"
-# @USER_CONFIG: ADC channel of the input voltage divider (empty = no Input Voltage sensor)
-TELEMETRY_INPUT_VOLTAGE_CHANNEL ?= ""
-# @USER_CONFIG: Ratio of the input voltage divider, (R_top + R_bottom) / R_bottom
-TELEMETRY_INPUT_VOLTAGE_DIVIDER ?= "9.3333"
-
 # OTA updates from Home Assistant (update entity "GatewayOS", docs/ota-rauc.md)
 # @USER_CONFIG: Update server (base URL, e.g. http://192.168.0.1), bundle expected at <server>/bundles/gateway-os-bundle-<MACHINE>.raucb; GATEWAY_UPDATE_URL overrides the full URL (both empty = no update entity)
 GATEWAY_UPDATE_SERVER ?= ""
@@ -66,7 +54,7 @@ GATEWAY_UPDATE_REBOOT ?= "1"
 # GATEWAY_BOARD changes the configuration
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-RDEPENDS:${PN} = "python3-core python3-json python3-logging python3-shell python3-paho-mqtt libgpiod-tools"
+RDEPENDS:${PN} = "python3-core python3-json python3-logging python3-shell python3-paho-mqtt libgpiod-tools iw"
 
 SYSTEMD_SERVICE:${PN} = "gateway-telemetry.service"
 SYSTEMD_AUTO_ENABLE:${PN} = "enable"
@@ -82,9 +70,7 @@ do_install() {
         -e 's|@TELEMETRY_BLE_DEVICE_NAME@|${TELEMETRY_BLE_DEVICE_NAME}|g' \
         -e 's|@TELEMETRY_WMBUS_DEVICE_NAME@|${TELEMETRY_WMBUS_DEVICE_NAME}|g' \
         -e 's|@TELEMETRY_POWER_SOURCE_LINES@|${TELEMETRY_POWER_SOURCE_LINES}|g' \
-        -e 's|@TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE@|${TELEMETRY_INPUT_VOLTAGE_IIO_DEVICE}|g' \
-        -e 's|@TELEMETRY_INPUT_VOLTAGE_CHANNEL@|${TELEMETRY_INPUT_VOLTAGE_CHANNEL}|g' \
-        -e 's|@TELEMETRY_INPUT_VOLTAGE_DIVIDER@|${TELEMETRY_INPUT_VOLTAGE_DIVIDER}|g' \
+        -e 's|@GATEWAY_WIFI_IFACE@|${GATEWAY_WIFI_IFACE}|g' \
         -e 's|@GATEWAY_UPDATE_URL@|${GATEWAY_UPDATE_URL}|g' \
         -e 's|@GATEWAY_UPDATE_CHECK_INTERVAL@|${GATEWAY_UPDATE_CHECK_INTERVAL}|g' \
         -e 's|@GATEWAY_UPDATE_REBOOT@|${GATEWAY_UPDATE_REBOOT}|g' \

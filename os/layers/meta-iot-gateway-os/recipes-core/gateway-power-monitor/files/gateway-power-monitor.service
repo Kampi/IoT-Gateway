@@ -8,7 +8,7 @@ After=sysinit.target
 [Service]
 Type=simple
 EnvironmentFile=/etc/default/gateway-power-monitor
-ExecStart=/usr/libexec/gateway-os/gateway-power-monitor
+ExecStart=/usr/libexec/gateway-os/gateway-power-monitor.py
 Restart=always
 RestartSec=5
 

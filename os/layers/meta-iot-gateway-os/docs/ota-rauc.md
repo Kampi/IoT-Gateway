@@ -72,7 +72,7 @@ boot script `recipes-bsp/rpi-u-boot-scr/files/boot.cmd.in`, partition layout
 | --- | --- |
 | Format | `verity` (dm-verity, needed for streaming, checked block by block) |
 | Adaptive | `block-hash-index`: when streaming, the gateway only downloads the 4 KiB blocks it does not already have in one of its slots (hash index per slot under `/data/rauc`). The first update into a slot downloads everything, later ones mostly the changed files |
-| Compatible | `iot-gateway-cm4-<GATEWAY_BOARD>` (`GATEWAY_RAUC_COMPATIBLE`): a CM4 IO Board bundle is rejected by a mainboard gateway and vice versa, rev 1.x bundles (`iot-gateway-<board>`, Verdin) by every CM4 gateway |
+| Compatible | `iot-gateway-cm4-<GATEWAY_BOARD>` (`GATEWAY_RAUC_COMPATIBLE`): a CM4 IO Board bundle is rejected by a mainboard gateway and vice versa, rev 1.x bundles (`iot-gateway-<board>`) by every CM4 gateway |
 | Content | ext4 image of `gateway-os-image` (`rootfs` slot class) |
 | Signature | `RAUC_KEY_FILE` / `RAUC_CERT_FILE` (default `os/keys/rauc/development-1.*`, public debug key) |
 

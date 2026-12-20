@@ -1,0 +1,13 @@
+# Python style of the repository: ruff format (Black style), ruff check
+line-length = 120
+target-version = "py312"
+# Submodules and the KiBot template (gateway/) have their own style
+extend-exclude = ["gateway", "firmware/device/BeeLight", "firmware/device/ESP32_LoRa/components", "os/legacy-1.x", "os/layers/openembedded-core", "os/layers/meta-openembedded", "os/layers/meta-raspberrypi", "os/layers/meta-rauc", "os/layers/meta-yocto", "os/build", "os/downloads"]
+
+[lint]
+# pyflakes, pycodestyle errors and the import order
+select = ["E4", "E7", "E9", "F", "I"]
+
+[lint.per-file-ignores]
+# Import() and env are provided by PlatformIO / SCons
+"firmware/ESP32-C3/merge_image.py" = ["F821"]

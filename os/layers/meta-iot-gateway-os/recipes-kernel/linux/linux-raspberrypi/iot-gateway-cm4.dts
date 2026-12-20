@@ -18,8 +18,8 @@
  *  8 /  9    Zigbee CC2652P TxD / RxD       uart4
  * 10         Battery-Backup-Enable          battery-backup-enable
  * 11         wM-Bus.Reset                   wmbus-reset
- * 12 / 13    wM-Bus iM871A TxD / RxD        uart5
- * 14 / 15    debug console X901             uart1 (mini UART, ttyS0)
+ * 12 / 13    wM-Bus iM891A-XL TxD / RxD        uart5
+ * 14 / 15    debug console X903             uart1 (mini UART, ttyS0)
  * 16         ESP-Enable                     esp-enable
  * 17         ~{Battery-Alert}               battery-alert
  * 18         free
@@ -54,7 +54,7 @@
 	kampis-elektroecke,hw-revision = "2.0.0";
 
 	chosen {
-		/* Debug console X901 on the mini UART (serial0 = uart1, ttyS0) */
+		/* Debug console X903 on the mini UART (serial0 = uart1, ttyS0) */
 		stdout-path = "serial0:115200n8";
 	};
 
@@ -168,7 +168,11 @@
 		line-name = "ssd-power-enable";
 	};
 
-	/* Status inputs with pull-up (open drain or inverting stages) */
+	/*
+	 * Status inputs with pull-up (open drain or inverting stages). GPIO17
+	 * and 27 need it: the pull-down after the reset leaves only about 1.1 V
+	 * with the external 100k pull-ups R811 / R804 (also in config.txt).
+	 */
 	gateway_inputs: gateway_inputs {
 		brcm,pins = <7 17 20 21 27>;
 		brcm,function = <BCM2835_FSEL_GPIO_IN>;
@@ -227,6 +231,20 @@
 	output-high;
 };
 
+/* No display on the gateway: no framebuffer (console on the serial port) */
+&fb {
+	status = "disabled";
+};
+
+/*
+ * Ready LED LED901 on LED_nACT of the CM4 (/sys/class/leds/ACT): no eMMC
+ * trigger, gateway-ready-led switches it on when the gateway is ready.
+ */
+&led_act {
+	linux,default-trigger = "none";
+	default-state = "off";
+};
+
 /*
  * Bluetooth: uart0 (PL011) with RTS/CTS on GPIO30-33. The firmware sets these
  * pins only in the devicetree it boots itself; U-Boot starts the kernel with
@@ -234,17 +252,12 @@
  * Without CTS/RTS (GPIO30/31) the BT part does not answer ("hci0: command
  * 0xfc18 tx timeout").
  */
-/* No display on the gateway: no framebuffer (console on the serial port) */
-&fb {
-	status = "disabled";
-};
-
 &uart0 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&gateway_uart0_bt_pins>;
 };
 
-/* Debug console, header X901: mini UART on GPIO14/15 (/dev/ttyS0) */
+/* Debug console, header X903: mini UART on GPIO14/15 (/dev/ttyS0) */
 &uart1 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&gateway_uart1_pins>;
@@ -271,7 +284,7 @@
 	status = "okay";
 };
 
-/* wM-Bus iM871A -> /dev/wmbus (99-wmbus.rules) */
+/* wM-Bus iM891A-XL -> /dev/wmbus (99-wmbus.rules) */
 &uart5 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&gateway_uart5_pins>;
@@ -312,7 +325,7 @@
 				  "gpio-num4", "gpio-num5", "gpio-num6", "gpio-num7";
 	};
 
-	/* IC602, supply monitor: shunt R606 = 10 mOhm, bus voltage = V_In */
+	/* IC603, supply monitor: shunt R607 = 10 mOhm, bus voltage = V_In */
 	ina219: power-monitor@40 {
 		compatible = "ti,ina219";
 		reg = <0x40>;
@@ -338,7 +351,7 @@
 
 /*
  * The single USB 2.0 port of the CM4 goes to the hub IC1701 (LoRa RAK5146,
- * ESP32-C3, RS485 FT230XQ). The OTG controller runs as host (dwc2, same as
+ * ESP32-C3, RS485 FT230XQ, USB-A port X1701). The OTG controller runs as host (dwc2, same as
  * "dtoverlay=dwc2,dr_mode=host").
  */
 &usb {

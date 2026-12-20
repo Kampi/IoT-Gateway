@@ -27,7 +27,7 @@ STA_LOST_REBOOT_S=600
 log() { echo "[wifi-setup] $*"; }
 
 # The STA interface vanishes when the WiFi firmware hangs and the driver gives
-# up on the chip (seen with mwifiex on rev 1.x, possible with brcmfmac too).
+# up on the chip (seen on rev 1.x, possible with brcmfmac too).
 # Only a reboot power-cycles the chip (WL_REG_ON). Reboot only if the
 # interface existed earlier in this boot, so a module without WiFi or a chip that
 # stays dead after the reboot does not cause a reboot loop.

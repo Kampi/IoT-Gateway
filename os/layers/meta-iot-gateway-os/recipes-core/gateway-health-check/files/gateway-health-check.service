@@ -13,7 +13,7 @@ Before=boot-complete.target rauc-mark-good.service
 Type=oneshot
 RemainAfterExit=yes
 EnvironmentFile=/etc/default/gateway-health-check
-ExecStart=/usr/libexec/gateway-os/gateway-health-check
+ExecStart=/usr/libexec/gateway-os/gateway-health-check.py
 TimeoutStartSec=infinity
 
 [Install]

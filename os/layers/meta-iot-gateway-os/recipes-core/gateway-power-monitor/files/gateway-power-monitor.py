@@ -11,11 +11,15 @@ POWER_BATTERY_LEVEL is the level on battery.
 The battery only bridges short mains dropouts and gives the gateway time for
 a clean shutdown, it does not run the gateway:
 
-- on a switch to battery all radio modules (LoRa, ESP32-C3, Zigbee, Thread,
+- on a switch to battery the external USB-A port X1701 (up to 0.5 A, more than
+  the boost converter has to spare) is switched off first, port power of the
+  USB hub
+- then all radio modules (LoRa, ESP32-C3, Zigbee, Thread,
   wM-Bus) are held in reset at once: their services are stopped and
   "module-reset hold all" drives the reset lines low (gateway-module-reset)
 - if mains returns within POWER_SHUTDOWN_DELAY seconds (ride-through), the
-  modules are released and their services started again
+  modules are released, their services started again and the USB-A port is
+  switched on
 - otherwise the offline status of the gateway is published (retained
   "offline" on POWER_OFFLINE_TOPICS: a clean MQTT disconnect of a dying
   gateway does not trigger the broker's last will) and the gateway powers off
@@ -64,12 +68,14 @@ DEBOUNCE = 2
 MODULE_SERVICES = os.environ.get("POWER_MODULE_SERVICES", "").split()
 # Retained "offline" before the power off, {id} = /etc/machine-id
 OFFLINE_TOPICS = os.environ.get(
-    "POWER_OFFLINE_TOPICS",
-    "gateway/{id}/telemetry/availability gateway/{id}/io/availability").split()
+    "POWER_OFFLINE_TOPICS", "gateway/{id}/telemetry/availability gateway/{id}/io/availability"
+).split()
 MODULE_RESET = "/usr/libexec/gateway-os/module-reset"
 # Pulse after the boot that switches on the battery protection BQ29704 after
 # a cell was connected (issue #12), empty = none
 WAKE_LINE = os.environ.get("POWER_WAKE_LINE", "battery-wake")
+# "disable" attribute of the hub port of the USB-A port, empty = not switched
+USB_PORT = os.environ.get("POWER_USB_PORT", "")
 
 
 def read_source():
@@ -125,8 +131,19 @@ def publish(topic, payload, retain=False):
     host = conf.get("MQTT_HOST")
     if not host:
         return
-    cmd = ["mosquitto_pub", "-h", host, "-p", conf.get("MQTT_PORT", "1883") or "1883",
-           "-q", "1", "-t", topic, "-m", payload]
+    cmd = [
+        "mosquitto_pub",
+        "-h",
+        host,
+        "-p",
+        conf.get("MQTT_PORT", "1883") or "1883",
+        "-q",
+        "1",
+        "-t",
+        topic,
+        "-m",
+        payload,
+    ]
     if retain:
         cmd.append("-r")
     if conf.get("MQTT_USERNAME"):
@@ -142,6 +159,23 @@ def send_event(event_type, **extra):
     publish(f"gateway/{machine_id()}/power/event", json.dumps({"event_type": event_type, **extra}))
 
 
+def usb_port_power(on):
+    """Switches VBUS of the external USB-A port (port power of the USB hub:
+    PRTPWR2 of IC1701 enables the power switch IC1702)."""
+    if not USB_PORT:
+        return
+    value = "0" if on else "1"
+    try:
+        with open(USB_PORT) as f:
+            if f.read().strip() == value:
+                return
+        with open(USB_PORT, "w") as f:
+            f.write(value)
+        log.warning("USB-A port switched %s", "on" if on else "off")
+    except OSError as exc:
+        log.warning("Cannot switch the USB-A port (%s): %s", USB_PORT, exc)
+
+
 class Modules:
     """Holds all radio modules in reset while the gateway runs on battery."""
 
@@ -152,8 +186,11 @@ class Modules:
     def stop(self):
         if self.hold is not None:
             return
-        self.stopped = [unit for unit in MODULE_SERVICES
-                        if subprocess.run(["systemctl", "is-active", "--quiet", unit]).returncode == 0]
+        self.stopped = [
+            unit
+            for unit in MODULE_SERVICES
+            if subprocess.run(["systemctl", "is-active", "--quiet", unit]).returncode == 0
+        ]
         # --no-block: the reset below must not wait for slow services
         if self.stopped:
             subprocess.run(["systemctl", "stop", "--no-block", *self.stopped])
@@ -178,8 +215,9 @@ class Modules:
             self.hold.kill()
         self.hold = None
         # Boot-time instances (multi-user.target.wants) and the module services
-        boot = [os.path.basename(p) for p in glob.glob(
-            "/etc/systemd/system/multi-user.target.wants/module-reset@*.service")]
+        boot = [
+            os.path.basename(p) for p in glob.glob("/etc/systemd/system/multi-user.target.wants/module-reset@*.service")
+        ]
         units = boot + self.stopped
         if units:
             subprocess.run(["systemctl", "start", "--no-block", *units])
@@ -217,8 +255,13 @@ def battery_wake():
 def main():
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout)
     battery_wake()
-    log.info("Line %s, battery level %d, shutdown at %d %% or after %d s on battery",
-             LINE, BATTERY_LEVEL, SHUTDOWN_PERCENT, SHUTDOWN_DELAY)
+    log.info(
+        "Line %s, battery level %d, shutdown at %d %% or after %d s on battery",
+        LINE,
+        BATTERY_LEVEL,
+        SHUTDOWN_PERCENT,
+        SHUTDOWN_DELAY,
+    )
 
     modules = Modules()
     source = None
@@ -239,17 +282,20 @@ def main():
             if source is None or seen >= DEBOUNCE:
                 if source is not None:
                     log.warning("Power source: %s -> %s", source, current)
-                    send_event("on_battery" if current == "battery" else "mains_restored",
-                               battery=read_battery_percent())
+                    send_event(
+                        "on_battery" if current == "battery" else "mains_restored", battery=read_battery_percent()
+                    )
                 else:
                     log.info("Power source: %s", current)
                 source = current
                 write_state(source)
                 on_battery_since = time.monotonic() if source == "battery" else None
                 if source == "battery":
+                    usb_port_power(False)
                     modules.stop()
                 else:
                     modules.start()
+                    usb_port_power(True)
         else:
             candidate, seen = None, 0
 

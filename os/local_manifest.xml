@@ -8,7 +8,7 @@
   (repo init with the option standalone-manifest).
   Every layer is pinned to a revision (upstream = the branch it is taken from).
   The layer list of the build is conf/templates/gateway-os/bblayers.conf.sample.
-  GatewayOS 1.x for the Verdin iMX8MM (rev 1.x) stays on the branch OS_1.0.0.
+  GatewayOS 1.x for rev 1.x boards stays on the branch OS_1.0.0.
 -->
 <manifest>
   <remote name="oe" fetch="https://git.openembedded.org"/>

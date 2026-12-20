@@ -11,7 +11,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
 SRC_URI = " \
-    file://gateway-power-monitor \
+    file://gateway-power-monitor.py \
     file://gateway-power-monitor.service \
     file://gateway-power-monitor.conf \
 "
@@ -34,6 +34,9 @@ POWER_SHUTDOWN_DELAY ?= "5"
 # @USER_CONFIG: Services of the radio modules, stopped on battery and started again when mains returns in time
 POWER_MODULE_SERVICES ?= "zigbee2mqtt.service otbr-agent.service wmbusmeters.service"
 
+# @USER_CONFIG: sysfs attribute that switches the USB-A port X1701 off on battery (port 2 of the hub, empty = never)
+POWER_USB_PORT ?= "/sys/bus/usb/devices/${GATEWAY_USB_HUB}:1.0/${GATEWAY_USB_HUB}-port2/disable"
+
 RDEPENDS:${PN} = "python3-core python3-json python3-logging python3-shell libgpiod-tools mosquitto-clients gateway-module-reset"
 
 SYSTEMD_SERVICE:${PN} = "gateway-power-monitor.service"
@@ -43,13 +46,14 @@ SYSTEMD_AUTO_ENABLE:${PN}:board-cm4io = "disable"
 
 do_install() {
     install -d ${D}${libexecdir}/gateway-os
-    install -m 0755 ${WORKDIR}/gateway-power-monitor ${D}${libexecdir}/gateway-os/
+    install -m 0755 ${WORKDIR}/gateway-power-monitor.py ${D}${libexecdir}/gateway-os/
 
     install -d ${D}${sysconfdir}/default
     sed -e 's|@POWER_BATTERY_LEVEL@|${POWER_BATTERY_LEVEL}|g' \
         -e 's|@POWER_SHUTDOWN_PERCENT@|${POWER_SHUTDOWN_PERCENT}|g' \
         -e 's|@POWER_SHUTDOWN_DELAY@|${POWER_SHUTDOWN_DELAY}|g' \
         -e 's|@POWER_MODULE_SERVICES@|${POWER_MODULE_SERVICES}|g' \
+        -e 's|@POWER_USB_PORT@|${POWER_USB_PORT}|g' \
         ${WORKDIR}/gateway-power-monitor.conf > ${D}${sysconfdir}/default/gateway-power-monitor
     chmod 0644 ${D}${sysconfdir}/default/gateway-power-monitor
 

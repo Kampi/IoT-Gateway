@@ -31,7 +31,7 @@ GATEWAY_RS485_MANUFACTURER ?= "Kampis Elektroecke"
 # CM4 IO Board: no RS485 port, nothing is provisioned (an FT230X adapter
 # plugged in there is never reprogrammed).
 # @USER_CONFIG: sysfs name of the USB device of the RS485 FT230X (empty = never program an EEPROM)
-GATEWAY_RS485_USB_PATH ?= "1-1.1"
+GATEWAY_RS485_USB_PATH ?= "${GATEWAY_USB_HUB}.1"
 GATEWAY_RS485_USB_PATH:board-cm4io = ""
 
 RDEPENDS:${PN} = "ftdi-eeprom gateway-id"
@@ -52,7 +52,7 @@ do_install() {
         -e 's|@GATEWAY_RS485_USB_PATH@|${GATEWAY_RS485_USB_PATH}|g' \
         ${WORKDIR}/99-rs485.rules > ${D}${nonarch_base_libdir}/udev/rules.d/99-rs485.rules
     if [ -z "${GATEWAY_RS485_USB_PATH}" ]; then
-        sed -i '/rs485-provision@/d' ${D}${nonarch_base_libdir}/udev/rules.d/99-rs485.rules
+        sed -i -e '/rs485-provision@/d' -e 's|KERNELS=="", ||' ${D}${nonarch_base_libdir}/udev/rules.d/99-rs485.rules
     fi
 }
 
