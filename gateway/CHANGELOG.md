@@ -20,6 +20,10 @@
 
 - Renumber the references of the schematic and the layout, the entries of #41 use the new references (#41)
 - Replace the obsolete I/O expander IC1404 PCF8574ATS with PCF8574APWR, same pinout and I2C address, footprint TSSOP-20 (#41)
+- Replace expensive passive parts, LEDs and D1401 with standard types of the same value and package to reduce the assembly costs: 10 uF CL21A106KAYNNNE (X5R instead of X6S), 22 uF CL21A226MAYNNNE, 2.2 uF CL21B225KAFNNNE, 470 nF CL21B474KBFNNNE, 50 V capacitors of KYOCERA AVX, 1 % resistors of the YAGEO RC series (R719 AR0805FR-0718K7L), LEDs LTST-C170KSKT and LTST-C170KRKT (#41)
+- Replace R607 with ERJ-6CWFR010V (1 %), C1607 with CC1206KKX7RDBB102, IC802 with TPS22965NDSGR and Y1401 with Q13FC1350000212 (#41)
+- Replace C1713 with TAJD157K010RNJ, footprint CP_EIA-7343-31_Kemet-D with the matching 3D model (#41)
+- Replace the inductor L1501 with SRP7050TA-100M, footprint L_Bourns_SRP7028A_7.3x6.6mm (same land pattern), moved by 0.25 mm in the layout (#41)
 - Replace the thermistor TH801 with TX08F103F3435ER, the NCP21XH103J03RB is not available, the temperature window of IC801 is unchanged (#41)
 - Replace the inductor L701 XAL5030-472MEC with SRP5030T-4R7M, the XAL5030-472MEC is not in stock (#41)
 - Replace the 1 uF capacitors C702 and C1801 with 08055C105KAT2A (50 V, X7R), the Y5V type 08053G105MAT2A loses a large part of its capacitance over temperature and voltage (#41)
