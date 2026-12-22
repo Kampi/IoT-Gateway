@@ -181,13 +181,13 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `THEENGS_MEMORY_HIGH` | `160M` | systemd MemoryHigh= of TheengsGateway (memory is reclaimed above it) | `theengs-gateway_1.8.0.bb` |
 | `THEENGS_MEMORY_MAX` | `256M` | systemd MemoryMax= of TheengsGateway (OOM kill and restart above it) | `theengs-gateway_1.8.0.bb` |
 | `OTBR_OMR_PREFIX` | `fdf2:83ec:1caf:1::/64` | Fixed OMR (off-mesh routable) IPv6 prefix of the Thread network, e.g. "fdxx:xxxx:xxxx:1::/64" (random ULA, RFC 4193). Empty = border router picks a random one that changes with every new Thread network. A fixed prefix lets the LAN router keep one static route to the gateway. | `thread-network-init_1.0.bb` |
-| `OTBR_CHANNEL` | `20` | Thread channel (11-26). A new network is formed on it; an existing network on another channel is moved there with a pending dataset (5 min delay, devices follow without re-commissioning). Empty = keep the channel of the network | `thread-network-init_1.0.bb` |
+| `OTBR_CHANNEL` | `20` | Thread channel (11-26) of a new network. An existing network (restored, or joined) keeps the channel of its dataset. Empty = random channel of "dataset init new" | `thread-network-init_1.0.bb` |
 | `WMBUSMETERS_MQTT_SERVER` | `localhost` | MQTT broker hostname (or hostname:port) for wmbusmeters (e.g. 192.168.1.10 or 192.168.1.10:1883) | `wmbusmeters_1.18.0.bb` |
 | `WMBUSMETERS_DEVICE` | `/dev/wmbus:iu891a:t1` | wM-Bus receiver for wmbusmeters (device:type:link modes, e.g. /dev/wmbus:iu891a:t1) | `wmbusmeters_1.18.0.bb` |
 | `ZIGBEE2MQTT_MQTT_SERVER` | `mqtt://localhost` | MQTT broker URL for Zigbee2MQTT (e.g. mqtt://192.168.1.10) | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_BASE_TOPIC` | `@GATEWAY_ID@/zigbee` | MQTT base topic of Zigbee2MQTT, unique per broker. @GATEWAY_ID@ = gateway ID from the CM4 serial number (gateway-id) | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_HA_BRIDGE_NAME` | `IoT-Gateway (Zigbee)` | Name of the Zigbee bridge device in Home Assistant, parent of all Zigbee devices | `zigbee2mqtt_2.12.0.bb` |
-| `ZIGBEE2MQTT_CHANNEL` | `25` | Zigbee channel (11-26), set on every start and overrides configuration.yaml; a change moves the existing network. Empty = configuration.yaml / Zigbee2MQTT default (11) | `zigbee2mqtt_2.12.0.bb` |
+| `ZIGBEE2MQTT_CHANNEL` | `25` | Zigbee channel (11-26) of a new network, written once into configuration.yaml (advanced: channel:). An existing network keeps its channel. Empty = Zigbee2MQTT default (11) | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_MEMORY_HIGH` | `384M` | systemd MemoryHigh= of Zigbee2MQTT (memory is reclaimed above it) | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_MEMORY_MAX` | `512M` | systemd MemoryMax= of Zigbee2MQTT (OOM kill and restart above it) | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_NODE_HEAP` | `256` | Node.js heap limit of Zigbee2MQTT in MB (NODE_OPTIONS=--max-old-space-size) | `zigbee2mqtt_2.12.0.bb` |
@@ -777,23 +777,31 @@ wide. Wi-Fi channels are 20 MHz wide, so Wi-Fi 1 covers 802.15.4 channels
 - **Other Zigbee networks** nearby (e.g. a second coordinator, a Hue bridge)
   should use a different channel than the gateway.
 
-**Changing the channels:**
+**Defaults and changing the channels:** the variables are defaults for new
+networks. An existing network keeps its channel, the gateway never moves it
+by itself (issue #42): a move can require pairing devices again.
 
-- `ZIGBEE2MQTT_CHANNEL` is passed to Zigbee2MQTT as
-  `ZIGBEE2MQTT_CONFIG_ADVANCED_CHANNEL` on every start (overrides
-  `configuration.yaml`, also on existing installations with configuration in
-  `/data`). If the coordinator runs on another channel, zigbee-herdsman moves
+- **Zigbee:** `zigbee2mqtt-channel` (ExecStartPre of `zigbee2mqtt.service`)
+  writes `advanced: channel:` into `/var/lib/zigbee2mqtt/configuration.yaml`
+  once, if the file has no channel yet: `ZIGBEE2MQTT_CHANNEL` for a new
+  network, the channel of `coordinator_backup.json` for an existing one.
+  Without the key Zigbee2MQTT would use 11 and move the network. Set the
+  channel before the first device is paired. To change it later, edit
+  `channel` there and `systemctl restart zigbee2mqtt`: zigbee-herdsman moves
   the network (`Mgmt_NWK_Update_req` broadcast). Mains-powered routers
-  (bulbs, plugs) follow right away. Sleeping battery devices (buttons,
-  sensors) often miss the broadcast: many find the network again with a
-  rejoin when they wake up, some (older or Tuya/Aqara devices) have to be
-  paired again. Change the channel once, when setting up the network.
-- `OTBR_CHANNEL` is used when a new Thread network is formed. An existing
-  network on another channel is moved by `thread-network-init` with a pending
-  dataset (5 min delay), like "change channel" in Home Assistant. All Thread
-  devices switch without being commissioned again. Check with
-  `ot-ctl channel` and `ot-ctl dataset pending`.
-- Empty variables keep the current channel.
+  (bulbs, plugs) follow right away, sleeping battery devices (buttons,
+  sensors) often miss the broadcast, some (older or Tuya/Aqara devices) have
+  to be paired again.
+- **Thread:** `OTBR_CHANNEL` is only used when `thread-network-init` forms a
+  new network. A restored dataset or a network the gateway joined keeps its
+  channel. To change it: "Change channel" of the Thread integration in Home
+  Assistant (pending dataset, devices follow after 5 min without being
+  commissioned again). Check with `ot-ctl channel`.
+- **ESP-NOW:** `ESPNOW_CHANNEL` (on the gateway `/etc/default/espnow2mqtt`),
+  set at every start of `espnow2mqtt`. `bridge/channel/set` changes it until
+  the next restart. All peers must use the same channel.
+- Empty `ZIGBEE2MQTT_CHANNEL` / `OTBR_CHANNEL`: Zigbee2MQTT default (11) /
+  random channel.
 
 ---
 

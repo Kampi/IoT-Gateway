@@ -18,14 +18,13 @@ Environment=ZIGBEE2MQTT_DATA=/var/lib/zigbee2mqtt
 MemoryHigh=@ZIGBEE2MQTT_MEMORY_HIGH@
 MemoryMax=@ZIGBEE2MQTT_MEMORY_MAX@
 Environment=NODE_OPTIONS=--max-old-space-size=@ZIGBEE2MQTT_NODE_HEAP@
-# Zigbee channel from the image (ZIGBEE2MQTT_CHANNEL), overrides
-# configuration.yaml. A different channel than the coordinator's makes
-# zigbee-herdsman move the network (Mgmt_NWK_Update broadcast).
-Environment=ZIGBEE2MQTT_CONFIG_ADVANCED_CHANNEL=@ZIGBEE2MQTT_CHANNEL@
 # Gateway ID (e.g. iot-gateway-a1b2c3d4) for the default base topic
 # "@GATEWAY_ID@/zigbee", filled in once at the first start.
 EnvironmentFile=/run/gateway-id.env
 ExecStartPre=/bin/sed -i "s|@GATEWAY_ID@|${GATEWAY_ID}|g" /var/lib/zigbee2mqtt/configuration.yaml
+# Default channel (ZIGBEE2MQTT_CHANNEL) for a new network, written once into
+# configuration.yaml. An existing network keeps its channel.
+ExecStartPre=/usr/libexec/gateway-os/zigbee2mqtt-channel
 # Give the CC2652P time to boot after the reset.
 ExecStartPre=/bin/sleep 2
 ExecStart=/usr/bin/node /usr/lib/node_modules/zigbee2mqtt/index.js

@@ -24,7 +24,7 @@ inherit systemd
 OTBR_OMR_PREFIX ?= "fdf2:83ec:1caf:1::/64"
 
 # Channel plan (README "Radio channels"): Wi-Fi 1, Thread 20, Zigbee 25.
-# @USER_CONFIG: Thread channel (11-26). A new network is formed on it; an existing network on another channel is moved there with a pending dataset (5 min delay, devices follow without re-commissioning). Empty = keep the channel of the network
+# @USER_CONFIG: Thread channel (11-26) of a new network. An existing network (restored, or joined) keeps the channel of its dataset. Empty = random channel of "dataset init new"
 OTBR_CHANNEL ?= "20"
 
 RDEPENDS:${PN} = "ot-br-posix"

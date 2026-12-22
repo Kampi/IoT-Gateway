@@ -222,6 +222,7 @@ SRC_URI = " \
     file://services/zigbee2mqtt.service \
     file://99-zigbee.rules \
     file://configuration.yaml \
+    file://zigbee2mqtt-channel \
 "
 
 S = "${WORKDIR}/npm"
@@ -243,7 +244,7 @@ ZIGBEE2MQTT_HA_BRIDGE_NAME ?= "IoT-Gateway (Zigbee)"
 # Channel plan (README "Radio channels"): Wi-Fi 1, Thread 20, Zigbee 25.
 # 11/15/20/25 are the Zigbee Light Link channels every common device
 # supports; avoid 26 (reduced TX power, unsupported by some devices).
-# @USER_CONFIG: Zigbee channel (11-26), set on every start and overrides configuration.yaml; a change moves the existing network. Empty = configuration.yaml / Zigbee2MQTT default (11)
+# @USER_CONFIG: Zigbee channel (11-26) of a new network, written once into configuration.yaml (advanced: channel:). An existing network keeps its channel. Empty = Zigbee2MQTT default (11)
 ZIGBEE2MQTT_CHANNEL ?= "25"
 
 SYSTEMD_SERVICE:${PN} = "zigbee2mqtt.service"
@@ -279,11 +280,10 @@ INSANE_SKIP:${PN} += "already-stripped"
 do_install:append() {
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/services/zigbee2mqtt.service ${D}${systemd_system_unitdir}/
-    if [ -n "${ZIGBEE2MQTT_CHANNEL}" ]; then
-        sed -i 's|@ZIGBEE2MQTT_CHANNEL@|${ZIGBEE2MQTT_CHANNEL}|' ${D}${systemd_system_unitdir}/zigbee2mqtt.service
-    else
-        sed -i '/@ZIGBEE2MQTT_CHANNEL@/d' ${D}${systemd_system_unitdir}/zigbee2mqtt.service
-    fi
+    install -d ${D}${libexecdir}/gateway-os
+    sed -e 's|@ZIGBEE2MQTT_CHANNEL@|${ZIGBEE2MQTT_CHANNEL}|' \
+        ${WORKDIR}/zigbee2mqtt-channel > ${D}${libexecdir}/gateway-os/zigbee2mqtt-channel
+    chmod 0755 ${D}${libexecdir}/gateway-os/zigbee2mqtt-channel
     sed -i -e 's|@ZIGBEE2MQTT_MEMORY_HIGH@|${ZIGBEE2MQTT_MEMORY_HIGH}|' \
         -e 's|@ZIGBEE2MQTT_MEMORY_MAX@|${ZIGBEE2MQTT_MEMORY_MAX}|' \
         -e 's|@ZIGBEE2MQTT_NODE_HEAP@|${ZIGBEE2MQTT_NODE_HEAP}|' \
@@ -338,6 +338,7 @@ do_install:append() {
 }
 
 FILES:${PN} += " \
+    ${libexecdir}/gateway-os/zigbee2mqtt-channel \
     ${sysconfdir}/udev/rules.d/99-zigbee.rules \
     /var/lib/zigbee2mqtt \
 "
