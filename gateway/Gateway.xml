@@ -2,32 +2,32 @@
 <export version="E">
   <design>
     <source>/__w/IoT-Gateway/IoT-Gateway/gateway/Gateway.kicad_sch</source>
-    <date>2026-12-21T16:37:58</date>
+    <date>2026-12-22T09:18:29</date>
     <tool>Eeschema 10.0.5-unknown-202607221313~667fa36054~ubuntu25.10.1</tool>
     <textvar name="ASSEMBLY_NOTES"/>
     <textvar name="BOARD_NAME">Gateway</textvar>
     <textvar name="COMPANY">Kampis-Elektroecke</textvar>
     <textvar name="DESIGNER">Daniel Kampert</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">fe704d6</textvar>
+    <textvar name="GIT_HASH_PCB">2021d23</textvar>
     <textvar name="GIT_HASH_SCH">11b63ec</textvar>
     <textvar name="GIT_URL">https://github.com/Kampi/IoT-Gateway</textvar>
-    <textvar name="PCB_VARIANT">PRELIMINARY</textvar>
+    <textvar name="PCB_VARIANT">CHECKED</textvar>
     <textvar name="PROJECT_NAME">IoT-Gateway</textvar>
     <textvar name="RELEASE_BODY_..."> </textvar>
     <textvar name="RELEASE_BODY_1.0.0">**Added:**
 
 - Initial release</textvar>
+    <textvar name="RELEASE_BODY_2.0.0">Version 2.0.0 not found.</textvar>
     <textvar name="RELEASE_BODY_2.2.0">Version 2.2.0 not found.</textvar>
     <textvar name="RELEASE_BODY_UNRELEASED">Version Unreleased not found.</textvar>
-    <textvar name="RELEASE_BODY_x.y.z">Version x.y.z not found.</textvar>
-    <textvar name="RELEASE_DATE">2026-12-21</textvar>
-    <textvar name="RELEASE_DATE_NUM">2026-12-21</textvar>
+    <textvar name="RELEASE_DATE">2026-12-22</textvar>
+    <textvar name="RELEASE_DATE_NUM">2026-12-22</textvar>
     <textvar name="RELEASE_TITLE_..."> </textvar>
     <textvar name="RELEASE_TITLE_1.0.0">Version 1.0.0 - 2026-10-30</textvar>
+    <textvar name="RELEASE_TITLE_2.0.0">Version 2.0.0 not found.</textvar>
     <textvar name="RELEASE_TITLE_2.2.0">Version 2.2.0 not found.</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased not found.</textvar>
-    <textvar name="RELEASE_TITLE_x.y.z">Version x.y.z not found.</textvar>
     <textvar name="REVISION"/>
     <textvar name="SHEET_NAME_1">Cover Page</textvar>
     <textvar name="SHEET_NAME_10">LoRa</textvar>
@@ -12455,20 +12455,20 @@
     <comp ref="R1607">
       <value>1M</value>
       <footprint>Resistor_SMD:R_2010_5025Metric</footprint>
-      <datasheet>https://www.vishay.com/doc?68043</datasheet>
-      <description>Resistor</description>
+      <datasheet>https://www.vishay.com/doc?20054</datasheet>
+      <description>1M 1% 0.75W 2010 high voltage thick film resistor</description>
       <fields>
-        <field name="manf">Vishay / Techno</field>
-        <field name="manf#">CRMA2010AF1M00DKEF</field>
-        <field name="mouser#">71-CRMA2010AF1M00DKF</field>
+        <field name="manf">Vishay Dale</field>
+        <field name="manf#">RCV20101M00FKEF</field>
+        <field name="mouser#"/>
         <field name="Footprint">Resistor_SMD:R_2010_5025Metric</field>
-        <field name="Datasheet">https://www.vishay.com/doc?68043</field>
-        <field name="Description">Resistor</field>
+        <field name="Datasheet">https://www.vishay.com/doc?20054</field>
+        <field name="Description">1M 1% 0.75W 2010 high voltage thick film resistor</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="manf" value="Vishay / Techno"/>
-      <property name="manf#" value="CRMA2010AF1M00DKEF"/>
-      <property name="mouser#" value="71-CRMA2010AF1M00DKF"/>
+      <property name="manf" value="Vishay Dale"/>
+      <property name="manf#" value="RCV20101M00FKEF"/>
+      <property name="mouser#" value=""/>
       <property name="Sheetname" value="Ethernet"/>
       <property name="Sheetfile" value="Ethernet.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
