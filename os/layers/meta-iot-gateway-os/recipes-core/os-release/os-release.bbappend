@@ -16,6 +16,10 @@ def gateway_layer_revision(d):
         return 'unknown'
 
 BUILD_ID = "${@gateway_layer_revision(d)}"
+# The task signature has to contain the revision itself, not the expression:
+# otherwise a new commit keeps the signature and do_compile comes from sstate
+# with the revision of an old build.
+BUILD_ID[vardepvalue] = "${BUILD_ID}"
 # BUILD_ID is evaluated at parse time: without this the parse cache keeps the
 # revision of the first parse until a file of this recipe changes.
 BB_DONT_CACHE = "1"
