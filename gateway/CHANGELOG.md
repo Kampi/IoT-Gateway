@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
 **Added:**
 
 - Add the USB-A port X1701 on port 2 of the hub IC1701: 0.5 A power switch with ESD protection IC1702 (TPD3S014), switched by PRTPWR2 of the hub, C1713 (150 uF) on VBUS, R1706 and R1707 (0R) in the data lines (#41)
@@ -89,7 +91,7 @@
 - Order data of the wM-Bus module M1301 (404922 with u.FL connector) and of the input parts IC601, R603 and R604 added (#41)
 - DC jack has no priority over PoE, the TPS2121 IC602 ran in VCOMP mode with PR1 and CP2 at GND: divider R603 / R604 (82k5 / 10k) from IN1 to PR1, the DC jack has priority above 9.8 V typical (#31)
 - C1301, C1302 and Q1301 fitted without the wM-Bus module: assembly option +WMBUS added (#41)
-- KiBot crashes in the assembly document: the component count uses the filter exclude_mechanical, the internal filter _mechanical also excludes the DNP parts that are not in the BoM and the position files (#41)
+- KiBot crashes in the assembly document: the component count uses the filter exclude_mechanical, the internal filter \_mechanical also excludes the DNP parts that are not in the BoM and the position files (#41)
 - Layout: Verdin power button SW902 removed, the corner mounting holes H901 to H904 have own references and symbols on the SoM sheet (#41)
 - Turn on the battery protection IC804 after the cell is connected: Q803 pulls V- to BAT- through R813 on a pulse of Battery-Wake (#12)
 - Use the TXB0102DCU symbol for IC1102 and IC1303 (#24)
@@ -124,5 +126,9 @@
 
 - Initial release
 
-[unreleased]: https://github.com/Kampi/IoT-Gateway/compare/1.0.0...HEAD
+[unreleased]: https://github.com/Kampi/IoT-Gateway/compare/2.0.0...HEAD
+[2.0.0]: https://github.com/Kampi/IoT-Gateway/compare/1.0.0...2.0.0
 [1.0.0]: https://github.com/Kampi/IoT-Gateway/compare/2c87805c7de60d0e1c24a89913d6d8fa62eba933...1.0.0
+
+**Full Changelog**:
+https://github.com/Kampi/IoT-Gateway/compare/1.0.0...2.0.0
