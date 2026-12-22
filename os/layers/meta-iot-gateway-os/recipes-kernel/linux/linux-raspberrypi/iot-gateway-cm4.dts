@@ -218,17 +218,20 @@
 };
 
 /*
- * Wi-Fi / BT antenna: U.FL connector of the CM4 to the enclosure antenna
- * (#41) instead of the PCB antenna ("dtparam=ant2" of the firmware).
+ * Wi-Fi / BT antenna: PCB antenna of the CM4 (ANT1 high, ANT2 low, like
+ * "dtparam=ant1" of the firmware), the U.FL connector is not used. Set here
+ * explicitly, so the selection does not depend on the defaults of
+ * bcm2711-rpi-cm4.dts. The PCB antenna needs the keep-out area of the CM4
+ * datasheet on the carrier board and no metal around it.
  */
 &ant1 {
-	/delete-property/ output-high;
-	output-low;
+	/delete-property/ output-low;
+	output-high;
 };
 
 &ant2 {
-	/delete-property/ output-low;
-	output-high;
+	/delete-property/ output-high;
+	output-low;
 };
 
 /* No display on the gateway: no framebuffer (console on the serial port) */

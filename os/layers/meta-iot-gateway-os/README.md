@@ -271,7 +271,7 @@ rootfs slot.
 - **Devicetree:** `recipes-kernel/linux/linux-raspberrypi/iot-gateway-cm4.dts`
   (includes `bcm2711-rpi-cm4.dts`, built in the kernel tree as
   `broadcom/iot-gateway-cm4.dtb`): UARTs, I2C devices, `dwc2` in host mode,
-  external antenna (U.FL), `gpio-line-names` for every signal, HDMI / audio /
+  PCB antenna of the CM4 (ANT1, U.FL not used), `gpio-line-names` for every signal, HDMI / audio /
   SPI / unused I2C disabled. No `config.txt` overlays.
 - **Kernel fragments** (`linux-raspberrypi_%.bbappend`): `peripherals.cfg`
   (I2C, PCF857x, MAX17048, INA219, PCF85063, ATECC, FTDI / CP210x / ACM),
