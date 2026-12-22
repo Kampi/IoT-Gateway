@@ -188,7 +188,7 @@
 	(property "RELEASE_DATE_NUM" "2026-10-08")
 	(property "RELEASE_TITLE_2.2.0" "Version 2.2.0 not found.")
 	(property "RELEASE_TITLE_UNRELEASED" "Version Unreleased not found.")
-	(property "REVISION" "2.0.0_Dev")
+	(property "REVISION" "2.0.0")
 	(property "SHEET_NAME_1" "Cover Page")
 	(property "SHEET_NAME_10" "LoRa")
 	(property "SHEET_NAME_11" "Zigbee")
@@ -2730,6 +2730,449 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
+			)
+		)
+	)
+	(footprint "Wuerth:9774015151"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "069ac545-cc06-4720-84db-fa28134de898")
+		(at 275.3 210.6 90)
+		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
+		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
+		(property "Reference" "H1001"
+			(at 0 -3.95 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "edc43b7d-81c1-49e0-a81a-b76bf242730c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.95 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f97ee512-d680-4c15-9498-13c7e50cb60c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3bfac4ca-5015-40ee-9d8f-2ce3c9609b3c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMD-Abstandshalter M2.5 Innengewinde 1,5 mm Stahl"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f9a42f75-698a-41ad-83c7-273e72e11009")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8e445f4b-39f4-4ffe-bd33-55d159def486")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "manf" "Wurth Elektronik"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9c5c3346-dd3d-43e0-85e1-cd12830bb0d0")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "manf#" "9774015151R"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9f8ddf4a-1345-4976-8a3c-b64c32452cde")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "mouser#" "710-9774015151R"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ec5682fb-4478-4c8c-83c1-368f04e84f23")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Part-DB URL" "https://inventory.lan/de/part/384/info"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5064c6e4-0a3c-4213-9d07-921d533f6d9b")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Category" "Mechanik/Abstandshalter"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1fa75171-8574-400f-aa49-3b5311b62829")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0929d63e-339f-4675-ad19-fb901486599b")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "MPN" "9774015151R"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df201b8a-8ef5-47e3-8aac-7dcd4b60edef")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Manufacturing Status" "Active"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "08b8ef5d-d2f1-4c43-b767-dd33ab908089")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Part-DB Footprint" "WA-SMSI M2.5"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "57d809bc-3b13-49f9-8be8-d11c42147753")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Mass" "0.238 g"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "11082795-6021-4627-9c64-904bd55b653a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Part-DB ID" "384"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "cfc9d744-d797-4f09-9067-b6a04f5d6fee")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Mouser SPN" "710-9774015151R"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ae58c252-76c1-4f7e-ab6f-901e829de7ce")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Stock" "0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "61f7ae5a-b482-4400-b317-60539ced10b1")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Config" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4a587e8e-6eb1-4725-9649-c8a8c2636471")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(path "/c5103ceb-5325-4a84-a025-9638a412984e/3c9d5f3c-b2fb-4756-9da0-aea6b09e18b6/d1721bf2-8993-4b05-a47b-2544a3b9516e")
+		(sheetname "/Project Architecture/LoRa/")
+		(sheetfile "LoRa.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "fadd5d77-6d71-4cc8-a591-6671909a1e15")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.55 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "ccfec920-3a8a-4647-90c4-74dc9b9e837e")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "690af158-7cae-41dd-91bd-d85f27f5a098")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd custom
+			(at -1.767767 -1.767767 90)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
+						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
+						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
+						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
+						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
+						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
+						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
+						(xy -0.300329 1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "45547855-2b30-4297-971e-37e2514c3d51")
+		)
+		(pad "" smd custom
+			(at -1.767767 1.767767 90)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
+						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
+						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
+						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
+						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
+						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
+						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "8e27dfe9-05de-4e0b-8f4d-b97cf3889008")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0 90)
+			(size 3.7 3.7)
+			(drill 3.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "7e0d12f2-1d57-49b6-865e-1c876520bdcc")
+		)
+		(pad "" smd custom
+			(at 1.767767 -1.767767 90)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
+						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
+						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
+						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
+						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
+						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
+						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "04613867-f023-4ca8-a46a-5c0720851be9")
+		)
+		(pad "" smd custom
+			(at 1.767767 1.767767 90)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
+						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
+						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
+						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
+						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
+						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
+						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
+						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "c9858c8e-9473-43ef-8a6d-1c56c84fa928")
+		)
+		(pad "1" smd circle
+			(at -2.5 0 90)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "26351c0d-5612-4ad9-8943-4057a99641ba")
+		)
+		(pad "1" smd circle
+			(at 0 -2.5 90)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "6f77fdea-577d-431c-b800-d145f6e71351")
+		)
+		(pad "1" smd circle
+			(at 0 2.5 90)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "486888e5-9d6f-49f9-8483-e32ded5fe1c2")
+		)
+		(pad "1" smd custom
+			(at 2.5 0 90)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_circle
+					(center -2.5 0)
+					(end 0 0)
+					(width 1)
+					(fill no)
+				)
+			)
+			(uuid "52276dad-28b7-4e56-aa5b-5ce10934aade")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
@@ -8511,6 +8954,449 @@
 			)
 		)
 	)
+	(footprint "Wuerth:9774015151"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "1a0db9f5-7bd3-4537-bc9a-f78eb5833ab1")
+		(at 299.5 210.7 90)
+		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
+		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
+		(property "Reference" "H1002"
+			(at 0 -3.95 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "1edff932-75af-4613-9ea3-6a24b3f55919")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.95 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b1313b63-beb5-4b63-8a74-994a1cc4817b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e12ff749-b591-4eb4-b4ee-dde24328bf0c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "SMD-Abstandshalter M2.5 Innengewinde 1,5 mm Stahl"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "651b6207-f292-41d6-8f6c-da116921dd79")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
+			(at 0 0 90)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8d2a4b34-8c0c-4338-9dee-12658dc78049")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "manf" "Wurth Elektronik"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "70b76a0a-12c3-4eab-945c-c328df04efbb")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "manf#" "9774015151R"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "22e8adba-4cbd-41fe-8c53-92aab62b84a3")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "mouser#" "710-9774015151R"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7db88063-aaf9-4c4b-85a5-43088d665d90")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Part-DB URL" "https://inventory.lan/de/part/384/info"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f7e54d76-835d-4362-8b91-02807a5a1ba7")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Category" "Mechanik/Abstandshalter"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1ad6f321-80d7-4a7a-bd72-e111204c8bfd")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Manufacturer" "Wurth Elektronik"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1d603a71-1883-445b-b32a-5809150bf06a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "MPN" "9774015151R"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "935b4137-bfb6-45ec-9dec-2e41c993863e")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Manufacturing Status" "Active"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c5c1615c-bfef-4529-afc2-228ffa2f92ed")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Part-DB Footprint" "WA-SMSI M2.5"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "27566154-c6cb-40db-bd9a-7aa959c0c399")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Mass" "0.238 g"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4930fb33-6bf7-4c60-bf40-2b73d20c308d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Part-DB ID" "384"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d2a2b185-92b2-425d-915a-4ada2e0bb60d")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Mouser SPN" "710-9774015151R"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "07e5a9cf-f21c-406c-8f2d-65f711a114ad")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Stock" "0"
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "47c60be7-5a05-4370-8acb-b24012e1fa19")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Config" ""
+			(at 0 0 90)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "d458052a-85bd-401c-83c5-931bb73440dd")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(path "/c5103ceb-5325-4a84-a025-9638a412984e/3c9d5f3c-b2fb-4756-9da0-aea6b09e18b6/9b5c3aec-3d15-4835-87d5-171a23147c03")
+		(sheetname "/Project Architecture/LoRa/")
+		(sheetfile "LoRa.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "4fcf301b-670b-447e-9b8f-35d3efdd6012")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.55 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "2244bcac-8097-4a73-a207-c797ad9247c1")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 90)
+			(layer "F.Fab")
+			(uuid "e674b6b6-cac3-4efe-a940-9ac1fca2fd55")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd custom
+			(at -1.767767 -1.767767 90)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
+						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
+						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
+						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
+						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
+						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
+						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
+						(xy -0.300329 1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "c5dfc2dd-2f25-4372-854e-df3ff87219c7")
+		)
+		(pad "" smd custom
+			(at -1.767767 1.767767 90)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
+						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
+						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
+						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
+						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
+						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
+						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "ca90a539-c12d-43d6-b443-ba139088f61c")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0 90)
+			(size 3.7 3.7)
+			(drill 3.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "13db83ba-f1e0-4a07-83aa-803b10357871")
+		)
+		(pad "" smd custom
+			(at 1.767767 -1.767767 90)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
+						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
+						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
+						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
+						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
+						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
+						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "3861743b-4c7d-42d5-8814-302c5a7c68ca")
+		)
+		(pad "" smd custom
+			(at 1.767767 1.767767 90)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
+						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
+						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
+						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
+						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
+						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
+						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
+						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "a5b0c41f-aa4e-4bf4-9430-1fd056668b98")
+		)
+		(pad "1" smd circle
+			(at -2.5 0 90)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "ed96b5a5-bb94-41b6-890a-5adb201e6b20")
+		)
+		(pad "1" smd circle
+			(at 0 -2.5 90)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "5d7b3e93-6bac-4690-8448-766bdaa84d41")
+		)
+		(pad "1" smd circle
+			(at 0 2.5 90)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "124da7ae-1a19-4229-8758-8a41baed4b68")
+		)
+		(pad "1" smd custom
+			(at 2.5 0 90)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_circle
+					(center -2.5 0)
+					(end 0 0)
+					(width 1)
+					(fill no)
+				)
+			)
+			(uuid "882c0a75-3a2d-4836-a27a-5a2b08f7404e")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
 		(layer "F.Cu")
 		(uuid "1a8c1d23-a0ed-45e5-b91d-f55a73132c12")
@@ -9663,371 +10549,6 @@
 			)
 			(rotate
 				(xyz -0 -0 -0)
-			)
-		)
-	)
-	(footprint "Wuerth:9774015151"
-		(locked yes)
-		(layer "F.Cu")
-		(uuid "6f5867e4-4986-47bc-bdef-b1f30ea953a6")
-		(at 157 188)
-		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
-		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
-		(property "Reference" "H912"
-			(at 0 -3.95 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "0c2cbae0-4058-424a-a3f2-d2527c74ab60")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "MountingHole"
-			(at 0 3.95 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b5db1756-dea9-4e25-b539-497142ae568e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8d4ade64-8741-48ac-8b55-2a582f380eac")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Spacer 1.5 mm M2.5"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a4fb61a2-58b5-44f7-82c9-30514992f45f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "87c9277d-265b-4816-88c9-c677c633c864")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manf" "Wurth Elektronik"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0e69b128-3be4-44ff-b6bd-1802e2f803e3")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "manf#" "9774015151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ecfc25cb-e807-43e6-9b0b-8e589ce60c5a")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "mouser#" "710-9774015151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bbbba829-45fc-4db3-9157-eae1da749665")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:manf#" "9774030151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "eb14a34d-1880-434b-9343-81b45c3f6e1a")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:mouser#" "710-9774030151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c6def426-8a65-4c64-9bef-0eae2f0515e7")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:Datasheet" "https://www.we-online.com/components/products/datasheet/9774030151R.pdf"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "02053f12-cfeb-4f1f-87cf-525337f1a076")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:Description" "Spacer 3.0 mm M2.5"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1c4a25d1-de44-4d27-af52-bea2be7e5933")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Config" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b9905977-387e-4583-bf44-67418bdb6a66")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(path "/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/908cc3c9-48b2-4459-b5f9-c0681946056a")
-		(sheetname "/Project Architecture/System on Module/")
-		(sheetfile "SoM.kicad_sch")
-		(attr smd allow_soldermask_bridges)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "972f9857-3be0-497f-a260-fd2b8826fc5b")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 2.55 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "d09e7739-56e6-4224-8b8e-241547a2258c")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "0dfee38d-717a-42ca-a7ca-ef96a5244f61")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "" smd custom
-			(at -1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
-						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
-						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
-						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
-						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
-						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
-						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
-						(xy -0.300329 1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "456bb84a-c6ee-44a2-9dce-e4f376b75337")
-		)
-		(pad "" smd custom
-			(at -1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
-						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
-						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
-						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
-						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
-						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
-						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "fe2c2004-daec-4291-9077-8a227ac1d6d3")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 3.7 3.7)
-			(drill 3.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "b5560f60-3b1d-4fa0-b2ad-6c195774ae8b")
-		)
-		(pad "" smd custom
-			(at 1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
-						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
-						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
-						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
-						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
-						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
-						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "46d204d1-a78e-4a78-9a1d-b7f38796530e")
-		)
-		(pad "" smd custom
-			(at 1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
-						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
-						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
-						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
-						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
-						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
-						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
-						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "53e6dbf2-01f7-400b-9842-c4680f551d52")
-		)
-		(pad "1" smd circle
-			(at -2.5 0)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "6cbbd814-f021-4d1c-965a-347ddb8a7f6d")
-		)
-		(pad "1" smd circle
-			(at 0 -2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "9938eb5f-7534-4451-8ba3-6d03393e8deb")
-		)
-		(pad "1" smd circle
-			(at 0 2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "fe6a7454-e801-42b0-97aa-ca18fec3ef5b")
-		)
-		(pad "1" smd custom
-			(at 2.5 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_circle
-					(center -2.5 0)
-					(end 0 0)
-					(width 1)
-					(fill no)
-				)
-			)
-			(uuid "f51d09ae-0625-4b10-b3e7-d861c2548936")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
 			)
 		)
 	)
@@ -11874,319 +12395,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Wuerth:9774025151"
-		(locked yes)
-		(layer "F.Cu")
-		(uuid "ae4491be-ea0b-4987-8c59-40b79e20119b")
-		(at 114.725 209.9)
-		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 2.5 mm, 9774025151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774025151R.pdf)")
-		(tags "Mounting M2.5 spacer WA-SMSI 9774025151")
-		(property "Reference" "H1502"
-			(at 0 -3.95 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "b9ff368f-944f-4278-b2da-3832d1afe1aa")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "2230"
-			(at 0 3.95 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f0f2033e-79d0-4d34-88ff-881b454b335d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774025151R.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5fe2d0e8-f8d5-4b0a-9b53-a0182fd7d2b1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Spacer 2.5 mm M2.5"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b053a3c9-0197-4841-90e5-9e2461da8bf9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "e9219052-74ce-44dc-abae-a04bc1556336")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manf" "Wurth Elektronik"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fa65fc9a-adb9-4547-a69f-155ca05ed17c")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "manf#" "9774025151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "31ea4a1a-2a72-47c7-be1d-c35545dd83df")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "mouser#" "710-9774025151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "42c01a29-b50f-486f-a6c9-59ddaa92c053")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Config" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "37681b95-2114-4c8a-b4e0-fd1921f664a7")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(path "/c5103ceb-5325-4a84-a025-9638a412984e/527d94e0-3076-40e1-9f59-f07ec93bb0e7/93dc651f-97f9-4a14-9ad8-0e58bf1f637c")
-		(sheetname "/Project Architecture/NVMe/")
-		(sheetfile "NVMe.kicad_sch")
-		(attr smd allow_soldermask_bridges)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "461e88c3-957d-4a2f-86b1-6bc1ec600b32")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 2.55 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "fd1d7242-47f4-4124-ad4a-ae38c0227058")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "8b7e8ed7-0805-49d3-bdb1-0a9d7848807b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "" smd custom
-			(at -1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
-						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
-						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
-						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
-						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
-						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
-						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
-						(xy -0.300329 1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "40402616-f081-477f-96cc-6c77570d3742")
-		)
-		(pad "" smd custom
-			(at -1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
-						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
-						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
-						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
-						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
-						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
-						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "7dceac68-856c-4799-8ba6-2e4a54961141")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 3.7 3.7)
-			(drill 3.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "bdf58771-b1e2-486c-8476-43f2d1a50b68")
-		)
-		(pad "" smd custom
-			(at 1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
-						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
-						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
-						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
-						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
-						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
-						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "51487f0f-0085-47b6-a9a4-56613ab42ba2")
-		)
-		(pad "" smd custom
-			(at 1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
-						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
-						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
-						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
-						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
-						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
-						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
-						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "8bd9305b-5da6-4e0e-a1ef-ef8a74683cb3")
-		)
-		(pad "1" smd circle
-			(at -2.5 0)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "77c72bfb-14e1-4e00-b720-5b30a6c4db16")
-		)
-		(pad "1" smd circle
-			(at 0 -2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "4abb5ae5-21d2-4b89-bec2-4efc8a201e96")
-		)
-		(pad "1" smd circle
-			(at 0 2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "09e2d158-7af0-4887-9d05-3ab5e2c93409")
-		)
-		(pad "1" smd custom
-			(at 2.5 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_circle
-					(center -2.5 0)
-					(end 0 0)
-					(width 1)
-					(fill no)
-				)
-			)
-			(uuid "74175c5a-5044-4f3d-ab89-5b9e82c7e141")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H2.5mm_9774025151.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33946,6 +34154,371 @@
 			)
 		)
 	)
+	(footprint "Wuerth:9774015151"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "6f5867e4-4986-47bc-bdef-b1f30ea953a6")
+		(at 157 188)
+		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
+		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
+		(property "Reference" "H912"
+			(at 0 -3.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "0c2cbae0-4058-424a-a3f2-d2527c74ab60")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.95 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b5db1756-dea9-4e25-b539-497142ae568e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "8d4ade64-8741-48ac-8b55-2a582f380eac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Spacer 1.5 mm M2.5"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "a4fb61a2-58b5-44f7-82c9-30514992f45f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "87c9277d-265b-4816-88c9-c677c633c864")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "manf" "Wurth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0e69b128-3be4-44ff-b6bd-1802e2f803e3")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "manf#" "9774015151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ecfc25cb-e807-43e6-9b0b-8e589ce60c5a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "mouser#" "710-9774015151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "bbbba829-45fc-4db3-9157-eae1da749665")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:manf#" "9774030151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "eb14a34d-1880-434b-9343-81b45c3f6e1a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:mouser#" "710-9774030151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "c6def426-8a65-4c64-9bef-0eae2f0515e7")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:Datasheet" "https://www.we-online.com/components/products/datasheet/9774030151R.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "02053f12-cfeb-4f1f-87cf-525337f1a076")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:Description" "Spacer 3.0 mm M2.5"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1c4a25d1-de44-4d27-af52-bea2be7e5933")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Config" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b9905977-387e-4583-bf44-67418bdb6a66")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(path "/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/908cc3c9-48b2-4459-b5f9-c0681946056a")
+		(sheetname "/Project Architecture/System on Module/")
+		(sheetfile "SoM.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "972f9857-3be0-497f-a260-fd2b8826fc5b")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.55 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "d09e7739-56e6-4224-8b8e-241547a2258c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "0dfee38d-717a-42ca-a7ca-ef96a5244f61")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd custom
+			(at -1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
+						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
+						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
+						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
+						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
+						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
+						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
+						(xy -0.300329 1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "456bb84a-c6ee-44a2-9dce-e4f376b75337")
+		)
+		(pad "" smd custom
+			(at -1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
+						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
+						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
+						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
+						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
+						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
+						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "fe2c2004-daec-4291-9077-8a227ac1d6d3")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 3.7 3.7)
+			(drill 3.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "b5560f60-3b1d-4fa0-b2ad-6c195774ae8b")
+		)
+		(pad "" smd custom
+			(at 1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
+						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
+						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
+						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
+						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
+						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
+						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "46d204d1-a78e-4a78-9a1d-b7f38796530e")
+		)
+		(pad "" smd custom
+			(at 1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
+						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
+						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
+						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
+						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
+						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
+						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
+						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "53e6dbf2-01f7-400b-9842-c4680f551d52")
+		)
+		(pad "1" smd circle
+			(at -2.5 0)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "6cbbd814-f021-4d1c-965a-347ddb8a7f6d")
+		)
+		(pad "1" smd circle
+			(at 0 -2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "9938eb5f-7534-4451-8ba3-6d03393e8deb")
+		)
+		(pad "1" smd circle
+			(at 0 2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "fe6a7454-e801-42b0-97aa-ca18fec3ef5b")
+		)
+		(pad "1" smd custom
+			(at 2.5 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_circle
+					(center -2.5 0)
+					(end 0 0)
+					(width 1)
+					(fill no)
+				)
+			)
+			(uuid "f51d09ae-0625-4b10-b3e7-d861c2548936")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "6f99be31-b475-455c-9556-7be0a3638ef9")
@@ -35132,371 +35705,6 @@
 			)
 		)
 	)
-	(footprint "Wuerth:9774015151"
-		(locked yes)
-		(layer "F.Cu")
-		(uuid "76cb0be9-6780-427d-a9e4-1b5be86a497a")
-		(at 124 188)
-		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
-		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
-		(property "Reference" "H911"
-			(at 0 -3.95 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "7e3dc179-825b-4a34-bd6c-a078ae64734d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "MountingHole"
-			(at 0 3.95 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ded4ae09-60d5-4d72-8923-695c0b5f87b6")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "fb67b05c-e035-4683-91af-66c3147ec988")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Spacer 1.5 mm M2.5"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7f5e4e53-dc77-4473-9ba4-dad284ea538f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "8ecb1471-3adc-437b-9217-3fa56e09b777")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manf" "Wurth Elektronik"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1029cfc1-72f3-4d66-bd05-28c98b6ab29b")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "manf#" "9774015151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "807aacd3-8f3d-4626-be3b-87f8a7d83fc3")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "mouser#" "710-9774015151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "caab6b39-f276-488b-9027-ed613764fcad")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:manf#" "9774030151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b69142f7-b0c4-4a33-acf5-f9e331ebb373")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:mouser#" "710-9774030151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0c8725e3-99dd-4f24-a260-4f0b8174237f")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:Datasheet" "https://www.we-online.com/components/products/datasheet/9774030151R.pdf"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "646a8380-bd57-4dff-aeda-6586c8f93c73")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:Description" "Spacer 3.0 mm M2.5"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9d104d88-75ad-4ef2-81a4-132454568472")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Config" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9327bdfe-865b-493b-af27-eddd68b36c98")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(path "/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/7e6b5081-7daf-4d7e-bda6-3e5ec6abe9ac")
-		(sheetname "/Project Architecture/System on Module/")
-		(sheetfile "SoM.kicad_sch")
-		(attr smd allow_soldermask_bridges)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "0ab46fe8-cfe8-4d09-9976-bc18eb590358")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 2.55 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "694faffc-3cac-4540-9a46-7eb3453daf37")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "9ef2fca9-51e2-46ab-b8e8-fea3a3623f4a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "" smd custom
-			(at -1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
-						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
-						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
-						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
-						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
-						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
-						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
-						(xy -0.300329 1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "9218d017-89ec-43af-873d-cbf3101094d9")
-		)
-		(pad "" smd custom
-			(at -1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
-						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
-						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
-						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
-						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
-						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
-						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "baca6f80-7b40-43d2-bf4f-24cb24ef16e9")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 3.7 3.7)
-			(drill 3.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "ba56512e-f32c-4f19-ad3f-536961e53908")
-		)
-		(pad "" smd custom
-			(at 1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
-						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
-						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
-						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
-						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
-						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
-						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "23d2b868-18e5-4af3-a87f-a5c68a97ef82")
-		)
-		(pad "" smd custom
-			(at 1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
-						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
-						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
-						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
-						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
-						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
-						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
-						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "2f416153-d758-465e-a88f-686cd744b706")
-		)
-		(pad "1" smd circle
-			(at -2.5 0)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "4e9188a8-2fcb-4e40-b2bd-3373b42e7fa8")
-		)
-		(pad "1" smd circle
-			(at 0 -2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "9b6ccc49-2e15-40e2-afca-39184c163f2c")
-		)
-		(pad "1" smd circle
-			(at 0 2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "6641c4ac-b434-4a05-9f4f-13efea213507")
-		)
-		(pad "1" smd custom
-			(at 2.5 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_circle
-					(center -2.5 0)
-					(end 0 0)
-					(width 1)
-					(fill no)
-				)
-			)
-			(uuid "03134f12-9fac-4cff-8385-e6ecacd051bd")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
 		(locked yes)
 		(layer "F.Cu")
@@ -36398,6 +36606,736 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Wuerth:9774015151"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "769093ca-51ae-40cf-86ca-039d588be58b")
+		(at 157 140)
+		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
+		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
+		(property "Reference" "H908"
+			(at 0 -3.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "f81c1e65-0dc9-429a-998a-8519ab170c4e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.95 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0d8ee29e-95a0-4162-9e36-bf1c0bbac865")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "53e78476-02ec-4929-9fba-968034fde2fd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Spacer 1.5 mm M2.5"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "99b155ab-5ba5-4e52-aec3-82e4ba5620b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "2cbfb041-4af6-4f7f-9feb-ab0df010bdfb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "manf" "Wurth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "76f7bb3c-f5c7-4cef-ade3-125d6e548c72")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "manf#" "9774015151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "78a359bb-d344-4980-aeb4-628baaddd312")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "mouser#" "710-9774015151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3ab7f824-43a0-4928-b050-4417002d40c9")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:manf#" "9774030151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e4c47027-3f05-4f44-89bd-2e7328b68f27")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:mouser#" "710-9774030151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "80eb1f02-72c7-44ac-a6c3-c4fbc7b44bfe")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:Datasheet" "https://www.we-online.com/components/products/datasheet/9774030151R.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b82b2fb7-10a6-49ad-ab6a-615564c86755")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:Description" "Spacer 3.0 mm M2.5"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "3f0ded45-696f-4b0b-8f23-6bb9a33658ab")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Config" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0bb4422a-f721-49dc-84bd-f7466d7b5aeb")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(path "/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/3393b695-b8c2-47d7-b02e-633bd5295208")
+		(sheetname "/Project Architecture/System on Module/")
+		(sheetfile "SoM.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "4ba9c2d9-5159-4474-a8dc-6dd192858be2")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.55 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "5ef780f1-7c6e-4488-a071-4d593e2d8ccb")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "a5e8d4ae-2764-4dfa-b7ae-07bdc6147392")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd custom
+			(at -1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
+						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
+						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
+						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
+						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
+						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
+						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
+						(xy -0.300329 1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "c6ab68d9-e47e-4208-a3a2-897a91744b18")
+		)
+		(pad "" smd custom
+			(at -1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
+						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
+						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
+						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
+						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
+						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
+						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "2834edd2-98e7-45b8-b6e0-90e9494e44da")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 3.7 3.7)
+			(drill 3.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "0c45f273-1863-492a-b309-5984b0073cda")
+		)
+		(pad "" smd custom
+			(at 1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
+						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
+						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
+						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
+						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
+						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
+						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "52d825d5-9987-41f7-8c9b-ee109a7d788a")
+		)
+		(pad "" smd custom
+			(at 1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
+						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
+						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
+						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
+						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
+						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
+						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
+						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "84246687-61c3-4788-9db2-a0574b420953")
+		)
+		(pad "1" smd circle
+			(at -2.5 0)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "c568c7a5-f849-468c-92b4-a7e54cdd1dec")
+		)
+		(pad "1" smd circle
+			(at 0 -2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "67965b9f-673b-4afa-9f5a-98138bc2aeee")
+		)
+		(pad "1" smd circle
+			(at 0 2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "9977189e-ed88-454e-8f21-1b8b48d4a3ea")
+		)
+		(pad "1" smd custom
+			(at 2.5 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_circle
+					(center -2.5 0)
+					(end 0 0)
+					(width 1)
+					(fill no)
+				)
+			)
+			(uuid "4d4af549-d4b7-4a94-86dd-18482bb72f63")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Wuerth:9774015151"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "76cb0be9-6780-427d-a9e4-1b5be86a497a")
+		(at 124 188)
+		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
+		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
+		(property "Reference" "H911"
+			(at 0 -3.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "7e3dc179-825b-4a34-bd6c-a078ae64734d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.95 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "ded4ae09-60d5-4d72-8923-695c0b5f87b6")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fb67b05c-e035-4683-91af-66c3147ec988")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Spacer 1.5 mm M2.5"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "7f5e4e53-dc77-4473-9ba4-dad284ea538f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "8ecb1471-3adc-437b-9217-3fa56e09b777")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "manf" "Wurth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1029cfc1-72f3-4d66-bd05-28c98b6ab29b")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "manf#" "9774015151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "807aacd3-8f3d-4626-be3b-87f8a7d83fc3")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "mouser#" "710-9774015151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "caab6b39-f276-488b-9027-ed613764fcad")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:manf#" "9774030151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b69142f7-b0c4-4a33-acf5-f9e331ebb373")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:mouser#" "710-9774030151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "0c8725e3-99dd-4f24-a260-4f0b8174237f")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:Datasheet" "https://www.we-online.com/components/products/datasheet/9774030151R.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "646a8380-bd57-4dff-aeda-6586c8f93c73")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:Description" "Spacer 3.0 mm M2.5"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9d104d88-75ad-4ef2-81a4-132454568472")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Config" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9327bdfe-865b-493b-af27-eddd68b36c98")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(path "/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/7e6b5081-7daf-4d7e-bda6-3e5ec6abe9ac")
+		(sheetname "/Project Architecture/System on Module/")
+		(sheetfile "SoM.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "0ab46fe8-cfe8-4d09-9976-bc18eb590358")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.55 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "694faffc-3cac-4540-9a46-7eb3453daf37")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "9ef2fca9-51e2-46ab-b8e8-fea3a3623f4a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd custom
+			(at -1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
+						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
+						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
+						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
+						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
+						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
+						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
+						(xy -0.300329 1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "9218d017-89ec-43af-873d-cbf3101094d9")
+		)
+		(pad "" smd custom
+			(at -1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
+						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
+						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
+						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
+						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
+						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
+						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "baca6f80-7b40-43d2-bf4f-24cb24ef16e9")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 3.7 3.7)
+			(drill 3.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "ba56512e-f32c-4f19-ad3f-536961e53908")
+		)
+		(pad "" smd custom
+			(at 1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
+						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
+						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
+						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
+						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
+						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
+						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "23d2b868-18e5-4af3-a87f-a5c68a97ef82")
+		)
+		(pad "" smd custom
+			(at 1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
+						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
+						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
+						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
+						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
+						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
+						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
+						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "2f416153-d758-465e-a88f-686cd744b706")
+		)
+		(pad "1" smd circle
+			(at -2.5 0)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "4e9188a8-2fcb-4e40-b2bd-3373b42e7fa8")
+		)
+		(pad "1" smd circle
+			(at 0 -2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "9b6ccc49-2e15-40e2-afca-39184c163f2c")
+		)
+		(pad "1" smd circle
+			(at 0 2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "6641c4ac-b434-4a05-9f4f-13efea213507")
+		)
+		(pad "1" smd custom
+			(at 2.5 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_circle
+					(center -2.5 0)
+					(end 0 0)
+					(width 1)
+					(fill no)
+				)
+			)
+			(uuid "03134f12-9fac-4cff-8385-e6ecacd051bd")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -40624,6 +41562,371 @@
 			)
 		)
 	)
+	(footprint "Wuerth:9774015151"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "7ce87200-7de2-43ae-9f91-77044817d965")
+		(at 124 139.95)
+		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
+		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
+		(property "Reference" "H907"
+			(at 0 -3.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "27bd27c1-537c-4e0a-b756-855bd481c1c7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.95 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "849f674f-1031-4bab-a9b7-e5d08a0e2b52")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9a71da9f-1915-4bd3-826e-d9f90eda58fb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Spacer 1.5 mm M2.5"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5a8ce1e7-e7ab-4520-ba65-56e20c42d5ae")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "74e4617e-732a-49c1-b5c9-8834de36ad07")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "manf" "Wurth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4013ec7c-2b7a-47b3-8646-985f6229067b")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "manf#" "9774015151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b6f9c931-590a-4738-8d52-883d53f0d30a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "mouser#" "710-9774015151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "e50ac1d0-9749-47d8-b15a-d87c8ea64521")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:manf#" "9774030151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f66afaa7-0d47-4dd1-8822-f0a77f37c9c2")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:mouser#" "710-9774030151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "9ae539b3-0fad-43aa-9fa3-5f513d9c2c2a")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:Datasheet" "https://www.we-online.com/components/products/datasheet/9774030151R.pdf"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "1f10a718-5884-4d00-a951-2318997a89b2")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "HIGH_PROFILE:Description" "Spacer 3.0 mm M2.5"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b03ed6ba-1fb5-49a3-88bc-6a283224ec0c")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Config" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "75d4de56-f5dd-45b0-9469-f5f0e7126be5")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(path "/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/aaedc985-f5ce-4228-8e01-1fd248b8ba99")
+		(sheetname "/Project Architecture/System on Module/")
+		(sheetfile "SoM.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "f1d51dbe-7a07-4b00-aa15-797f044cca03")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.55 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "f41d5a5e-4488-4f21-8371-d7faeeddab8d")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "f03cf314-ee69-4135-b8a5-b1748ab629d8")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd custom
+			(at -1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
+						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
+						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
+						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
+						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
+						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
+						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
+						(xy -0.300329 1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "2e4cb5bd-d982-4d83-91a1-e59ba4cb24e2")
+		)
+		(pad "" smd custom
+			(at -1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
+						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
+						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
+						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
+						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
+						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
+						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "0507c82e-9d75-4f42-9281-e5cdf9a5e573")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 3.7 3.7)
+			(drill 3.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "fb18f85e-91f4-470d-97e6-8de14bd79daa")
+		)
+		(pad "" smd custom
+			(at 1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
+						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
+						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
+						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
+						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
+						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
+						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "8eda4cc1-3ff8-43c8-b137-5576d879e333")
+		)
+		(pad "" smd custom
+			(at 1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
+						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
+						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
+						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
+						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
+						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
+						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
+						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "6ca5a538-cf06-4e87-96ed-2285223a2995")
+		)
+		(pad "1" smd circle
+			(at -2.5 0)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "318216fe-b4ec-4105-ae2f-bda661fc8ced")
+		)
+		(pad "1" smd circle
+			(at 0 -2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "e5cbb2c6-f7a7-4d29-a020-782079676dc9")
+		)
+		(pad "1" smd circle
+			(at 0 2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "e81142c3-e22c-49f2-aee0-08dd1de2c9c3")
+		)
+		(pad "1" smd custom
+			(at 2.5 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_circle
+					(center -2.5 0)
+					(end 0 0)
+					(width 1)
+					(fill no)
+				)
+			)
+			(uuid "4fe79694-cb3a-4f5e-85c7-bafa12529b02")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_2010_5025Metric"
 		(layer "F.Cu")
 		(uuid "7fdeefa5-993a-453b-8862-eda35cf07207")
@@ -40800,449 +42103,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2010_5025Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Wuerth:9774015151"
-		(locked yes)
-		(layer "F.Cu")
-		(uuid "069ac545-cc06-4720-84db-fa28134de898")
-		(at 275.3 210.6 90)
-		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
-		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
-		(property "Reference" "H1001"
-			(at 0 -3.95 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "edc43b7d-81c1-49e0-a81a-b76bf242730c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "MountingHole"
-			(at 0 3.95 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f97ee512-d680-4c15-9498-13c7e50cb60c")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3bfac4ca-5015-40ee-9d8f-2ce3c9609b3c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "SMD-Abstandshalter M2.5 Innengewinde 1,5 mm Stahl"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f9a42f75-698a-41ad-83c7-273e72e11009")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "8e445f4b-39f4-4ffe-bd33-55d159def486")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manf" "Wurth Elektronik"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9c5c3346-dd3d-43e0-85e1-cd12830bb0d0")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "manf#" "9774015151R"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9f8ddf4a-1345-4976-8a3c-b64c32452cde")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "mouser#" "710-9774015151R"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ec5682fb-4478-4c8c-83c1-368f04e84f23")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Part-DB URL" "https://inventory.lan/de/part/384/info"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5064c6e4-0a3c-4213-9d07-921d533f6d9b")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Category" "Mechanik/Abstandshalter"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1fa75171-8574-400f-aa49-3b5311b62829")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Manufacturer" "Wurth Elektronik"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0929d63e-339f-4675-ad19-fb901486599b")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "MPN" "9774015151R"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "df201b8a-8ef5-47e3-8aac-7dcd4b60edef")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Manufacturing Status" "Active"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "08b8ef5d-d2f1-4c43-b767-dd33ab908089")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Part-DB Footprint" "WA-SMSI M2.5"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "57d809bc-3b13-49f9-8be8-d11c42147753")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Mass" "0.238 g"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "11082795-6021-4627-9c64-904bd55b653a")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Part-DB ID" "384"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cfc9d744-d797-4f09-9067-b6a04f5d6fee")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Mouser SPN" "710-9774015151R"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "ae58c252-76c1-4f7e-ab6f-901e829de7ce")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Stock" "0"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "61f7ae5a-b482-4400-b317-60539ced10b1")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Config" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4a587e8e-6eb1-4725-9649-c8a8c2636471")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(path "/c5103ceb-5325-4a84-a025-9638a412984e/3c9d5f3c-b2fb-4756-9da0-aea6b09e18b6/d1721bf2-8993-4b05-a47b-2544a3b9516e")
-		(sheetname "/Project Architecture/LoRa/")
-		(sheetfile "LoRa.kicad_sch")
-		(attr smd allow_soldermask_bridges)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "fadd5d77-6d71-4cc8-a591-6671909a1e15")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 2.55 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "ccfec920-3a8a-4647-90c4-74dc9b9e837e")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(uuid "690af158-7cae-41dd-91bd-d85f27f5a098")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "" smd custom
-			(at -1.767767 -1.767767 90)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
-						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
-						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
-						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
-						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
-						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
-						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
-						(xy -0.300329 1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "45547855-2b30-4297-971e-37e2514c3d51")
-		)
-		(pad "" smd custom
-			(at -1.767767 1.767767 90)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
-						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
-						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
-						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
-						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
-						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
-						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "8e27dfe9-05de-4e0b-8f4d-b97cf3889008")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0 90)
-			(size 3.7 3.7)
-			(drill 3.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "7e0d12f2-1d57-49b6-865e-1c876520bdcc")
-		)
-		(pad "" smd custom
-			(at 1.767767 -1.767767 90)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
-						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
-						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
-						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
-						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
-						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
-						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "04613867-f023-4ca8-a46a-5c0720851be9")
-		)
-		(pad "" smd custom
-			(at 1.767767 1.767767 90)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
-						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
-						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
-						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
-						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
-						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
-						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
-						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "c9858c8e-9473-43ef-8a6d-1c56c84fa928")
-		)
-		(pad "1" smd circle
-			(at -2.5 0 90)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "26351c0d-5612-4ad9-8943-4057a99641ba")
-		)
-		(pad "1" smd circle
-			(at 0 -2.5 90)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "6f77fdea-577d-431c-b800-d145f6e71351")
-		)
-		(pad "1" smd circle
-			(at 0 2.5 90)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "486888e5-9d6f-49f9-8483-e32ded5fe1c2")
-		)
-		(pad "1" smd custom
-			(at 2.5 0 90)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_circle
-					(center -2.5 0)
-					(end 0 0)
-					(width 1)
-					(fill no)
-				)
-			)
-			(uuid "52276dad-28b7-4e56-aa5b-5ce10934aade")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -58106,6 +58966,319 @@
 			)
 		)
 	)
+	(footprint "Wuerth:9774025151"
+		(locked yes)
+		(layer "F.Cu")
+		(uuid "ae4491be-ea0b-4987-8c59-40b79e20119b")
+		(at 114.725 209.9)
+		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 2.5 mm, 9774025151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774025151R.pdf)")
+		(tags "Mounting M2.5 spacer WA-SMSI 9774025151")
+		(property "Reference" "H1502"
+			(at 0 -3.95 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "b9ff368f-944f-4278-b2da-3832d1afe1aa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Value" "2230"
+			(at 0 3.95 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "f0f2033e-79d0-4d34-88ff-881b454b335d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774025151R.pdf"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "5fe2d0e8-f8d5-4b0a-9b53-a0182fd7d2b1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Spacer 2.5 mm M2.5"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "b053a3c9-0197-4841-90e5-9e2461da8bf9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
+			(at 0 0 0)
+			(layer "F.SilkS")
+			(hide yes)
+			(uuid "e9219052-74ce-44dc-abae-a04bc1556336")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(property "manf" "Wurth Elektronik"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "fa65fc9a-adb9-4547-a69f-155ca05ed17c")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "manf#" "9774025151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "31ea4a1a-2a72-47c7-be1d-c35545dd83df")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "mouser#" "710-9774025151R"
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "42c01a29-b50f-486f-a6c9-59ddaa92c053")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Config" ""
+			(at 0 0 0)
+			(unlocked yes)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "37681b95-2114-4c8a-b4e0-fd1921f664a7")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(path "/c5103ceb-5325-4a84-a025-9638a412984e/527d94e0-3076-40e1-9f59-f07ec93bb0e7/93dc651f-97f9-4a14-9ad8-0e58bf1f637c")
+		(sheetname "/Project Architecture/NVMe/")
+		(sheetfile "NVMe.kicad_sch")
+		(attr smd allow_soldermask_bridges)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 3.25 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.CrtYd")
+			(uuid "461e88c3-957d-4a2f-86b1-6bc1ec600b32")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 2.55 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "F.Fab")
+			(uuid "fd1d7242-47f4-4124-ad4a-ae38c0227058")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(uuid "8b7e8ed7-0805-49d3-bdb1-0a9d7848807b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+			)
+		)
+		(pad "" smd custom
+			(at -1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
+						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
+						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
+						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
+						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
+						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
+						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
+						(xy -0.300329 1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "40402616-f081-477f-96cc-6c77570d3742")
+		)
+		(pad "" smd custom
+			(at -1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
+						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
+						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
+						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
+						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
+						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
+						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "7dceac68-856c-4799-8ba6-2e4a54961141")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 0)
+			(size 3.7 3.7)
+			(drill 3.7)
+			(layers "*.Cu" "*.Mask")
+			(uuid "bdf58771-b1e2-486c-8476-43f2d1a50b68")
+		)
+		(pad "" smd custom
+			(at 1.767767 -1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
+						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
+						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
+						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
+						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
+						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
+						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "51487f0f-0085-47b6-a9a4-56613ab42ba2")
+		)
+		(pad "" smd custom
+			(at 1.767767 1.767767)
+			(size 0.4 0.4)
+			(layers "F.Paste")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_poly
+					(pts
+						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
+						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
+						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
+						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
+						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
+						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
+						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
+						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
+					)
+					(width 0)
+					(fill yes)
+				)
+			)
+			(uuid "8bd9305b-5da6-4e0e-a1ef-ef8a74683cb3")
+		)
+		(pad "1" smd circle
+			(at -2.5 0)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "77c72bfb-14e1-4e00-b720-5b30a6c4db16")
+		)
+		(pad "1" smd circle
+			(at 0 -2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "4abb5ae5-21d2-4b89-bec2-4efc8a201e96")
+		)
+		(pad "1" smd circle
+			(at 0 2.5)
+			(size 0.642 0.642)
+			(layers "F.Cu")
+			(uuid "09e2d158-7af0-4887-9d05-3ab5e2c93409")
+		)
+		(pad "1" smd custom
+			(at 2.5 0)
+			(size 1 1)
+			(layers "F.Cu" "F.Mask")
+			(options
+				(clearance outline)
+				(anchor circle)
+			)
+			(primitives
+				(gr_circle
+					(center -2.5 0)
+					(end 0 0)
+					(width 1)
+					(fill no)
+				)
+			)
+			(uuid "74175c5a-5044-4f3d-ab89-5b9e82c7e141")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H2.5mm_9774025151.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Resistor_SMD:R_0805_2012Metric"
 		(layer "F.Cu")
 		(uuid "ae5d808e-6091-4f30-961d-e3acdb700eb1")
@@ -63828,371 +65001,6 @@
 			)
 		)
 	)
-	(footprint "Wuerth:9774015151"
-		(locked yes)
-		(layer "F.Cu")
-		(uuid "7ce87200-7de2-43ae-9f91-77044817d965")
-		(at 124 139.95)
-		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
-		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
-		(property "Reference" "H907"
-			(at 0 -3.95 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "27bd27c1-537c-4e0a-b756-855bd481c1c7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "MountingHole"
-			(at 0 3.95 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "849f674f-1031-4bab-a9b7-e5d08a0e2b52")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9a71da9f-1915-4bd3-826e-d9f90eda58fb")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Spacer 1.5 mm M2.5"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "5a8ce1e7-e7ab-4520-ba65-56e20c42d5ae")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "74e4617e-732a-49c1-b5c9-8834de36ad07")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manf" "Wurth Elektronik"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4013ec7c-2b7a-47b3-8646-985f6229067b")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "manf#" "9774015151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b6f9c931-590a-4738-8d52-883d53f0d30a")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "mouser#" "710-9774015151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e50ac1d0-9749-47d8-b15a-d87c8ea64521")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:manf#" "9774030151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f66afaa7-0d47-4dd1-8822-f0a77f37c9c2")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:mouser#" "710-9774030151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9ae539b3-0fad-43aa-9fa3-5f513d9c2c2a")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:Datasheet" "https://www.we-online.com/components/products/datasheet/9774030151R.pdf"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1f10a718-5884-4d00-a951-2318997a89b2")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:Description" "Spacer 3.0 mm M2.5"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b03ed6ba-1fb5-49a3-88bc-6a283224ec0c")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Config" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "75d4de56-f5dd-45b0-9469-f5f0e7126be5")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(path "/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/aaedc985-f5ce-4228-8e01-1fd248b8ba99")
-		(sheetname "/Project Architecture/System on Module/")
-		(sheetfile "SoM.kicad_sch")
-		(attr smd allow_soldermask_bridges)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "f1d51dbe-7a07-4b00-aa15-797f044cca03")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 2.55 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "f41d5a5e-4488-4f21-8371-d7faeeddab8d")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "f03cf314-ee69-4135-b8a5-b1748ab629d8")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "" smd custom
-			(at -1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
-						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
-						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
-						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
-						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
-						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
-						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
-						(xy -0.300329 1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "2e4cb5bd-d982-4d83-91a1-e59ba4cb24e2")
-		)
-		(pad "" smd custom
-			(at -1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
-						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
-						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
-						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
-						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
-						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
-						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "0507c82e-9d75-4f42-9281-e5cdf9a5e573")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 3.7 3.7)
-			(drill 3.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "fb18f85e-91f4-470d-97e6-8de14bd79daa")
-		)
-		(pad "" smd custom
-			(at 1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
-						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
-						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
-						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
-						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
-						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
-						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "8eda4cc1-3ff8-43c8-b137-5576d879e333")
-		)
-		(pad "" smd custom
-			(at 1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
-						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
-						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
-						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
-						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
-						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
-						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
-						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "6ca5a538-cf06-4e87-96ed-2285223a2995")
-		)
-		(pad "1" smd circle
-			(at -2.5 0)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "318216fe-b4ec-4105-ae2f-bda661fc8ced")
-		)
-		(pad "1" smd circle
-			(at 0 -2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "e5cbb2c6-f7a7-4d29-a020-782079676dc9")
-		)
-		(pad "1" smd circle
-			(at 0 2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "e81142c3-e22c-49f2-aee0-08dd1de2c9c3")
-		)
-		(pad "1" smd custom
-			(at 2.5 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_circle
-					(center -2.5 0)
-					(end 0 0)
-					(width 1)
-					(fill no)
-				)
-			)
-			(uuid "4fe79694-cb3a-4f5e-85c7-bafa12529b02")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
 	(footprint "Testpoints_Kampi:TestPoint_Pad_1.0x1.0mm"
 		(layer "F.Cu")
 		(uuid "bc2564e2-7d33-4667-ba37-7fe19ac54eec")
@@ -67906,449 +68714,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
-			)
-		)
-	)
-	(footprint "Wuerth:9774015151"
-		(locked yes)
-		(layer "F.Cu")
-		(uuid "1a0db9f5-7bd3-4537-bc9a-f78eb5833ab1")
-		(at 299.5 210.7 90)
-		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
-		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
-		(property "Reference" "H1002"
-			(at 0 -3.95 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "1edff932-75af-4613-9ea3-6a24b3f55919")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "MountingHole"
-			(at 0 3.95 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b1313b63-beb5-4b63-8a74-994a1cc4817b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e12ff749-b591-4eb4-b4ee-dde24328bf0c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "SMD-Abstandshalter M2.5 Innengewinde 1,5 mm Stahl"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "651b6207-f292-41d6-8f6c-da116921dd79")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
-			(at 0 0 90)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "8d2a4b34-8c0c-4338-9dee-12658dc78049")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manf" "Wurth Elektronik"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "70b76a0a-12c3-4eab-945c-c328df04efbb")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "manf#" "9774015151R"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "22e8adba-4cbd-41fe-8c53-92aab62b84a3")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "mouser#" "710-9774015151R"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7db88063-aaf9-4c4b-85a5-43088d665d90")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Part-DB URL" "https://inventory.lan/de/part/384/info"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f7e54d76-835d-4362-8b91-02807a5a1ba7")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Category" "Mechanik/Abstandshalter"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1ad6f321-80d7-4a7a-bd72-e111204c8bfd")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Manufacturer" "Wurth Elektronik"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1d603a71-1883-445b-b32a-5809150bf06a")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "MPN" "9774015151R"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "935b4137-bfb6-45ec-9dec-2e41c993863e")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Manufacturing Status" "Active"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c5c1615c-bfef-4529-afc2-228ffa2f92ed")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Part-DB Footprint" "WA-SMSI M2.5"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "27566154-c6cb-40db-bd9a-7aa959c0c399")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Mass" "0.238 g"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "4930fb33-6bf7-4c60-bf40-2b73d20c308d")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Part-DB ID" "384"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d2a2b185-92b2-425d-915a-4ada2e0bb60d")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Mouser SPN" "710-9774015151R"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "07e5a9cf-f21c-406c-8f2d-65f711a114ad")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Stock" "0"
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "47c60be7-5a05-4370-8acb-b24012e1fa19")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Config" ""
-			(at 0 0 90)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "d458052a-85bd-401c-83c5-931bb73440dd")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(path "/c5103ceb-5325-4a84-a025-9638a412984e/3c9d5f3c-b2fb-4756-9da0-aea6b09e18b6/9b5c3aec-3d15-4835-87d5-171a23147c03")
-		(sheetname "/Project Architecture/LoRa/")
-		(sheetfile "LoRa.kicad_sch")
-		(attr smd allow_soldermask_bridges)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "4fcf301b-670b-447e-9b8f-35d3efdd6012")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 2.55 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "2244bcac-8097-4a73-a207-c797ad9247c1")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
-			(layer "F.Fab")
-			(uuid "e674b6b6-cac3-4efe-a940-9ac1fca2fd55")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "" smd custom
-			(at -1.767767 -1.767767 90)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
-						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
-						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
-						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
-						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
-						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
-						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
-						(xy -0.300329 1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "c5dfc2dd-2f25-4372-854e-df3ff87219c7")
-		)
-		(pad "" smd custom
-			(at -1.767767 1.767767 90)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
-						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
-						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
-						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
-						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
-						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
-						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "ca90a539-c12d-43d6-b443-ba139088f61c")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0 90)
-			(size 3.7 3.7)
-			(drill 3.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "13db83ba-f1e0-4a07-83aa-803b10357871")
-		)
-		(pad "" smd custom
-			(at 1.767767 -1.767767 90)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
-						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
-						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
-						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
-						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
-						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
-						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "3861743b-4c7d-42d5-8814-302c5a7c68ca")
-		)
-		(pad "" smd custom
-			(at 1.767767 1.767767 90)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
-						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
-						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
-						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
-						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
-						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
-						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
-						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "a5b0c41f-aa4e-4bf4-9430-1fd056668b98")
-		)
-		(pad "1" smd circle
-			(at -2.5 0 90)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "ed96b5a5-bb94-41b6-890a-5adb201e6b20")
-		)
-		(pad "1" smd circle
-			(at 0 -2.5 90)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "5d7b3e93-6bac-4690-8448-766bdaa84d41")
-		)
-		(pad "1" smd circle
-			(at 0 2.5 90)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "124da7ae-1a19-4229-8758-8a41baed4b68")
-		)
-		(pad "1" smd custom
-			(at 2.5 0 90)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_circle
-					(center -2.5 0)
-					(end 0 0)
-					(width 1)
-					(fill no)
-				)
-			)
-			(uuid "882c0a75-3a2d-4836-a27a-5a2b08f7404e")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -78954,371 +79319,6 @@
 			)
 			(rotate
 				(xyz -90 -0 -0)
-			)
-		)
-	)
-	(footprint "Wuerth:9774015151"
-		(locked yes)
-		(layer "F.Cu")
-		(uuid "769093ca-51ae-40cf-86ca-039d588be58b")
-		(at 157 140)
-		(descr "Wuerth WA-SMSI SMD steel spacer M2.5, height 1.5 mm, 9774015151, copper ring 0.15 mm away from the 3.7 mm hole (https://www.we-online.com/components/products/datasheet/9774015151R.pdf)")
-		(tags "Mounting M2.5 spacer WA-SMSI 9774015151")
-		(property "Reference" "H908"
-			(at 0 -3.95 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "f81c1e65-0dc9-429a-998a-8519ab170c4e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "MountingHole"
-			(at 0 3.95 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0d8ee29e-95a0-4162-9e36-bf1c0bbac865")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/9774015151R.pdf"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "53e78476-02ec-4929-9fba-968034fde2fd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Spacer 1.5 mm M2.5"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "99b155ab-5ba5-4e52-aec3-82e4ba5620b1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "KiLib_Generator" "mounting_hardware/Wuerth_SMT_spacer"
-			(at 0 0 0)
-			(layer "F.SilkS")
-			(hide yes)
-			(uuid "2cbfb041-4af6-4f7f-9feb-ab0df010bdfb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "manf" "Wurth Elektronik"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "76f7bb3c-f5c7-4cef-ade3-125d6e548c72")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "manf#" "9774015151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "78a359bb-d344-4980-aeb4-628baaddd312")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "mouser#" "710-9774015151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3ab7f824-43a0-4928-b050-4417002d40c9")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:manf#" "9774030151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "e4c47027-3f05-4f44-89bd-2e7328b68f27")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:mouser#" "710-9774030151R"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "80eb1f02-72c7-44ac-a6c3-c4fbc7b44bfe")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:Datasheet" "https://www.we-online.com/components/products/datasheet/9774030151R.pdf"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "b82b2fb7-10a6-49ad-ab6a-615564c86755")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "HIGH_PROFILE:Description" "Spacer 3.0 mm M2.5"
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "3f0ded45-696f-4b0b-8f23-6bb9a33658ab")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(property "Config" ""
-			(at 0 0 0)
-			(unlocked yes)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0bb4422a-f721-49dc-84bd-f7466d7b5aeb")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-			)
-		)
-		(path "/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/3393b695-b8c2-47d7-b02e-633bd5295208")
-		(sheetname "/Project Architecture/System on Module/")
-		(sheetfile "SoM.kicad_sch")
-		(attr smd allow_soldermask_bridges)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 3.25 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "4ba9c2d9-5159-4474-a8dc-6dd192858be2")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 2.55 0)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.Fab")
-			(uuid "5ef780f1-7c6e-4488-a071-4d593e2d8ccb")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
-			(layer "F.Fab")
-			(uuid "a5e8d4ae-2764-4dfa-b7ae-07bdc6147392")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "" smd custom
-			(at -1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.088176 1.264187) (xy -1.033418 1.017192) (xy -0.957342 0.775909) (xy -0.860526 0.542174)
-						(xy -0.743707 0.317767) (xy -0.607774 0.104395) (xy -0.453762 -0.096317) (xy -0.282843 -0.282843)
-						(xy -0.096317 -0.453762) (xy 0.104395 -0.607774) (xy 0.317767 -0.743707) (xy 0.542174 -0.860526)
-						(xy 0.775909 -0.957342) (xy 1.017192 -1.033418) (xy 1.264187 -1.088176) (xy 1.403106 -0.300329)
-						(xy 1.224247 -0.260677) (xy 1.049525 -0.205588) (xy 0.880269 -0.135479) (xy 0.717767 -0.050886)
-						(xy 0.563256 0.047548) (xy 0.417913 0.159074) (xy 0.282843 0.282843) (xy 0.159074 0.417913) (xy 0.047548 0.563256)
-						(xy -0.050886 0.717767) (xy -0.135479 0.880269) (xy -0.205588 1.049525) (xy -0.260677 1.224247)
-						(xy -0.300329 1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "c6ab68d9-e47e-4208-a3a2-897a91744b18")
-		)
-		(pad "" smd custom
-			(at -1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.264187 1.088176) (xy 1.017192 1.033418) (xy 0.775909 0.957342) (xy 0.542174 0.860526) (xy 0.317767 0.743707)
-						(xy 0.104395 0.607774) (xy -0.096317 0.453762) (xy -0.282843 0.282843) (xy -0.453762 0.096317)
-						(xy -0.607774 -0.104395) (xy -0.743707 -0.317767) (xy -0.860526 -0.542174) (xy -0.957342 -0.775909)
-						(xy -1.033418 -1.017192) (xy -1.088176 -1.264187) (xy -0.300329 -1.403106) (xy -0.260677 -1.224247)
-						(xy -0.205588 -1.049525) (xy -0.135479 -0.880269) (xy -0.050886 -0.717767) (xy 0.047548 -0.563256)
-						(xy 0.159074 -0.417913) (xy 0.282843 -0.282843) (xy 0.417913 -0.159074) (xy 0.563256 -0.047548)
-						(xy 0.717767 0.050886) (xy 0.880269 0.135479) (xy 1.049525 0.205588) (xy 1.224247 0.260677) (xy 1.403106 0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "2834edd2-98e7-45b8-b6e0-90e9494e44da")
-		)
-		(pad "" np_thru_hole circle
-			(at 0 0)
-			(size 3.7 3.7)
-			(drill 3.7)
-			(layers "*.Cu" "*.Mask")
-			(uuid "0c45f273-1863-492a-b309-5984b0073cda")
-		)
-		(pad "" smd custom
-			(at 1.767767 -1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy -1.264187 -1.088176) (xy -1.017192 -1.033418) (xy -0.775909 -0.957342) (xy -0.542174 -0.860526)
-						(xy -0.317767 -0.743707) (xy -0.104395 -0.607774) (xy 0.096317 -0.453762) (xy 0.282843 -0.282843)
-						(xy 0.453762 -0.096317) (xy 0.607774 0.104395) (xy 0.743707 0.317767) (xy 0.860526 0.542174) (xy 0.957342 0.775909)
-						(xy 1.033418 1.017192) (xy 1.088176 1.264187) (xy 0.300329 1.403106) (xy 0.260677 1.224247) (xy 0.205588 1.049525)
-						(xy 0.135479 0.880269) (xy 0.050886 0.717767) (xy -0.047548 0.563256) (xy -0.159074 0.417913)
-						(xy -0.282843 0.282843) (xy -0.417913 0.159074) (xy -0.563256 0.047548) (xy -0.717767 -0.050886)
-						(xy -0.880269 -0.135479) (xy -1.049525 -0.205588) (xy -1.224247 -0.260677) (xy -1.403106 -0.300329)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "52d825d5-9987-41f7-8c9b-ee109a7d788a")
-		)
-		(pad "" smd custom
-			(at 1.767767 1.767767)
-			(size 0.4 0.4)
-			(layers "F.Paste")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_poly
-					(pts
-						(xy 1.088176 -1.264187) (xy 1.033418 -1.017192) (xy 0.957342 -0.775909) (xy 0.860526 -0.542174)
-						(xy 0.743707 -0.317767) (xy 0.607774 -0.104395) (xy 0.453762 0.096317) (xy 0.282843 0.282843)
-						(xy 0.096317 0.453762) (xy -0.104395 0.607774) (xy -0.317767 0.743707) (xy -0.542174 0.860526)
-						(xy -0.775909 0.957342) (xy -1.017192 1.033418) (xy -1.264187 1.088176) (xy -1.403106 0.300329)
-						(xy -1.224247 0.260677) (xy -1.049525 0.205588) (xy -0.880269 0.135479) (xy -0.717767 0.050886)
-						(xy -0.563256 -0.047548) (xy -0.417913 -0.159074) (xy -0.282843 -0.282843) (xy -0.159074 -0.417913)
-						(xy -0.047548 -0.563256) (xy 0.050886 -0.717767) (xy 0.135479 -0.880269) (xy 0.205588 -1.049525)
-						(xy 0.260677 -1.224247) (xy 0.300329 -1.403106)
-					)
-					(width 0)
-					(fill yes)
-				)
-			)
-			(uuid "84246687-61c3-4788-9db2-a0574b420953")
-		)
-		(pad "1" smd circle
-			(at -2.5 0)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "c568c7a5-f849-468c-92b4-a7e54cdd1dec")
-		)
-		(pad "1" smd circle
-			(at 0 -2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "67965b9f-673b-4afa-9f5a-98138bc2aeee")
-		)
-		(pad "1" smd circle
-			(at 0 2.5)
-			(size 0.642 0.642)
-			(layers "F.Cu")
-			(uuid "9977189e-ed88-454e-8f21-1b8b48d4a3ea")
-		)
-		(pad "1" smd custom
-			(at 2.5 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(options
-				(clearance outline)
-				(anchor circle)
-			)
-			(primitives
-				(gr_circle
-					(center -2.5 0)
-					(end 0 0)
-					(width 1)
-					(fill no)
-				)
-			)
-			(uuid "4d4af549-d4b7-4a94-86dd-18482bb72f63")
-		)
-		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2.5_H1.5mm_9774015151.step"
-			(offset
-				(xyz 0 0 0)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz 0 0 0)
 			)
 		)
 	)
