@@ -63,6 +63,7 @@
 
 **Fixed:**
 
+- Increase the clearance between the copper ring and the hole of the SMD spacers H907, H908, H911, H912, H1001, H1002 and H1502 to 0.15 mm with the footprints Wuerth:9774015151 and Wuerth:9774025151, fixes the hole clearance DRC errors (#41)
 - Output capacitor C1601 of the PoE module has a rated voltage of 6.3 V on the 12 V output: replaced by EEE-FN1E471UP (470 uF, 25 V), footprint CP_Elec_8x10.5 (#41)
 - Battery protection IC804 trips while charging: R803 changed from 18k to 40k2, the charge current is 1 A instead of 2.2 A (#41)
 - IC701 runs at 400 kHz, L702 (2.2 uH) is too small for this frequency: RT connected to GND for 2.2 MHz (#41)
