@@ -167,6 +167,8 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `ESPNOW_PEERS` | `` | MAC addresses that always stay in the ESP-NOW peer list (space separated) | `gateway-espnow_1.0.bb` |
 | `ESPNOW_BASE_TOPIC` | `espnow` | MQTT base topic of espnow2mqtt, @GATEWAY_ID@ = gateway ID (unique per gateway) | `gateway-espnow_1.0.bb` |
 | `ESPNOW_MQTT_HOST` | `` | MQTT broker host for espnow2mqtt (empty = same as gateway-telemetry, TELEMETRY_MQTT_HOST) | `gateway-espnow_1.0.bb` |
+| `ESPNOW_HA_DISCOVERY` | `1` | Home Assistant MQTT discovery of the bridge and of every sender (RSSI, last seen, numbers of a JSON payload), 1/0 | `gateway-espnow_1.0.bb` |
+| `ESPNOW_DEVICE_NAME` | `IoT-Gateway (ESP-NOW)` | Name of the ESP-NOW bridge device in Home Assistant, parent of all ESP-NOW senders | `gateway-espnow_1.0.bb` |
 | `GATEWAY_FIREWALL_TCP_PORTS` | `` | Additional TCP ports open on all interfaces but uap0, space separated (e.g. 8080 for the Zigbee2MQTT frontend) | `gateway-firewall_1.0.bb` |
 | `GATEWAY_FIREWALL_UDP_PORTS` | `` | Additional UDP ports open on all interfaces but uap0, space separated | `gateway-firewall_1.0.bb` |
 | `LORA_SERVER_ADDRESS` | `localhost` | Address of the ChirpStack Gateway Bridge (Semtech UDP server) | `lora-packet-forwarder_2.1.0.bb` |
@@ -622,6 +624,15 @@ ESP32-C3 appears. `<mac>` = 12 lower case hex digits:
   ESP32-C3 has room for 20, the oldest one is replaced. `ESPNOW_PEERS` are
   always kept. Receiving needs no entry.
 - Frames are not encrypted. Up to 250 bytes (ESP-NOW v1) or 1470 bytes (v2).
+- **Home Assistant** (MQTT discovery, `ESPNOW_HA_DISCOVERY`, default on): device
+  "IoT-Gateway (ESP-NOW)" (`ESPNOW_DEVICE_NAME`, connected via the gateway
+  device) with connection state, channel and dropped frames (counted by the
+  ESP32-C3 since its start, also while no bridge reads the port). Every sender
+  becomes a device `ESP-NOW <mac>` below it at its first frame: RSSI, last
+  seen and one sensor per number of a JSON object payload, e.g.
+  `{"temperature": 21.5, "humidity": 48}` (°C, %, hPa, V, ... by field name,
+  `id` / `seq` are skipped). New fields add sensors. A sender that is gone
+  stays until it is deleted in Home Assistant.
 - **Firmware:** `flash-espnow [image]` stops the service, writes the firmware
   of the image (`/usr/share/espnow/espnow-bridge.bin`) with `esptool` over USB
   and starts the service again. **A new ESP32-C3 is empty: run it once.** If a

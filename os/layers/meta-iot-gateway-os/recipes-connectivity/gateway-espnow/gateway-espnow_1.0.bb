@@ -39,6 +39,10 @@ ESPNOW_PEERS ?= ""
 ESPNOW_BASE_TOPIC ?= "espnow"
 # @USER_CONFIG: MQTT broker host for espnow2mqtt (empty = same as gateway-telemetry, TELEMETRY_MQTT_HOST)
 ESPNOW_MQTT_HOST ?= ""
+# @USER_CONFIG: Home Assistant MQTT discovery of the bridge and of every sender (RSSI, last seen, numbers of a JSON payload), 1/0
+ESPNOW_HA_DISCOVERY ?= "1"
+# @USER_CONFIG: Name of the ESP-NOW bridge device in Home Assistant, parent of all ESP-NOW senders
+ESPNOW_DEVICE_NAME ?= "IoT-Gateway (ESP-NOW)"
 
 ESPNOW_FW = "${datadir}/espnow/espnow-bridge.bin"
 
@@ -65,6 +69,8 @@ do_install() {
         -e 's|@ESPNOW_PEERS@|${ESPNOW_PEERS}|g' \
         -e 's|@ESPNOW_BASE_TOPIC@|${ESPNOW_BASE_TOPIC}|g' \
         -e 's|@ESPNOW_MQTT_HOST@|${ESPNOW_MQTT_HOST}|g' \
+        -e 's|@ESPNOW_HA_DISCOVERY@|${ESPNOW_HA_DISCOVERY}|g' \
+        -e 's|@ESPNOW_DEVICE_NAME@|${ESPNOW_DEVICE_NAME}|g' \
         ${WORKDIR}/espnow2mqtt.conf > ${D}${sysconfdir}/default/espnow2mqtt
     chmod 0644 ${D}${sysconfdir}/default/espnow2mqtt
 

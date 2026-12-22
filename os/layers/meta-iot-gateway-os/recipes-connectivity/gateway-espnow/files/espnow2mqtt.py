@@ -16,6 +16,12 @@ Topics below ESPNOW_BASE_TOPIC, <mac> = 12 lower case hex digits:
   bridge/channel/set       channel 1..13, until the next restart
   bridge/peer/add, remove  MAC address
 
+Home Assistant (MQTT discovery, ESPNOW_HA_DISCOVERY): device "IoT-Gateway
+(ESP-NOW)" (connection state, channel, dropped frames), connected via the
+gateway device of gateway-telemetry, and one device per sender with RSSI,
+last seen and a sensor for every number in a JSON payload, e.g.
+{"temperature": 21.5, "humidity": 48} (not "id").
+
 The ESP32-C3 keeps no settings: channel and peers are set again after every
 restart of the ESP. Configuration: /etc/default/espnow2mqtt, empty MQTT
 settings fall back to /etc/default/gateway-telemetry.
@@ -53,6 +59,24 @@ MAX_FRAME = 2048
 # ESP_NOW_MAX_TOTAL_PEER_NUM
 MAX_PEERS = 20
 BROADCAST = b"\xff" * 6
+
+# JSON fields of a sender that get a sensor in Home Assistant: name ->
+# (device class, unit). Other numbers get a plain sensor without a unit.
+KNOWN_FIELDS = {
+    "temperature": ("temperature", "°C"),
+    "humidity": ("humidity", "%"),
+    "pressure": ("pressure", "hPa"),
+    "battery": ("battery", "%"),
+    "voltage": ("voltage", "V"),
+    "current": ("current", "A"),
+    "power": ("power", "W"),
+    "energy": ("energy", "kWh"),
+    "illuminance": ("illuminance", "lx"),
+    "co2": ("carbon_dioxide", "ppm"),
+    "pm25": ("pm25", "µg/m³"),
+}
+# Counters of the frames, not a measurement
+IGNORED_FIELDS = {"id", "seq"}
 
 INFO_INTERVAL = 10
 INFO_TIMEOUT = 35
@@ -160,6 +184,26 @@ def parse_tx(payload):
     return data
 
 
+def numeric_fields(text):
+    """Numbers of a JSON object payload: name -> value, empty for anything else."""
+    if text is None:
+        return {}
+    try:
+        message = json.loads(text)
+    except ValueError:
+        return {}
+    if not isinstance(message, dict):
+        return {}
+    return {
+        key: value
+        for key, value in message.items()
+        if isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and re.fullmatch(r"[A-Za-z0-9_]{1,32}", key)
+        and key.lower() not in IGNORED_FIELDS
+    }
+
+
 def printable(data):
     try:
         text = data.decode()
@@ -198,6 +242,8 @@ class Bridge:
             self.client.username_pw_set(cfg["mqtt_username"], cfg["mqtt_password"] or None)
         self.client.will_set(f"{self.base}/bridge/state", "offline", qos=1, retain=True)
         self.client.on_connect = self.on_connect
+        # Home Assistant: MAC -> fields announced in this MQTT session
+        self.announced = {}
         self.client.on_message = lambda client, userdata, msg: self.messages.put((msg.topic, msg.payload))
 
     # -- MQTT
@@ -209,7 +255,139 @@ class Bridge:
         log.info("Connected to the MQTT broker at %s:%d", self.cfg["mqtt_host"], self.cfg["mqtt_port"])
         for topic in ("+/tx", "bridge/channel/set", "bridge/peer/add", "bridge/peer/remove"):
             client.subscribe(f"{self.base}/{topic}", qos=1)
+        # A new session (e.g. a restart of the broker) announces everything again
+        self.announced.clear()
+        self.publish_bridge_discovery()
         self.publish_state()
+
+    # -- Home Assistant
+
+    def discovery(self, component, object_id, config):
+        topic = f"{self.cfg['discovery_prefix']}/{component}/{self.cfg['device_id']}_espnow/{object_id}/config"
+        self.client.publish(topic, json.dumps(config), qos=1, retain=True)
+
+    def bridge_device(self):
+        device = {
+            "identifiers": [f"{self.cfg['device_id']}_espnow"],
+            "name": self.cfg["device_name"],
+            "manufacturer": "Espressif",
+            "model": "ESP32-C3 ESP-NOW bridge",
+            "via_device": self.cfg["device_id"],
+        }
+        if self.info:
+            device["sw_version"] = self.info["firmware"]
+            device["connections"] = [["mac", ":".join(self.info["mac"][i : i + 2] for i in range(0, 12, 2))]]
+        return device
+
+    def publish_bridge_discovery(self):
+        if not self.cfg["ha_discovery"]:
+            return
+        device = self.bridge_device()
+        uid = f"{self.cfg['device_id']}_espnow"
+        state = f"{self.base}/bridge/state"
+        info = f"{self.base}/bridge/info"
+        self.discovery(
+            "binary_sensor",
+            "state",
+            {
+                "name": "Connection state",
+                "unique_id": f"{uid}_state",
+                "state_topic": state,
+                "payload_on": "online",
+                "payload_off": "offline",
+                "device_class": "connectivity",
+                "entity_category": "diagnostic",
+                "device": device,
+            },
+        )
+        for key, name, extra in (
+            ("channel", "Channel", {"icon": "mdi:wifi"}),
+            ("dropped", "Dropped frames", {"state_class": "total_increasing", "icon": "mdi:alert-circle-outline"}),
+        ):
+            self.discovery(
+                "sensor",
+                key,
+                {
+                    "name": name,
+                    "unique_id": f"{uid}_{key}",
+                    "state_topic": info,
+                    "value_template": f"{{{{ value_json.{key} }}}}",
+                    "availability_topic": state,
+                    "payload_available": "online",
+                    "payload_not_available": "offline",
+                    "entity_category": "diagnostic",
+                    "device": device,
+                    **extra,
+                },
+            )
+
+    def publish_sender_discovery(self, mac, fields):
+        """Device of a sender, announced at its first frame and again when its
+        payload has new fields."""
+        if not self.cfg["ha_discovery"]:
+            return
+        known = self.announced.get(mac)
+        if known is not None and set(fields) <= known:
+            return
+        fields = set(fields) | (known or set())
+        self.announced[mac] = fields
+        uid = f"espnow_{mac}"
+        device = {
+            "identifiers": [uid],
+            "name": f"ESP-NOW {mac}",
+            "connections": [["mac", ":".join(mac[i : i + 2] for i in range(0, 12, 2))]],
+            "via_device": f"{self.cfg['device_id']}_espnow",
+        }
+        common = {
+            "state_topic": f"{self.base}/{mac}/rx",
+            "availability_topic": f"{self.base}/bridge/state",
+            "payload_available": "online",
+            "payload_not_available": "offline",
+            "device": device,
+        }
+        self.discovery(
+            "sensor",
+            f"{mac}_rssi",
+            {
+                "name": "RSSI",
+                "unique_id": f"{uid}_rssi",
+                "value_template": "{{ value_json.rssi }}",
+                "device_class": "signal_strength",
+                "unit_of_measurement": "dBm",
+                "state_class": "measurement",
+                "entity_category": "diagnostic",
+                **common,
+            },
+        )
+        self.discovery(
+            "sensor",
+            f"{mac}_last_seen",
+            {
+                "name": "Last seen",
+                "unique_id": f"{uid}_last_seen",
+                "value_template": "{{ now().isoformat() }}",
+                "device_class": "timestamp",
+                "entity_category": "diagnostic",
+                **common,
+            },
+        )
+        for key in sorted(fields):
+            device_class, unit = KNOWN_FIELDS.get(key.lower(), (None, None))
+            config = {
+                "name": key.replace("_", " ").capitalize(),
+                "unique_id": f"{uid}_{key}",
+                # Frames without the field keep the last value
+                "value_template": f"{{{{ (value_json.text | from_json).{key} "
+                f"if value_json.text is defined and '\"{key}\"' in value_json.text else this.state }}}}",
+                "state_class": "measurement",
+                **common,
+            }
+            if device_class:
+                config["device_class"] = device_class
+            if unit:
+                config["unit_of_measurement"] = unit
+            self.discovery("sensor", f"{mac}_{key}", config)
+        log.info("Home Assistant: announced sender %s (%s)", mac, ", ".join(sorted(fields)) or "no fields")
 
     def publish(self, topic, payload, retain=False):
         if not isinstance(payload, str):
@@ -309,6 +487,8 @@ class Bridge:
         self.reported_missing = False
         if old is None or uptime < old["uptime"]:
             log.info("ESP32-C3 %s, firmware %s", mac.hex(), self.info["firmware"])
+            # Firmware and MAC on the device card
+            self.publish_bridge_discovery()
             # Commands for the ESP before its restart are void
             self.commands.clear()
             self.pending = None
@@ -330,6 +510,8 @@ class Bridge:
         text = printable(data)
         if text is not None:
             message["text"] = text
+        # Discovery first: Home Assistant subscribes to the state topic with it
+        self.publish_sender_discovery(source.hex(), numeric_fields(text))
         self.publish(f"{source.hex()}/rx", message)
 
     def handle_result(self, seq, body):
@@ -432,6 +614,11 @@ def load_config():
         "mqtt_port": int(env("MQTT_PORT") or 1883),
         "mqtt_username": env("MQTT_USERNAME"),
         "mqtt_password": env("MQTT_PASSWORD"),
+        # Identifier of the gateway device in Home Assistant (gateway-telemetry)
+        "device_id": machine_id,
+        "ha_discovery": env("ESPNOW_HA_DISCOVERY", "1") == "1",
+        "discovery_prefix": env("HA_DISCOVERY_PREFIX", "homeassistant"),
+        "device_name": env("ESPNOW_DEVICE_NAME", "IoT-Gateway (ESP-NOW)"),
     }
 
 
