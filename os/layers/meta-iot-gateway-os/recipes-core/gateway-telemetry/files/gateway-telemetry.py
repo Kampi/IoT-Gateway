@@ -638,6 +638,8 @@ class GatewayTelemetry:
         self.zigbee = None
         self.zigbee_configs = set()
         self.zigbee_online_since = None
+        # Since when the broker holds none of the configs
+        self.zigbee_empty_since = None
         self.zigbee_last_restart = None
 
         self.client = mqtt.Client(
@@ -1188,6 +1190,7 @@ class GatewayTelemetry:
             log.info("Zigbee2MQTT watchdog off: no configuration or Home Assistant integration disabled")
             return
         self.zigbee = settings
+        self.zigbee_empty_since = time.monotonic()
         base, _, prefix = settings
         # Retained messages arrive right after the subscription
         client.subscribe(f"{prefix}/+/+/+/config", qos=0)
@@ -1209,8 +1212,11 @@ class GatewayTelemetry:
             # topic (also with abbreviated keys)
             if msg.payload and f'"{base}/bridge/state"'.encode() in msg.payload:
                 self.zigbee_configs.add(msg.topic)
-            else:
+                self.zigbee_empty_since = None
+            elif msg.topic in self.zigbee_configs:
                 self.zigbee_configs.discard(msg.topic)
+                if not self.zigbee_configs:
+                    self.zigbee_empty_since = time.monotonic()
             return True
         return False
 
@@ -1223,10 +1229,14 @@ class GatewayTelemetry:
         timeout = self.args.zigbee_watchdog_timeout
         if not self.zigbee or self.connected_since is None or self.zigbee_online_since is None:
             return
-        if self.zigbee_configs:
+        if self.zigbee_configs or self.zigbee_empty_since is None:
             return
         now = time.monotonic()
-        if now - self.connected_since < timeout or now - self.zigbee_online_since < timeout:
+        if (
+            now - self.connected_since < timeout
+            or now - self.zigbee_online_since < timeout
+            or now - self.zigbee_empty_since < timeout
+        ):
             return
         running_for = unit_active_seconds(ZIGBEE2MQTT_UNIT)
         if running_for is None or running_for < timeout:
@@ -1235,9 +1245,9 @@ class GatewayTelemetry:
             return
         self.zigbee_last_restart = now
         log.warning(
-            "Zigbee2MQTT watchdog: online for %d s, but the broker holds none of its Home Assistant discovery "
-            "configs (broker restarted without persistence?), restarting %s",
-            now - self.zigbee_online_since,
+            "Zigbee2MQTT watchdog: online, but the broker holds none of its Home Assistant discovery configs "
+            "for %d s (broker restarted without persistence?), restarting %s",
+            now - self.zigbee_empty_since,
             ZIGBEE2MQTT_UNIT,
         )
         result = subprocess.run(

@@ -545,9 +545,9 @@ them per board: see [Board variants](#board-variants).
   A broker without persistence loses them at a restart, Home Assistant loses
   all Zigbee devices and Zigbee2MQTT stays `online`. `gateway-telemetry`
   watches the retained configs with `<base topic>/bridge/state` as
-  availability topic and restarts `zigbee2mqtt` when it has been online for
-  `ZIGBEE_WATCHDOG_TIMEOUT` seconds (default 90, `/etc/default/gateway-telemetry`,
-  0 = off) without any of them, at most every 15 min. Off while the Home
+  availability topic and restarts `zigbee2mqtt` when none of them has been on
+  the broker for `ZIGBEE_WATCHDOG_TIMEOUT` seconds while it is online (default
+  90, `/etc/default/gateway-telemetry`, 0 = off), at most every 15 min. Off while the Home
   Assistant integration of Zigbee2MQTT is disabled. The broker should still
   run with persistence (Mosquitto: `persistence true`)
 - **Memory:** `MemoryHigh=384M` / `MemoryMax=512M`, Node.js heap
