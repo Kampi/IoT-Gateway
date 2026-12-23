@@ -540,6 +540,16 @@ them per board: see [Board variants](#board-variants).
   `zigbee2mqtt` starts ([Module reset](#module-reset))
 - **Service:** `zigbee2mqtt`, data in `/var/lib/zigbee2mqtt/`. On the CM4 IO
   Board started when the USB stick is plugged in
+- **Discovery watchdog** (`gateway-telemetry`, #42): Zigbee2MQTT publishes its
+  Home Assistant discovery configs only when it starts, not when it reconnects.
+  A broker without persistence loses them at a restart, Home Assistant loses
+  all Zigbee devices and Zigbee2MQTT stays `online`. `gateway-telemetry`
+  watches the retained configs with `<base topic>/bridge/state` as
+  availability topic and restarts `zigbee2mqtt` when it has been online for
+  `ZIGBEE_WATCHDOG_TIMEOUT` seconds (default 90, `/etc/default/gateway-telemetry`,
+  0 = off) without any of them, at most every 15 min. Off while the Home
+  Assistant integration of Zigbee2MQTT is disabled. The broker should still
+  run with persistence (Mosquitto: `persistence true`)
 - **Memory:** `MemoryHigh=384M` / `MemoryMax=512M`, Node.js heap
   `--max-old-space-size=256` (`ZIGBEE2MQTT_MEMORY_HIGH`, `_MEMORY_MAX`,
   `_NODE_HEAP`), see [System](#system)

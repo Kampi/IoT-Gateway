@@ -56,6 +56,15 @@ RECEIVER_DEVICES = {
 # gateway offline.
 LORA_STATS_TIMEOUT_S = 90
 
+# Zigbee2MQTT publishes its Home Assistant discovery configs only when it
+# starts, not when it reconnects to the broker. A broker without persistence
+# loses them at a restart and Home Assistant loses all Zigbee devices while
+# Zigbee2MQTT stays "online" (#42). The watchdog restarts Zigbee2MQTT then.
+ZIGBEE2MQTT_CONFIG = "/var/lib/zigbee2mqtt/configuration.yaml"
+ZIGBEE2MQTT_UNIT = "zigbee2mqtt.service"
+# At most one restart in this time
+ZIGBEE_RESTART_INTERVAL_S = 900
+
 # Wi-Fi interface of the signal strength sensor (empty = no sensor)
 WIFI_IFACE = os.environ.get("WIFI_IFACE", "wlan0")
 
@@ -192,6 +201,55 @@ def read_theengs_version():
 def read_machine_id():
     with open("/etc/machine-id") as f:
         return f.read().strip()
+
+
+def read_gateway_id():
+    """GATEWAY_ID of gateway-id (/run/gateway-id.env), None if not there yet."""
+    try:
+        with open("/run/gateway-id.env") as f:
+            for line in f:
+                key, _, value = line.strip().partition("=")
+                if key == "GATEWAY_ID":
+                    return value.strip("\"'")
+    except OSError:
+        pass
+    return None
+
+
+def read_zigbee2mqtt_settings(path=ZIGBEE2MQTT_CONFIG):
+    """(base topic, Home Assistant integration enabled, discovery prefix) of
+    the Zigbee2MQTT configuration, None if it cannot be read. Only the keys
+    the watchdog needs, no YAML library: top level sections with two space
+    indented keys, as Zigbee2MQTT writes the file."""
+    try:
+        with open(path) as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return None
+    section = None
+    values = {}
+    for line in lines:
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        key, _, value = line.strip().partition(":")
+        value = value.split(" #", 1)[0].strip().strip("\"'")
+        if not line.startswith(" "):
+            section = key
+            if value:
+                values[(key, None)] = value
+        elif line.startswith("  ") and not line.startswith("   "):
+            values[(section, key)] = value
+    # Defaults of Zigbee2MQTT 2.x
+    base = values.get(("mqtt", "base_topic"), "zigbee2mqtt")
+    gateway_id = read_gateway_id()
+    if "@GATEWAY_ID@" in base:
+        if not gateway_id:
+            return None
+        base = base.replace("@GATEWAY_ID@", gateway_id)
+    # "homeassistant: true" (1.x) or "homeassistant:\n  enabled: true"
+    enabled = values.get(("homeassistant", "enabled"), values.get(("homeassistant", None), "false"))
+    prefix = values.get(("homeassistant", "discovery_topic"), "homeassistant")
+    return base, enabled.lower() == "true", prefix
 
 
 def read_int(path):
@@ -574,6 +632,13 @@ class GatewayTelemetry:
         self.lora_stats_topic = f"+/gateway/{self.lora_gateway_id}/event/stats" if self.lora_gateway_id else None
         self.lora_last_stats = None
         self.connected_since = None
+        # Zigbee2MQTT discovery watchdog (ZIGBEE_WATCHDOG_TIMEOUT, see
+        # ZIGBEE2MQTT_CONFIG): settings read at every connect, retained
+        # discovery configs of Zigbee2MQTT on the broker, its bridge state.
+        self.zigbee = None
+        self.zigbee_configs = set()
+        self.zigbee_online_since = None
+        self.zigbee_last_restart = None
 
         self.client = mqtt.Client(
             mqtt.CallbackAPIVersion.VERSION2,
@@ -947,6 +1012,7 @@ class GatewayTelemetry:
             fresh = self.lora_last_stats is not None and time.monotonic() - self.lora_last_stats < LORA_STATS_TIMEOUT_S
             running["lora"] = running["lora"] and fresh
             self.lora_watchdog()
+        self.zigbee_watchdog()
         for key, value in running.items():
             self.client.publish(f"{self.service_topic}/{key}", "ON" if value else "OFF", qos=1, retain=True)
 
@@ -999,6 +1065,7 @@ class GatewayTelemetry:
             self.check_update_async()
         if self.lora_stats_topic:
             client.subscribe(self.lora_stats_topic, qos=0)
+        self.subscribe_zigbee(client)
         self.publish_discovery()
         self.publish_versions()
         self.publish_radio_gateways()
@@ -1007,6 +1074,8 @@ class GatewayTelemetry:
     def on_message(self, client, userdata, msg):
         if self.lora_stats_topic and mqtt.topic_matches_sub(self.lora_stats_topic, msg.topic):
             self.lora_last_stats = time.monotonic()
+            return
+        if self.zigbee and self.handle_zigbee_message(msg):
             return
         if msg.topic == self.update_command_topic:
             if msg.payload.decode(errors="replace").strip() == "install":
@@ -1100,6 +1169,83 @@ class GatewayTelemetry:
         self.update_installing = True
         threading.Thread(target=self.install_update, daemon=True).start()
 
+    # ---- Zigbee2MQTT discovery watchdog -------------------------------------
+
+    def subscribe_zigbee(self, client):
+        """Watch the retained discovery configs of Zigbee2MQTT on the broker.
+        Only with the Home Assistant integration of Zigbee2MQTT enabled:
+        without it there are never configs and every check would restart it."""
+        old = self.zigbee
+        self.zigbee = None
+        self.zigbee_configs.clear()
+        self.zigbee_online_since = None
+        if old:
+            client.unsubscribe([f"{old[2]}/+/+/+/config", f"{old[0]}/bridge/state"])
+        if self.args.zigbee_watchdog_timeout <= 0 or not unit_installed(ZIGBEE2MQTT_UNIT):
+            return
+        settings = read_zigbee2mqtt_settings()
+        if not settings or not settings[1]:
+            log.info("Zigbee2MQTT watchdog off: no configuration or Home Assistant integration disabled")
+            return
+        self.zigbee = settings
+        base, _, prefix = settings
+        # Retained messages arrive right after the subscription
+        client.subscribe(f"{prefix}/+/+/+/config", qos=0)
+        client.subscribe(f"{base}/bridge/state", qos=0)
+        log.info("Zigbee2MQTT watchdog: base topic %s, discovery prefix %s", base, prefix)
+
+    def handle_zigbee_message(self, msg):
+        base, _, prefix = self.zigbee
+        if msg.topic == f"{base}/bridge/state":
+            # Zigbee2MQTT 2.x: {"state": "online"}, 1.x: online
+            online = b"online" in msg.payload
+            if online and self.zigbee_online_since is None:
+                self.zigbee_online_since = time.monotonic()
+            elif not online:
+                self.zigbee_online_since = None
+            return True
+        if msg.topic.startswith(f"{prefix}/") and msg.topic.endswith("/config"):
+            # A config of Zigbee2MQTT has its bridge state as availability
+            # topic (also with abbreviated keys)
+            if msg.payload and f'"{base}/bridge/state"'.encode() in msg.payload:
+                self.zigbee_configs.add(msg.topic)
+            else:
+                self.zigbee_configs.discard(msg.topic)
+            return True
+        return False
+
+    def zigbee_watchdog(self):
+        """Restart Zigbee2MQTT if it is online but the broker holds none of
+        its discovery configs, e.g. after a restart of a broker without
+        persistence. Waits the timeout after the connect, after Zigbee2MQTT
+        came online and after its start, so the retained configs and its own
+        discovery have arrived."""
+        timeout = self.args.zigbee_watchdog_timeout
+        if not self.zigbee or self.connected_since is None or self.zigbee_online_since is None:
+            return
+        if self.zigbee_configs:
+            return
+        now = time.monotonic()
+        if now - self.connected_since < timeout or now - self.zigbee_online_since < timeout:
+            return
+        running_for = unit_active_seconds(ZIGBEE2MQTT_UNIT)
+        if running_for is None or running_for < timeout:
+            return
+        if self.zigbee_last_restart is not None and now - self.zigbee_last_restart < ZIGBEE_RESTART_INTERVAL_S:
+            return
+        self.zigbee_last_restart = now
+        log.warning(
+            "Zigbee2MQTT watchdog: online for %d s, but the broker holds none of its Home Assistant discovery "
+            "configs (broker restarted without persistence?), restarting %s",
+            now - self.zigbee_online_since,
+            ZIGBEE2MQTT_UNIT,
+        )
+        result = subprocess.run(
+            ["systemctl", "restart", "--no-block", ZIGBEE2MQTT_UNIT], capture_output=True, text=True
+        )
+        if result.returncode != 0:
+            log.error("Zigbee2MQTT watchdog: restart failed: %s", result.stderr.strip())
+
     def on_disconnect(self, client, userdata, disconnect_flags, reason_code, properties):
         log.warning("Disconnected from MQTT broker: %s", reason_code)
         self.connected_since = None
@@ -1163,6 +1309,12 @@ if __name__ == "__main__":
         type=int,
         default=int(os.environ.get("LORA_WATCHDOG_TIMEOUT", "300")),
         help="Restart the LoRa packet forwarder after this many seconds without gateway stats (0 = off)",
+    )
+    parser.add_argument(
+        "--zigbee-watchdog-timeout",
+        type=int,
+        default=int(os.environ.get("ZIGBEE_WATCHDOG_TIMEOUT", "90")),
+        help="Restart Zigbee2MQTT after this many seconds online without its discovery configs on the broker (0 = off)",
     )
     parser.add_argument(
         "--lora-device-name",
