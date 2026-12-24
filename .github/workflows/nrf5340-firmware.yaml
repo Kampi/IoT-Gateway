@@ -19,10 +19,12 @@
 #   NCS_VERSION   - nRF Connect SDK version, must match app/west.yml
 #
 # Secrets:
-#   NRF5340_DFU_SIGNING_KEY - Content of app/dfu_signing_key.pem (ed25519).
-#                             Without it, every run signs with a throwaway
-#                             key: fine for SWD flashing, but such images
-#                             are rejected by MCUboot on devices in the field.
+#   NRF5340_DFU_SIGNING_KEY - Content of the ed25519 DFU signing key, used
+#                             as DFU_KEY of the Makefile. Without it, every
+#                             run signs with the public debug key
+#                             os/keys/nrf5340/dfu_signing_key.pem: fine for
+#                             SWD flashing, but such images are rejected by
+#                             MCUboot on devices in the field.
 #                             Required for release tags.
 # =============================================================================
 
@@ -94,6 +96,12 @@ jobs:
             firmware/nRF5340/tools
           key: west-${{ env.NCS_VERSION }}-${{ hashFiles('firmware/nRF5340/app/west.yml') }}
 
+      # The toolchain image has no make
+      - name: Install Build Tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends make
+
       - name: Set Up West Workspace
         run: |
           make setup
@@ -105,12 +113,13 @@ jobs:
         run: |
           if [ -n "${DFU_SIGNING_KEY}" ]; then
             printf '%s\n' "${DFU_SIGNING_KEY}" > app/dfu_signing_key.pem
+            echo "DFU_KEY=app/dfu_signing_key.pem" >> "${GITHUB_ENV}"
             echo "Using DFU signing key from secrets"
           elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
             echo "::error::NRF5340_DFU_SIGNING_KEY secret is required for release builds"
             exit 1
           else
-            echo "::warning::NRF5340_DFU_SIGNING_KEY not set - signing with a throwaway key (not usable for DFU on field devices)"
+            echo "::warning::NRF5340_DFU_SIGNING_KEY not set - signing with the public debug key os/keys/nrf5340/dfu_signing_key.pem (not usable for DFU on field devices)"
           fi
 
       - name: Build Firmware
