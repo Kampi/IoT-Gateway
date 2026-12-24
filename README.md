@@ -10,6 +10,7 @@
   - [Table of Contents](#table-of-contents)
   - [About](#about)
   - [Directory Breakdown](#directory-breakdown)
+  - [Antennas](#antennas)
   - [Building the OS](#building-the-os)
   - [Wi-Fi Configuration (nmcli)](#wi-fi-configuration-nmcli)
   - [Flashing Station (Raspberry Pi)](#flashing-station-raspberry-pi)
@@ -23,6 +24,8 @@
   - [Maintainer](#maintainer)
 
 ## About
+
+![IoT-Gateway in its 3D-printed enclosure](docs/Device.png)
 
 ...
 
@@ -51,6 +54,35 @@ Please check the [wiki](https://github.com/Kampi/IoT-Gateway/wiki) for more info
 - **`CHANGELOG.md`**: Version history
 - **`LICENSE`**: Project license
 - **`README.md`**: Project overview
+
+## Antennas
+
+All radio modules have a U.FL (I-PEX MHF1) connector. The CM4 (M901) has no external antenna for now and uses its
+internal PCB antenna (default setting). The board has no RF connector, the antennas are mounted on SMA
+panel connectors of the enclosure and connected to the modules with pigtails (U.FL plug to SMA female bulkhead).
+
+| Reference | Module | Band | Antenna | Pigtail |
+| --------- | ------ | ---- | ------- | ------- |
+| AE1001 | M1001 RAKwireless RAK5146-220 (LoRa) | 868 MHz | Pulse Electronics `W1063M` | Taoglas `CAB.01038` |
+| AE1101 | M1101 RF-star RF-BM-2652P2I (Zigbee) | 2.4 GHz | Fanstel `ANT020` | Included with the antenna |
+| AE1201 | M1201 Fanstel BT40E (Thread) | 2.4 GHz | Fanstel `ANT020` | Included with the antenna |
+| AE1301 | M1301 IMST iM891A-XL (wireless M-Bus, option `+WMBUS`) | 868 MHz | Pulse Electronics `W1063M` | Taoglas `CAB.01038` |
+| AE1801 | M1801 Espressif ESP32-C3-WROOM-02U | 2.4 GHz | Fanstel `ANT020` | Included with the antenna |
+
+Alternatives:
+
+- 868 MHz: Taoglas `TI.08.A.0111` (168 mm whip) or `TI.08.C.0111` (54 mm)
+- 2.4 GHz: Taoglas `GW.26.0111` (30 mm) with the pigtail Taoglas `CAB.01038`
+- Pigtail: TE Connectivity / Linx `CSH-SGFB-200-UFFR` (200 mm instead of 150 mm)
+
+Notes:
+
+- The CM4 is only certified with the Raspberry Pi antenna kit `SC0480`. Use it if an antenna is added later and switch the CM4 to the external antenna with `dtparam=ant2` in `config.txt`
+- Don't exceed the maximum antenna gain given in the datasheet of the module
+- LoRa and wireless M-Bus share the 868 MHz band, Zigbee, Thread and ESP32 share the 2.4 GHz band.
+  Mount the antennas of the same band as far apart as possible
+- The cable of `ANT020` is 100 mm long, the pigtail `CAB.01038` 150 mm. Check the lengths against the enclosure
+
 
 ## Building the OS
 
