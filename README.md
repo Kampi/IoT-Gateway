@@ -72,7 +72,6 @@ information about the project.
 | `firmware` | Firmware of the radio coprocessors and test devices |
 | `gateway` | KiCad project of the PCB and its changelog |
 | `os` | GatewayOS (Yocto layers and build system) |
-| `release-checks` | Reviews of the release pipelines |
 | `scripts` | Helper scripts for CI/CD |
 
 ## Hardware
