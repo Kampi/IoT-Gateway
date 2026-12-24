@@ -24,6 +24,8 @@
 #       the release.
 #       The result is stored as checklist '<board>-bom_check.md' next to the BoM.
 #       Readable titles are set for the PDF and HTML results (set_output_titles.py).
+#       The STEP file has its origin in the center of the board outline
+#       (get_board_center.py).
 #     - release: Creates a GitHub Release with the generated ZIP artifact.
 #       Only runs on tag pushes.
 #     - deploy: Publishes the generated outputs to GitHub Pages.
@@ -84,7 +86,7 @@ env:
   # PRELIMINARY: Will generate both schematic and PCB documents, but no ERC/DRC
   # CHECKED: Will generate both schematic and PCB documents, with ERC/DRC
   # RELEASED: Similar to CHECKED, automatically selected when pushing a tag to main
-  kibot_variant: CHECKED
+  kibot_variant: PRELIMINARY
 
   # Master branch. Can be changed for testing
   master_branch: main
@@ -323,7 +325,10 @@ jobs:
         shell: bash
         run: |
           cd ${{ env.kibot_input_dir }}
-          kibot -vvvv -c ${{ env.kibot_config }} -d ${{ env.kibot_output_path }}/${{ env.kibot_output_dir }}-${{ env.kibot_variant }} -b ${{ env.kicad_board }}.kicad_pcb -g variant=${{ env.kibot_variant }} -E PDF_REPORT_ROOT_DIR=${{ env.kibot_output_path }}/${{ env.kibot_output_dir }}-${{ env.kibot_variant }} -E "REVISION=${{ env.kibot_revision }}" ${{ env.additional_args }} 2> ../log/kibot_output.log
+          # Origin of the STEP file: center of the board outline, like "Board center" in KiCad
+          step_origin=$(python3 kibot_resources/scripts/get_board_center.py ${{ env.kicad_board }}.kicad_pcb)
+          echo "STEP origin: ${step_origin}"
+          kibot -vvvv -c ${{ env.kibot_config }} -d ${{ env.kibot_output_path }}/${{ env.kibot_output_dir }}-${{ env.kibot_variant }} -b ${{ env.kicad_board }}.kicad_pcb -g variant=${{ env.kibot_variant }} -E "STEP_ORIGIN=${step_origin}" -E PDF_REPORT_ROOT_DIR=${{ env.kibot_output_path }}/${{ env.kibot_output_dir }}-${{ env.kibot_variant }} -E "REVISION=${{ env.kibot_revision }}" ${{ env.additional_args }} 2> ../log/kibot_output.log
 
       - name: Collect PCB costs
         shell: bash
