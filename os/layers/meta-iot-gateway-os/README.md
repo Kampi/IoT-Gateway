@@ -73,7 +73,8 @@ GatewayOS 1.x has other layers in `os/layers/`: remove `os/.repo` and
 
 Create the build directory from the template of this layer
 (`conf/templates/gateway-os/`: `local.conf.sample`, `bblayers.conf.sample`,
-example configuration for the CM4 IO Board with the MQTT broker on the NAS):
+configuration for the mainboard with an example address of the MQTT broker, for
+the CM4 IO Board set `GATEWAY_BOARD = "cm4io"`):
 
 ```bash
 cd os

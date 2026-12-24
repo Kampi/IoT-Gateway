@@ -261,21 +261,23 @@ DISTRO ?= "gateway-os"
 # BB_GENERATE_MIRROR_TARBALLS = "0"
 
 # ---------------------------------------------------------------------------
-# IoT-Gateway configuration - example of the CM4 IO Board dev setup.
+# IoT-Gateway configuration. Check the target hardware, the MQTT broker and
+# the keys before the first build.
 # All variables: meta-iot-gateway-os/README.md, "Configuration Variables".
 # ---------------------------------------------------------------------------
 
 # Target hardware: "mainboard" (IoT-Gateway PCB rev 2.0.0) or "cm4io" (CM4
 # on the CM4 IO Board as dev setup), see README "Board variants"
-GATEWAY_BOARD           = "cm4io"
+GATEWAY_BOARD           = "mainboard"
 
-# MQTT broker on the NAS - ChirpStack and Home Assistant use the same broker.
+# MQTT broker, example address: replace it with the address of your broker.
+# ChirpStack and Home Assistant use the same broker.
 # The gateway has no broker of its own, all clients need these settings.
-CHIRPSTACK_MQTT_SERVER  = "tcp://192.168.178.103:1883"
-ZIGBEE2MQTT_MQTT_SERVER = "mqtt://192.168.178.103"
-WMBUSMETERS_MQTT_SERVER = "192.168.178.103"
-THEENGS_MQTT_HOST       = "192.168.178.103"
-TELEMETRY_MQTT_HOST     = "192.168.178.103"
+CHIRPSTACK_MQTT_SERVER  = "tcp://192.168.1.10:1883"
+ZIGBEE2MQTT_MQTT_SERVER = "mqtt://192.168.1.10"
+WMBUSMETERS_MQTT_SERVER = "192.168.1.10"
+THEENGS_MQTT_HOST       = "192.168.1.10"
+TELEMETRY_MQTT_HOST     = "192.168.1.10"
 
 # The ChirpStack Gateway Bridge runs on the gateway itself.
 LORA_SERVER_ADDRESS     = "localhost"
@@ -303,12 +305,14 @@ LORA_SERVER_ADDRESS     = "localhost"
 # gets the rest of the eMMC. Changing it needs a new flash on the CM4 IO Board.
 #GATEWAY_ROOTFS_SLOT_SIZE = "2048"
 
-# Keys (SSH root login, RAUC, nRF5340 MCUboot): default are the PUBLIC debug
-# keys in os/keys (os/keys/README.md). Own keys for gateways in the field:
+# Keys (SSH root login, RAUC, nRF5340 MCUboot).
+# WARNING: the default are the PUBLIC debug keys in os/keys. Anybody can log in
+# as root on a gateway built with them and sign updates it accepts. Create own
+# keys for every gateway that is not only a test setup (os/keys/README.md):
 #GATEWAY_KEYS_DIR = "/secure/gateway-keys"
 
 # Daily backup of all persistent data via rsync/ssh (README "Backup")
-#GATEWAY_BACKUP_REMOTE = "backup@192.168.178.103:/volume1/backups/gateway/"
+#GATEWAY_BACKUP_REMOTE = "backup@192.168.1.10:/volume1/backups/gateway/"
 
 # OTA updates from Home Assistant (update entity "GatewayOS", docs/ota-rauc.md)
 # Update server, the bundle is expected at <server>/bundles/gateway-os-bundle-<MACHINE>.raucb
