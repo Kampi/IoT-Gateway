@@ -17,7 +17,7 @@ ChirpStack ──application/+/device/+/event/up──► Node-RED ─┬─► 
   (e.g. `{"temperature": 22.18}`) work without a codec. Anything else only
   produces RSSI/SNR entities.
 - Home Assistant's MQTT integration uses the same broker as ChirpStack
-  (`192.168.178.103:1883`) with discovery enabled (default prefix `homeassistant`).
+  (`192.168.1.10:1883`) with discovery enabled (default prefix `homeassistant`).
 
 ## Import
 

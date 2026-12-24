@@ -1079,7 +1079,7 @@ Setup:
    gateway's public key (`/etc/gateway-backup/id_ed25519.pub`). Add it to the
    backup user's `authorized_keys`. A new flash (`flash-cm4`) creates a new
    key; restoring a backup brings the old one back.
-3. `GATEWAY_BACKUP_REMOTE = "backup@192.168.178.103:/volume1/backups/gateway/"`
+3. `GATEWAY_BACKUP_REMOTE = "backup@192.168.1.10:/volume1/backups/gateway/"`
    in `local.conf` (or in `/etc/default/gateway-backup` on the gateway).
 4. Test: `systemctl start gateway-backup`, `journalctl -u gateway-backup`.
 
