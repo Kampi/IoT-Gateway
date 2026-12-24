@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+[Unit]
+Description=ESP-NOW to MQTT bridge (ESP32-C3)
+# Started by udev when /dev/espnow appears (99-espnow.rules) and stopped when
+# the ESP32-C3 disappears, e.g. held in reset on battery. mosquitto.service
+# only exists if a broker is added to the image.
+BindsTo=dev-espnow.device
+After=dev-espnow.device network-online.target gateway-id.service mosquitto.service
+Wants=network-online.target gateway-id.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/run/gateway-id.env
+EnvironmentFile=-/etc/default/gateway-telemetry
+EnvironmentFile=/etc/default/espnow2mqtt
+ExecStart=/usr/bin/python3 /usr/libexec/gateway-os/espnow2mqtt.py
+Restart=on-failure
+RestartSec=5

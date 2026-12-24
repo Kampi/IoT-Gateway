@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
 SUMMARY = "WiFi captive portal for initial network configuration"
 DESCRIPTION = "On boot, tries to connect to a configured WiFi network via NetworkManager. \
 If no credentials are stored or the connection fails, raises an open \
@@ -6,6 +9,8 @@ select a network and enter the password. Credentials are saved as an NM connecti
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
 
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:${THISDIR}:"
+
 SRC_URI = " \
     file://wifi-setup.sh \
     file://captive-portal.py \
@@ -13,8 +18,6 @@ SRC_URI = " \
     file://dnsmasq-captive.conf \
     file://services/wifi-setup.service \
 "
-
-FILESEXTRAPATHS:prepend := "${THISDIR}/files:${THISDIR}:"
 
 inherit systemd
 
@@ -35,8 +38,11 @@ SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 
 do_install() {
     install -d ${D}${bindir}
-    install -m 0755 ${WORKDIR}/wifi-setup.sh ${D}${bindir}/wifi-setup
-    install -m 0755 ${WORKDIR}/captive-portal.py ${D}${bindir}/captive-portal
+    sed -e 's|@GATEWAY_WIFI_IFACE@|${GATEWAY_WIFI_IFACE}|g' \
+        ${WORKDIR}/wifi-setup.sh > ${D}${bindir}/wifi-setup
+    sed -e 's|@GATEWAY_WIFI_IFACE@|${GATEWAY_WIFI_IFACE}|g' \
+        ${WORKDIR}/captive-portal.py > ${D}${bindir}/captive-portal
+    chmod 0755 ${D}${bindir}/wifi-setup ${D}${bindir}/captive-portal
 
     install -d ${D}${sysconfdir}/hostapd
     install -m 0644 ${WORKDIR}/hostapd.conf ${D}${sysconfdir}/hostapd/hostapd.conf

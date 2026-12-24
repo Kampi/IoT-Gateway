@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+[Unit]
+Description=Program the EEPROM of the RS485 FT230X (USB %i)
+After=gateway-id.service
+Wants=gateway-id.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/gateway-os/rs485-provision %i

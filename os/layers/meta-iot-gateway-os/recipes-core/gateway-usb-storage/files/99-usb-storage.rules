@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# USB sticks and disks: mounted on /run/media/<device>, e.g. /run/media/sda1.
+# Automount: mounted on the first access and unmounted again after 5 s without
+# one, so a stick can be pulled out when nothing uses it.
+ACTION=="add", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ENV{ID_FS_USAGE}=="filesystem", RUN{program}+="/usr/bin/systemd-mount --no-block --collect --automount=yes --timeout-idle-sec=5 --options=nosuid,nodev,noexec,noatime $devnode /run/media/%k"
+ACTION=="remove", SUBSYSTEM=="block", ENV{ID_BUS}=="usb", ENV{ID_FS_USAGE}=="filesystem", RUN{program}+="/usr/bin/systemctl stop --no-block run-media-%k.automount run-media-%k.mount"

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
 """Update the Configuration Variables section in README.md.
 
 Scans all recipes in the layer for @USER_CONFIG markers:
@@ -26,13 +29,14 @@ MARKER_START = "<!-- USER_CONFIG_START -->"
 MARKER_END = "<!-- USER_CONFIG_END -->"
 
 _VAR_RE = re.compile(r'^([A-Z][A-Z0-9_]+)\s*\?=\s*"(.*)"')
-_DOC_RE = re.compile(r'^#\s*@USER_CONFIG:\s*(.*)')
+_DOC_RE = re.compile(r"^#\s*@USER_CONFIG:\s*(.*)")
 
 
 def collect_vars():
     rows = []
     bb_files = sorted(
-        list(LAYER_DIR.rglob("recipes-*/**/*.bb"))
+        list(LAYER_DIR.rglob("conf/**/*.conf"))
+        + list(LAYER_DIR.rglob("recipes-*/**/*.bb"))
         + list(LAYER_DIR.rglob("recipes-*/**/*.bbappend"))
     )
     for bb in bb_files:
@@ -66,9 +70,7 @@ def build_table(rows):
         "| --- | --- | --- | --- |",
     ]
     for r in rows:
-        lines.append(
-            f"| `{r['var']}` | `{r['default']}` | {r['desc']} | `{r['recipe']}` |"
-        )
+        lines.append(f"| `{r['var']}` | `{r['default']}` | {r['desc']} | `{r['recipe']}` |")
     return "\n".join(lines) + "\n"
 
 

@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+[Unit]
+Description=Publish gateway telemetry to Home Assistant via MQTT discovery
+After=network-online.target lora-gateway-id.service gateway-id.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/default/gateway-telemetry
+ExecStart=/usr/bin/python3 /usr/libexec/gateway-os/gateway-telemetry.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

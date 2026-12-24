@@ -1,13 +1,22 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
 [Unit]
 Description=wmbusmeters service
 Documentation=https://github.com/wmbusmeters/wmbusmeters
-After=network.target
+After=network.target module-reset@wmbus.service
+# Releases the iM891A-XL from reset - see gateway-module-reset.
+Requires=module-reset@wmbus.service
 StartLimitIntervalSec=10
 StartLimitBurst=3
 
 [Service]
 Type=forking
+# Give the iM891A-XL time to start after the reset.
+ExecStartPre=/bin/sleep 1
 ExecStartPre=-/bin/mkdir -p /run/wmbusmeters
+# Log directory of logfile= in /etc/wmbusmeters.conf, wmbusmeters does not create it.
+ExecStartPre=-/bin/mkdir -p /var/log/wmbusmeters
 ExecStart=/usr/sbin/wmbusmetersd /run/wmbusmeters/wmbusmeters.pid
 PIDFile=/run/wmbusmeters/wmbusmeters.pid
 Restart=on-failure

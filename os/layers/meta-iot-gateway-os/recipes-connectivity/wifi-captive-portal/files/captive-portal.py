@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
 """
 Captive portal web server for WiFi configuration.
 
@@ -23,7 +26,7 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
 LISTEN_PORT = 80
-STA_IFACE = "mlan0"
+STA_IFACE = "@GATEWAY_WIFI_IFACE@"
 STA_CON_NAME = "wifi-client"
 SCAN_CACHE = "/run/wifi-scan-cache.json"
 COUNTRY = "DE"
@@ -31,12 +34,12 @@ COUNTRY = "DE"
 # These paths are fetched by OSes to detect captive portals.
 # Return a redirect so the browser navigates to our portal.
 DETECTION_PATHS = {
-    "/generate_204",           # Android / Chrome
-    "/hotspot-detect.html",    # iOS / macOS
+    "/generate_204",  # Android / Chrome
+    "/hotspot-detect.html",  # iOS / macOS
     "/library/test/success.html",
-    "/connecttest.txt",        # Windows
+    "/connecttest.txt",  # Windows
     "/ncsi.txt",
-    "/redirect",               # Firefox
+    "/redirect",  # Firefox
     "/success.txt",
 }
 
@@ -99,9 +102,7 @@ def _ssid_options() -> str:
         ssids = []
     if not ssids:
         return '<option value="">— Keine Netzwerke gefunden —</option>'
-    return "\n      ".join(
-        f'<option value="{s}">{s}</option>' for s in ssids
-    )
+    return "\n      ".join(f'<option value="{s}">{s}</option>' for s in ssids)
 
 
 def _render(message: str = "") -> bytes:
@@ -110,21 +111,38 @@ def _render(message: str = "") -> bytes:
 
 def _save_credentials(ssid: str, password: str) -> None:
     import subprocess
-    subprocess.run(["nmcli", "con", "delete", STA_CON_NAME],
-                   capture_output=True)
-    subprocess.run([
-        "nmcli", "con", "add",
-        "type", "wifi",
-        "ifname", STA_IFACE,
-        "con-name", STA_CON_NAME,
-        "wifi.ssid", ssid,
-        "wifi-sec.key-mgmt", "wpa-psk",
-        "wifi-sec.psk", password,
-        "ipv4.method", "auto",
-        "ipv6.method", "disabled",
-        "connection.autoconnect", "yes",
-        "connection.autoconnect-priority", "20",
-    ], check=True)
+
+    subprocess.run(["nmcli", "con", "delete", STA_CON_NAME], capture_output=True)
+    subprocess.run(
+        [
+            "nmcli",
+            "con",
+            "add",
+            "type",
+            "wifi",
+            "ifname",
+            STA_IFACE,
+            "con-name",
+            STA_CON_NAME,
+            "wifi.ssid",
+            ssid,
+            "wifi-sec.key-mgmt",
+            "wpa-psk",
+            "wifi-sec.psk",
+            password,
+            "ipv4.method",
+            "auto",
+            # IPv6 is required: the Wi-Fi interface is the Thread backbone (OTBR_INFRA_IFACE),
+            # border routing and Matter need IPv6 on it
+            "ipv6.method",
+            "auto",
+            "connection.autoconnect",
+            "yes",
+            "connection.autoconnect-priority",
+            "20",
+        ],
+        check=True,
+    )
 
 
 def _schedule_exit() -> None:

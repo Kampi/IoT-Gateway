@@ -1,0 +1,21 @@
+# C style of the IoT-Gateway firmware: 4 spaces, braces on their own line, "if(" without a space
+Language: Cpp
+BasedOnStyle: LLVM
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 120
+BreakBeforeBraces: Allman
+SpaceBeforeParens: Never
+PointerAlignment: Right
+IndentCaseLabels: true
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortEnumsOnASingleLine: false
+AlignConsecutiveMacros: AcrossComments
+AlignTrailingComments: true
+SeparateDefinitionBlocks: Always
+KeepEmptyLinesAtTheStartOfBlocks: false
+SortIncludes: Never

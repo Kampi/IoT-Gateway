@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
 SUMMARY = "GatewayOS system logging: volatile journal in RAM with periodic eMMC ring buffer"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
@@ -20,7 +23,7 @@ do_install() {
     install -d ${D}${sysconfdir}/systemd/journald.conf.d
     install -m 0644 ${WORKDIR}/00-gateway-journald.conf ${D}${sysconfdir}/systemd/journald.conf.d/
 
-    # tmpfiles.d: create archive directory on eMMC at boot
+    # tmpfiles.d: create archive directory on eMMC (/var/lib) at boot
     install -d ${D}${libdir}/tmpfiles.d
     install -m 0644 ${WORKDIR}/journal-archive.conf ${D}${libdir}/tmpfiles.d/
 

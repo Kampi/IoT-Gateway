@@ -32,11 +32,12 @@ Example output block in CHANGELOG.md:
     https://github.com/owner/repo/compare/v0.1.0...v1.0.0
 """
 
+import argparse
 import re
 import sys
-import argparse
 
 MARKER = "**Full Changelog**:"
+
 
 def update_changelog_links(file_path, current_tag, prev_tag, repo_url):
     """
@@ -73,10 +74,7 @@ def update_changelog_links(file_path, current_tag, prev_tag, repo_url):
 
     # Check whether a Full Changelog block already exists at the end
     # The block starts with "**Full Changelog**:" and contains one or more lines
-    block_pattern = re.compile(
-        r"\n\n(\*\*Full Changelog\*\*:.*?)$",
-        re.DOTALL
-    )
+    block_pattern = re.compile(r"\n\n(\*\*Full Changelog\*\*:.*?)$", re.DOTALL)
     match = block_pattern.search(stripped)
 
     if match:
@@ -94,7 +92,7 @@ def update_changelog_links(file_path, current_tag, prev_tag, repo_url):
             if stripped_line and not stripped_line == MARKER:
                 # Handle old inline format: "**Full Changelog**: <url>"
                 if stripped_line.startswith(MARKER):
-                    url = stripped_line[len(MARKER):].strip()
+                    url = stripped_line[len(MARKER) :].strip()
                     if url:
                         old_urls.append(url)
                 else:
@@ -117,14 +115,17 @@ def update_changelog_links(file_path, current_tag, prev_tag, repo_url):
 
     print(f"Full Changelog link updated: {new_url}")
 
-if(__name__ == "__main__"):
+
+if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Add or update the **Full Changelog** link block at the end of CHANGELOG.md."
     )
     parser.add_argument("-f", "--file", required=True, help="Path to the CHANGELOG.md file.")
     parser.add_argument("-t", "--tag", required=True, help="Current release tag.")
     parser.add_argument("-p", "--prev-tag", default="", help="Previous release tag (empty for first release).")
-    parser.add_argument("-r", "--repo-url", required=True, help="Base URL of the GitHub repository (without trailing slash).")
+    parser.add_argument(
+        "-r", "--repo-url", required=True, help="Base URL of the GitHub repository (without trailing slash)."
+    )
     args = parser.parse_args()
 
     update_changelog_links(args.file, args.tag, args.prev_tag, args.repo_url)

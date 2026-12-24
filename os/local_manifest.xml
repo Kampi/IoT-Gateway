@@ -1,3 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SPDX-License-Identifier: MIT
+  Copyright (c) 2026 Daniel Kampert
+
+  GatewayOS 2.x for the Raspberry Pi Compute Module 4 (IoT-Gateway rev 2.0.0).
+  Standalone repo manifest of all layers (Yocto scarthgap), used by "make repo"
+  (repo init with the option standalone-manifest).
+  Every layer is pinned to a revision (upstream = the branch it is taken from).
+  The layer list of the build is conf/templates/gateway-os/bblayers.conf.sample.
+  GatewayOS 1.x for rev 1.x boards stays on the branch OS_1.0.0.
+-->
 <manifest>
+  <remote name="oe" fetch="https://git.openembedded.org"/>
+  <remote name="yocto" fetch="https://git.yoctoproject.org"/>
+  <remote name="agherzan" fetch="https://github.com/agherzan"/>
+  <remote name="rauc" fetch="https://github.com/rauc"/>
+
+  <default sync-j="4"/>
+
+  <!-- OpenEmbedded core with bitbake inside (oe-init-build-env finds it there) -->
+  <project name="openembedded-core" path="layers/openembedded-core" remote="oe" revision="737293bead3e7b994347e47f09bc69437479d50c" upstream="scarthgap"/>
+  <project name="bitbake" path="layers/openembedded-core/bitbake" remote="oe" revision="0880963fea4d91a034e4a6e007d23f98658ab986" upstream="2.8"/>
+  <project name="meta-yocto" path="layers/meta-yocto" remote="yocto" revision="ca5a51aadaf651881d640688dc3e1e123aa30bf6" upstream="scarthgap"/>
+  <project name="meta-openembedded" path="layers/meta-openembedded" remote="oe" revision="b0c2c648a1af89e7a8dd4c2ec841f3bc0ed0ccb9" upstream="scarthgap"/>
+
+  <!-- BSP of the Raspberry Pi CM4 -->
+  <project name="meta-raspberrypi" path="layers/meta-raspberrypi" remote="agherzan" revision="018d44467c4f09eb63f8ea5e86e85d755250cf89" upstream="scarthgap"/>
+
+  <!-- RAUC A/B update framework (meta-iot-gateway-os depends on it) -->
+  <project name="meta-rauc" path="layers/meta-rauc" remote="rauc" revision="d63878f20eba7a85ecf53566e7a3377e78bb46ac" upstream="scarthgap"/>
 </manifest>

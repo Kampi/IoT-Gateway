@@ -1,0 +1,36 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# Default Zigbee channel (ZIGBEE2MQTT_CHANNEL, README "Radio channels"),
+# ExecStartPre of zigbee2mqtt.service. Writes "advanced: channel:" into
+# configuration.yaml once, if it has no channel yet. Never changes a channel
+# that is set: a change moves the network and can require pairing the
+# devices again, so it is only done by hand.
+#
+# A network that already exists (coordinator_backup.json, e.g. formed before
+# this default or restored from a backup) keeps its channel. Without the key
+# Zigbee2MQTT would use its default 11 and move the network there.
+
+DATA=${ZIGBEE2MQTT_DATA:-/var/lib/zigbee2mqtt}
+CONF=${DATA}/configuration.yaml
+DEFAULT="@ZIGBEE2MQTT_CHANNEL@"
+
+[ -f "${CONF}" ] || exit 0
+grep -qE '^[[:space:]]+channel:' "${CONF}" && exit 0
+
+channel=$(sed -n 's/.*"channel": *\([0-9][0-9]*\).*/\1/p' "${DATA}/coordinator_backup.json" 2>/dev/null | sed -n 1p)
+if [ -n "${channel}" ]; then
+    echo "Zigbee channel ${channel} of the existing network written to ${CONF}"
+elif [ -n "${DEFAULT}" ]; then
+    channel=${DEFAULT}
+    echo "Default Zigbee channel ${channel} written to ${CONF}"
+else
+    exit 0
+fi
+
+if grep -q '^advanced:' "${CONF}"; then
+    sed -i "/^advanced:/a\\  channel: ${channel}" "${CONF}"
+else
+    printf 'advanced:\n  channel: %s\n' "${channel}" >> "${CONF}"
+fi

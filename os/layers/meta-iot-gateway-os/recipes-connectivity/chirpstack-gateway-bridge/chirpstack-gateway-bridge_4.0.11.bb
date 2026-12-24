@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
 SUMMARY = "ChirpStack Gateway Bridge — Semtech UDP to MQTT bridge for ChirpStack"
 HOMEPAGE = "https://www.chirpstack.io/docs/chirpstack-gateway-bridge/"
 LICENSE = "MIT"
@@ -5,6 +8,9 @@ LIC_FILES_CHKSUM = "file://src/${GO_IMPORT}/LICENSE;md5=bc4546f147d6f9892ca1b7d2
 
 PV = "4.0.11"
 SRCREV = "6897fe56c2b8e631632fe2ed37e4d6dbd903f563"
+
+FILESEXTRAPATHS:prepend := "${THISDIR}/files:${THISDIR}:"
+
 SRC_URI = " \
     git://github.com/chirpstack/chirpstack-gateway-bridge.git;protocol=https;nobranch=1 \
     file://vendor.tar.gz;subdir=${BPN}/src/${GO_IMPORT} \
@@ -14,8 +20,6 @@ SRC_URI = " \
 
 # go.bbclass unpacks git source to ${WORKDIR}/${BPN}/src/${GO_IMPORT}/
 S = "${WORKDIR}/${BPN}"
-
-FILESEXTRAPATHS:prepend := "${THISDIR}/files:${THISDIR}:"
 
 inherit go-mod systemd
 
@@ -32,7 +36,10 @@ SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 do_compile() {
     cd ${S}/src/${GO_IMPORT}
     mkdir -p ${B}/bin
+    # main.version is what "chirpstack-gateway-bridge version" prints (upstream
+    # Makefile sets it the same way), read by gateway-telemetry for Home Assistant.
     ${GO} build -v -trimpath -buildmode=pie -mod=vendor \
+        -ldflags "-X main.version=${PV}" \
         -o ${B}/bin/${BPN} \
         ./cmd/chirpstack-gateway-bridge/
 }

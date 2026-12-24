@@ -3,48 +3,56 @@
 # check-format.sh - C/C++ code style checker using Artistic Style (AStyle)
 #
 # Usage:
-#   ./scripts/bash/check-format.sh
+#   ./scripts/bash/check-format.sh          # check only, exit 1 on style issues
+#   ./scripts/bash/check-format.sh --fix    # reformat the files in place
 #
 # Description:
-#   Scans the src/ and include/ directories for all *.cpp and *.h files and
-#   runs AStyle against them using the project style configuration stored in
-#   scripts/.astyle.cfg.
+#   Checks the firmware sources (*.c, *.cpp, *.h) against the project style in
+#   scripts/config/.astyle.cfg. Third-party code is skipped: the RAK3172 driver
+#   submodule and the fetched west/PlatformIO workspaces and build folders.
 #
-#   If any file would be reformatted the script prints the list of offending
-#   files, shows the command needed to fix them, restores the originals via
-#   'git checkout .' and exits with code 1.
-#
-#   If all files are already correctly formatted the script exits with code 0.
+#   The check runs AStyle with --dry-run, so no file is touched.
 #
 # Requirements:
-#   - astyle must be installed and available on PATH
-#   - Script must be run from the repository root
-#   - scripts/.astyle.cfg must exist
-#
-# Script to check C/C++ code formatting using astyle
+#   - astyle (>= 3.0) on PATH
+#   - Run from anywhere inside the repository
 
-astyle --version
-          
-# Find all C/C++ files
-FILES=$(find src include -type f \( -name "*.cpp" -o -name "*.h" \))
-          
-if [ -z "$FILES" ]; then
+set -euo pipefail
+
+cd "$(git rev-parse --show-toplevel)"
+
+OPTIONS="scripts/config/.astyle.cfg"
+
+# Own firmware sources only
+SOURCE_DIRS=(
+    firmware/ESP32_LoRa/src
+    firmware/ESP32_LoRa/include
+    firmware/ESP32_BLE/src
+    firmware/nRF5340/app
+)
+
+mapfile -t FILES < <(find "${SOURCE_DIRS[@]}" -type f \( -name "*.c" -o -name "*.cpp" -o -name "*.h" \) 2>/dev/null | sort)
+
+if [ ${#FILES[@]} -eq 0 ]; then
     echo "No C/C++ files found to check"
     exit 0
 fi
-          
-# Run astyle and check if any files would be formatted
-echo "$FILES" | xargs astyle --options=scripts/config/.astyle.cfg
-          
-# Check if any files were modified
-if ! git diff --quiet; then
-    echo "??  Code style issues found. The following files need formatting:"
-    git diff --name-only
-    echo ""
-    echo "To fix formatting, run:"
-    echo "  find src include -type f \( -name '*.cpp' -o -name '*.h' \) | xargs astyle --options=scripts/config/.astyle.cfg"
-    git checkout .
-    exit 1
-else
-    echo "? All files are properly formatted!"
+
+if [ "${1:-}" = "--fix" ]; then
+    astyle --options="${OPTIONS}" "${FILES[@]}"
+    exit 0
 fi
+
+# --dry-run reports "Formatted  <file>" for every file that would change
+# (LC_ALL=C: astyle localizes this line, e.g. "Formatiert" in German).
+UNFORMATTED=$(LC_ALL=C LANG=C astyle --options="${OPTIONS}" --dry-run "${FILES[@]}" | sed -n 's/^Formatted  *//p')
+
+if [ -n "${UNFORMATTED}" ]; then
+    echo "Code style issues found in:"
+    echo "${UNFORMATTED}" | sed 's/^/  /'
+    echo ""
+    echo "To fix them, run: ./scripts/bash/check-format.sh --fix"
+    exit 1
+fi
+
+echo "All ${#FILES[@]} files are properly formatted."

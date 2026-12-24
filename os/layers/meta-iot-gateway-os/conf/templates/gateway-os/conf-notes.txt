@@ -1,0 +1,6 @@
+Build the gateway image and the RAUC update bundle with:
+    bitbake gateway-os-image gateway-os-bundle
+
+Write the image to a CM4 on the CM4 IO Board with ../scripts/flash-cm4.sh
+(make flash). Gateway settings (board, MQTT broker, Thread route) are at
+the end of conf/local.conf, see layers/meta-iot-gateway-os/README.md.

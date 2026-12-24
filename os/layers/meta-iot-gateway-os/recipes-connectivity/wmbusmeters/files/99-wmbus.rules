@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# iM891A-XL (wM-Bus) on UART5 of the CM4 (GPIO12/13, PL011 at 0xfe201a00,
+# /dev/ttyAMA*). The ttyAMA number depends on probe order, so match the
+# controller.
+SUBSYSTEM=="tty", KERNELS=="fe201a00.serial", SYMLINK+="wmbus", MODE="0660"

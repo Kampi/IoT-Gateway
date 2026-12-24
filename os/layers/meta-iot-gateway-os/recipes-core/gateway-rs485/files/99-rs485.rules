@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# FT230XQ of the RS485 port (VID 0403, PID 6015).
+#
+# The FT230X on the RS485 port of the USB hub (GATEWAY_RS485_USB_PATH)
+# gets rs485-provision@<device>.service: it programs CBUS0 = TXDEN and the
+# product string into the EEPROM if they differ (once per board). FT230X
+# USB-serial adapters on other ports are never touched.
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", KERNEL=="@GATEWAY_RS485_USB_PATH@", ATTR{idVendor}=="0403", ATTR{idProduct}=="6015", TAG+="systemd", ENV{SYSTEMD_WANTS}+="rs485-provision@%k.service"
+
+# /dev/rs485: only the provisioned FT230X (product string from the EEPROM) on
+# the RS485 port of the hub
+SUBSYSTEM=="tty", KERNELS=="@GATEWAY_RS485_USB_PATH@", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6015", ATTRS{product}=="@GATEWAY_RS485_PRODUCT@", SYMLINK+="rs485", MODE="0660", GROUP="dialout"

@@ -1,1 +1,7 @@
-SUBSYSTEM=="tty", KERNELS=="30880000.serial", SYMLINK+="zigbee", MODE="0660"
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# CC2652P (Zigbee coordinator) on UART4 of the CM4 (GPIO8/9, PL011 at
+# 0xfe201800, /dev/ttyAMA*). The ttyAMA number depends on probe order, so
+# match the controller.
+SUBSYSTEM=="tty", KERNELS=="fe201800.serial", SYMLINK+="zigbee", MODE="0660"

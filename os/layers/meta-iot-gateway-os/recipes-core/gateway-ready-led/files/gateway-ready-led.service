@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+[Unit]
+Description=Ready LED (LED901, LED_nACT of the CM4)
+After=multi-user.target
+ConditionPathExists=/sys/class/leds/ACT/brightness
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# The devicetree already disables the eMMC trigger
+ExecStart=/bin/sh -c 'echo none > /sys/class/leds/ACT/trigger; echo 1 > /sys/class/leds/ACT/brightness'
+# Off at the start of the shutdown
+ExecStop=/bin/sh -c 'echo 0 > /sys/class/leds/ACT/brightness'
+
+[Install]
+WantedBy=multi-user.target

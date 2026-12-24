@@ -31,19 +31,32 @@ Exit codes:
     2   Missing or unreadable input
 """
 
-import re
-import os
-import sys
-import csv
-import zipfile
-import textwrap
 import argparse
 import collections
+import csv
+import os
+import re
+import sys
+import textwrap
 import xml.etree.ElementTree as ET
+import zipfile
 
 # Values of the variant field that mark a component as not fitted (same list as KiBoM / KiBot)
-DNF_KEYWORDS = {"dnf", "dnl", "dnp", "do not fit", "do not place", "do not load", "nofit", "nostuff",
-                "noplace", "dni", "not fitted", "no stuff", "no place"}
+DNF_KEYWORDS = {
+    "dnf",
+    "dnl",
+    "dnp",
+    "do not fit",
+    "do not place",
+    "do not load",
+    "nofit",
+    "nostuff",
+    "noplace",
+    "dni",
+    "not fitted",
+    "no stuff",
+    "no place",
+}
 XLSX_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 
 REASON_DNP = "Do not populate (DNP)"
@@ -169,8 +182,9 @@ def read_schematic(root_file, variant, variant_field):
             elif variant_excluded(config, variant):
                 reason = REASON_VARIANT
             elif not in_bom:
-                reason = not_in_bom_reason(reference, child_value(symbol, "lib_id", ""),
-                                           props.get("Value", ""), props.get("Footprint", ""))
+                reason = not_in_bom_reason(
+                    reference, child_value(symbol, "lib_id", ""), props.get("Value", ""), props.get("Footprint", "")
+                )
             else:
                 reason = None
 
@@ -193,12 +207,14 @@ def read_schematic(root_file, variant, variant_field):
                 print(f"Error: Sheet file '{sheet_file}' not found.", file=sys.stderr)
                 sys.exit(2)
 
-            walk(sheet_file,
-                 path + "/" + child_value(sheet, "uuid", ""),
-                 props.get("Sheetname", os.path.basename(sheet_file)),
-                 sheet_in_bom and child_value(sheet, "in_bom", "yes") == "yes",
-                 sheet_dnp or child_value(sheet, "dnp", "no") == "yes",
-                 depth + 1)
+            walk(
+                sheet_file,
+                path + "/" + child_value(sheet, "uuid", ""),
+                props.get("Sheetname", os.path.basename(sheet_file)),
+                sheet_in_bom and child_value(sheet, "in_bom", "yes") == "yes",
+                sheet_dnp or child_value(sheet, "dnp", "no") == "yes",
+                depth + 1,
+            )
 
     root = load(os.path.abspath(root_file))
     walk(os.path.abspath(root_file), "/" + child_value(root, "uuid", ""), "Root", True, False, 0)
@@ -249,8 +265,10 @@ def read_xlsx_rows(file_path):
             for item in ET.fromstring(archive.read("xl/sharedStrings.xml")).iter(XLSX_NS + "si"):
                 strings.append("".join(t.text or "" for t in item.iter(XLSX_NS + "t")))
 
-        names = sorted((n for n in archive.namelist() if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)),
-                       key=lambda n: int(re.search(r"\d+", n).group()))
+        names = sorted(
+            (n for n in archive.namelist() if re.fullmatch(r"xl/worksheets/sheet\d+\.xml", n)),
+            key=lambda n: int(re.search(r"\d+", n).group()),
+        )
         for name in names:
             rows = []
             for row in ET.fromstring(archive.read(name)).iter(XLSX_NS + "row"):
@@ -292,7 +310,7 @@ def read_bom(file_path, ref_column, qty_column):
             qty_index = next((i for i, n in enumerate(names) if n.startswith(qty_column.lower())), None)
             references = []
             problems = []
-            for row in rows[index + 1:]:
+            for row in rows[index + 1 :]:
                 if len(row) <= ref_index or not str(row[ref_index]).strip():
                     continue
 
@@ -309,8 +327,10 @@ def read_bom(file_path, ref_column, qty_column):
                         continue
 
                     if quantity != len(row_references):
-                        problems.append(f"Quantity {quantity} does not match {len(row_references)} "
-                                        f"references ({' '.join(row_references[:5])} ...)")
+                        problems.append(
+                            f"Quantity {quantity} does not match {len(row_references)} "
+                            f"references ({' '.join(row_references[:5])} ...)"
+                        )
 
             duplicates = sorted(r for r, n in collections.Counter(references).items() if n > 1)
             if duplicates:
@@ -342,8 +362,12 @@ def compress_references(references):
     for reference in sorted(references, key=natural_key):
         match = re.fullmatch(r"(\D+)(\d+)", reference)
         previous = re.fullmatch(r"(\D+)(\d+)", run[-1]) if run else None
-        if (match and previous and match.group(1) == previous.group(1)
-                and int(match.group(2)) == int(previous.group(2)) + 1):
+        if (
+            match
+            and previous
+            and match.group(1) == previous.group(1)
+            and int(match.group(2)) == int(previous.group(2)) + 1
+        ):
             run.append(reference)
         else:
             flush()
@@ -370,15 +394,17 @@ def evaluate(components, boms):
         listed = set(references)
         missing = sorted(expected - listed, key=natural_key)
         unexpected = sorted(listed - expected, key=natural_key)
-        files.append({
-            "path": file_path,
-            "name": os.path.basename(file_path),
-            "listed": listed,
-            "missing": missing,
-            "unexpected": unexpected,
-            "problems": problems,
-            "ok": not (missing or unexpected or problems),
-        })
+        files.append(
+            {
+                "path": file_path,
+                "name": os.path.basename(file_path),
+                "listed": listed,
+                "missing": missing,
+                "unexpected": unexpected,
+                "problems": problems,
+                "ok": not (missing or unexpected or problems),
+            }
+        )
 
     differences = []
     for entry in files[1:]:
@@ -403,27 +429,32 @@ def build_console(schematic, variant, components, result):
     """
     Plain text output for the CI/CD log.
     """
+
     def wrapped(references, indent):
-        return textwrap.fill(" ".join(compress_references(references)), width=100,
-                             initial_indent=indent, subsequent_indent=indent)
+        return textwrap.fill(
+            " ".join(compress_references(references)), width=100, initial_indent=indent, subsequent_indent=indent
+        )
 
     excluded = result["excluded"]
-    rows = [("Components in schematic", len(components)),
-            ("Expected in BOM", len(result["expected"])),
-            ("Not expected in BOM", len(components) - len(result["expected"]))]
+    rows = [
+        ("Components in schematic", len(components)),
+        ("Expected in BOM", len(result["expected"])),
+        ("Not expected in BOM", len(components) - len(result["expected"])),
+    ]
     rows += [("  " + reason, len(references)) for reason, references in excluded.items()]
     width = max(len(label) for label, _ in rows)
 
-    lines = ["BOM check", "=========", "",
-             f"Schematic: {schematic}" + (f" (variant {variant})" if variant else ""), ""]
+    lines = ["BOM check", "=========", "", f"Schematic: {schematic}" + (f" (variant {variant})" if variant else ""), ""]
     lines += [f"  {label:<{width}}  {count:>5}" for label, count in rows]
 
     lines += ["", "BOM files:"]
     width = max(len(entry["name"]) for entry in result["files"])
     for entry in result["files"]:
-        lines.append(f"  [{'PASS' if entry['ok'] else 'FAIL'}] {entry['name']:<{width}}  "
-                     f"{len(entry['listed'])} listed, {len(entry['missing'])} missing, "
-                     f"{len(entry['unexpected'])} unexpected")
+        lines.append(
+            f"  [{'PASS' if entry['ok'] else 'FAIL'}] {entry['name']:<{width}}  "
+            f"{len(entry['listed'])} listed, {len(entry['missing'])} missing, "
+            f"{len(entry['unexpected'])} unexpected"
+        )
 
     for entry in result["files"]:
         if entry["ok"]:
@@ -432,8 +463,9 @@ def build_console(schematic, variant, components, result):
         lines += ["", f"{entry['name']}:"]
         if entry["missing"]:
             lines.append(f"  Missing in BOM ({len(entry['missing'])}):")
-            table = [(r, components[r]["value"], components[r]["symbol"], components[r]["sheet"])
-                     for r in entry["missing"]]
+            table = [
+                (r, components[r]["value"], components[r]["symbol"], components[r]["sheet"]) for r in entry["missing"]
+            ]
             widths = [max(len(row[i]) for row in table) for i in range(3)]
             lines += [f"    {r:<{widths[0]}}  {v:<{widths[1]}}  {s:<{widths[2]}}  {sheet}" for r, v, s, sheet in table]
 
@@ -454,8 +486,15 @@ def build_console(schematic, variant, components, result):
         for reason, references in excluded.items():
             lines += [f"  {reason} ({len(references)}):", wrapped(references, "    ")]
 
-    lines += ["", "Result: " + ("FAIL - the BOM does not match the schematic" if result["failed"]
-                                else "PASS - the BOM matches the schematic")]
+    lines += [
+        "",
+        "Result: "
+        + (
+            "FAIL - the BOM does not match the schematic"
+            if result["failed"]
+            else "PASS - the BOM matches the schematic"
+        ),
+    ]
 
     return "\n".join(lines)
 
@@ -464,19 +503,26 @@ def build_report(schematic, variant, components, result):
     """
     Detailed Markdown report (e.g. for the job summary).
     """
-    lines = ["# BOM Check: " + ("FAIL" if result["failed"] else "PASS"), "",
-             f"Schematic: `{schematic}`" + (f", variant `{variant}`" if variant else ""), "",
-             "| | Count |", "| --- | --- |",
-             f"| Components in schematic | {len(components)} |",
-             f"| Expected in BOM | {len(result['expected'])} |",
-             f"| Not expected in BOM | {len(components) - len(result['expected'])} |"]
+    lines = [
+        "# BOM Check: " + ("FAIL" if result["failed"] else "PASS"),
+        "",
+        f"Schematic: `{schematic}`" + (f", variant `{variant}`" if variant else ""),
+        "",
+        "| | Count |",
+        "| --- | --- |",
+        f"| Components in schematic | {len(components)} |",
+        f"| Expected in BOM | {len(result['expected'])} |",
+        f"| Not expected in BOM | {len(components) - len(result['expected'])} |",
+    ]
     for reason, references in result["excluded"].items():
         lines.append(f"| &nbsp;&nbsp;{reason} | {len(references)} |")
 
     lines += ["", "| BOM file | Result | Listed | Missing | Unexpected |", "| --- | --- | --- | --- | --- |"]
     for entry in result["files"]:
-        lines.append(f"| `{entry['name']}` | {'PASS' if entry['ok'] else 'FAIL'} | {len(entry['listed'])} | "
-                     f"{len(entry['missing'])} | {len(entry['unexpected'])} |")
+        lines.append(
+            f"| `{entry['name']}` | {'PASS' if entry['ok'] else 'FAIL'} | {len(entry['listed'])} | "
+            f"{len(entry['missing'])} | {len(entry['unexpected'])} |"
+        )
 
     for entry in result["files"]:
         if entry["ok"]:
@@ -484,8 +530,13 @@ def build_report(schematic, variant, components, result):
 
         lines += ["", f"## `{entry['name']}`"]
         if entry["missing"]:
-            lines += ["", "**Missing in BOM:**", "",
-                      "| Reference | Value | Symbol | Footprint | Sheet |", "| --- | --- | --- | --- | --- |"]
+            lines += [
+                "",
+                "**Missing in BOM:**",
+                "",
+                "| Reference | Value | Symbol | Footprint | Sheet |",
+                "| --- | --- | --- | --- | --- |",
+            ]
             for reference in entry["missing"]:
                 c = components[reference]
                 lines.append(f"| {reference} | {c['value']} | {c['symbol']} | {c['footprint']} | {c['sheet']} |")
@@ -501,8 +552,13 @@ def build_report(schematic, variant, components, result):
         lines += ["", f"**`{name}` differs from `{first}`:** " + " ".join(difference)]
 
     for reason, references in result["excluded"].items():
-        lines += ["", f"<details><summary>{reason} ({len(references)})</summary>", "",
-                  "| Reference | Value | Symbol | Sheet |", "| --- | --- | --- | --- |"]
+        lines += [
+            "",
+            f"<details><summary>{reason} ({len(references)})</summary>",
+            "",
+            "| Reference | Value | Symbol | Sheet |",
+            "| --- | --- | --- | --- |",
+        ]
         for reference in references:
             c = components[reference]
             lines.append(f"| {reference} | {c['value']} | {c['symbol']} | {c['sheet']} |")
@@ -516,39 +572,61 @@ def build_checklist(schematic, variant, components, result):
     """
     Markdown checklist that is stored together with the production data.
     """
+
     def item(ok, text, details=()):
         return [f"- [{'x' if ok else ' '}] {text}"] + [f"  - {d}" for d in details]
 
-    lines = ["# BOM Checklist", "",
-             f"- Schematic: `{os.path.basename(schematic)}`"]
+    lines = ["# BOM Checklist", "", f"- Schematic: `{os.path.basename(schematic)}`"]
     if variant:
         lines.append(f"- Variant: `{variant}`")
 
-    lines += [f"- Result: **{'FAIL' if result['failed'] else 'PASS'}**", "",
-              "## Automatic Checks", "",
-              "A ticked box is a passed check."]
+    lines += [
+        f"- Result: **{'FAIL' if result['failed'] else 'PASS'}**",
+        "",
+        "## Automatic Checks",
+        "",
+        "A ticked box is a passed check.",
+    ]
 
     for entry in result["files"]:
         lines += ["", f"### `{entry['name']}`", ""]
-        lines += item(not entry["missing"],
-                      f"All {len(result['expected'])} expected components are listed",
-                      [f"Missing: {r} ({components[r]['value']}, {components[r]['symbol']}, "
-                       f"sheet {components[r]['sheet']})" for r in entry["missing"]])
-        lines += item(not entry["unexpected"], "No unexpected components are listed",
-                      [f"Unexpected: {r} ({unexpected_reason(components, r)})" for r in entry["unexpected"]])
-        lines += item(not entry["problems"], "Every reference is listed once and the quantities match",
-                      entry["problems"])
+        lines += item(
+            not entry["missing"],
+            f"All {len(result['expected'])} expected components are listed",
+            [
+                f"Missing: {r} ({components[r]['value']}, {components[r]['symbol']}, sheet {components[r]['sheet']})"
+                for r in entry["missing"]
+            ],
+        )
+        lines += item(
+            not entry["unexpected"],
+            "No unexpected components are listed",
+            [f"Unexpected: {r} ({unexpected_reason(components, r)})" for r in entry["unexpected"]],
+        )
+        lines += item(
+            not entry["problems"], "Every reference is listed once and the quantities match", entry["problems"]
+        )
 
     if len(result["files"]) > 1:
         lines += ["", "### All BOM Files", ""]
-        lines += item(not result["differences"], "All BOM files list the same components",
-                      [f"`{name}` differs from `{first}`: " + " ".join(difference)
-                       for name, first, difference in result["differences"]])
+        lines += item(
+            not result["differences"],
+            "All BOM files list the same components",
+            [
+                f"`{name}` differs from `{first}`: " + " ".join(difference)
+                for name, first, difference in result["differences"]
+            ],
+        )
 
     if result["excluded"]:
-        lines += ["", "## Manual Review", "",
-                  "Components of the schematic that are not expected in the BOM. Tick a group when it is "
-                  "intended that these components are not in the BOM.", ""]
+        lines += [
+            "",
+            "## Manual Review",
+            "",
+            "Components of the schematic that are not expected in the BOM. Tick a group when it is "
+            "intended that these components are not in the BOM.",
+            "",
+        ]
         for reason, references in result["excluded"].items():
             lines.append(f"- [ ] {reason} ({len(references)}): " + ", ".join(compress_references(references)))
 
@@ -558,8 +636,9 @@ def build_checklist(schematic, variant, components, result):
 def main():
     parser = argparse.ArgumentParser(
         description="Compare the components of a KiCad schematic with a generated BOM (CSV / XLSX). "
-                    "Fails when a fitted component is missing in the BOM or the BOM lists "
-                    "components that must not be in there.")
+        "Fails when a fitted component is missing in the BOM or the BOM lists "
+        "components that must not be in there."
+    )
     parser.add_argument("-s", "--schematic", required=True, help="Root schematic (.kicad_sch)")
     parser.add_argument("-b", "--bom", required=True, action="append", help="BOM file (.csv or .xlsx), repeatable")
     parser.add_argument("-v", "--variant", default="", help="KiBoM style variant used to generate the BOM")

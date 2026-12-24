@@ -1,33 +1,20 @@
 # Yocto build output
 build/
+# GatewayOS 1.x checkout (layers, old build), moved aside for 2.x
+legacy-1.x/
 sstate-cache/
 downloads/
 
-# SSH private keys - public keys (*.pub) are intentionally tracked
-keys/
-!keys/*.pub
-
-# Toradex Easy Installer artifacts
-*.zip
-Verdin-*/
+# keys/ holds public DEBUG keys and is tracked (keys/README.md). Own keys
+# for the field belong outside the repository (GATEWAY_KEYS_DIR).
 
 # Export directory (deploy artifacts)
 export/
 
-# Third-party Yocto layers (managed via repo/kas, not tracked in git)
-layers/meta-arm/
-layers/meta-freescale/
-layers/meta-freescale-3rdparty/
-layers/meta-freescale-distro/
+# Third-party Yocto layers (managed via repo, local_manifest.xml, not tracked in git)
 layers/meta-openembedded/
-layers/meta-qt5/
-layers/meta-security/
-layers/meta-ti/
-layers/meta-toradex-bsp-common/
-layers/meta-toradex-demos/
-layers/meta-toradex-distro/
-layers/meta-toradex-nxp/
-layers/meta-toradex-ti/
+layers/meta-raspberrypi/
+layers/meta-rauc/
 layers/meta-yocto/
 layers/openembedded-core/
 
@@ -45,3 +32,5 @@ pseudodone
 *~
 .DS_Store
 Thumbs.db
+
+export

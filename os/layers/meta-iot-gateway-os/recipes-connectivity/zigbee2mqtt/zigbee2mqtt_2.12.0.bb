@@ -1,3 +1,6 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
 # Recipe created by recipetool
 # This is the basis of a recipe and may need further editing in order to be fully functional.
 # (Feel free to remove these comments when editing.)
@@ -219,7 +222,8 @@ SRC_URI = " \
     file://services/zigbee2mqtt.service \
     file://99-zigbee.rules \
     file://configuration.yaml \
-    "
+    file://zigbee2mqtt-channel \
+"
 
 S = "${WORKDIR}/npm"
 
@@ -227,14 +231,46 @@ inherit npm systemd
 
 # @USER_CONFIG: MQTT broker URL for Zigbee2MQTT (e.g. mqtt://192.168.1.10)
 ZIGBEE2MQTT_MQTT_SERVER ?= "mqtt://localhost"
+# MQTT base topic. Must be unique per broker: a second Zigbee2MQTT with the
+# same base topic deletes the other one's Home Assistant entities. The default
+# contains the gateway ID (@GATEWAY_ID@, e.g. iot-gateway-a1b2c3d4, from the
+# CM4 serial number), which zigbee2mqtt.service fills in at the first start.
+# @USER_CONFIG: MQTT base topic of Zigbee2MQTT, unique per broker. @GATEWAY_ID@ = gateway ID from the CM4 serial number (gateway-id)
+ZIGBEE2MQTT_BASE_TOPIC ?= "@GATEWAY_ID@/zigbee"
+
+# @USER_CONFIG: Name of the Zigbee bridge device in Home Assistant, parent of all Zigbee devices
+ZIGBEE2MQTT_HA_BRIDGE_NAME ?= "IoT-Gateway (Zigbee)"
+
+# Channel plan (README "Radio channels"): Wi-Fi 1, Thread 20, Zigbee 25.
+# 11/15/20/25 are the Zigbee Light Link channels every common device
+# supports; avoid 26 (reduced TX power, unsupported by some devices).
+# @USER_CONFIG: Zigbee channel (11-26) of a new network, written once into configuration.yaml (advanced: channel:). An existing network keeps its channel. Empty = Zigbee2MQTT default (11)
+ZIGBEE2MQTT_CHANNEL ?= "25"
 
 SYSTEMD_SERVICE:${PN} = "zigbee2mqtt.service"
+
+# Memory limits for a CM4 with 1-2 GB RAM (README "RAM"). Zigbee2MQTT with
+# ~50 devices uses about 150-200 MB; the Node.js heap limit must stay well
+# below MemoryMax (code, buffers and native modules are outside the heap).
+# @USER_CONFIG: systemd MemoryHigh= of Zigbee2MQTT (memory is reclaimed above it)
+ZIGBEE2MQTT_MEMORY_HIGH ?= "384M"
+# @USER_CONFIG: systemd MemoryMax= of Zigbee2MQTT (OOM kill and restart above it)
+ZIGBEE2MQTT_MEMORY_MAX ?= "512M"
+# @USER_CONFIG: Node.js heap limit of Zigbee2MQTT in MB (NODE_OPTIONS=--max-old-space-size)
+ZIGBEE2MQTT_NODE_HEAP ?= "256"
+
+# Releases the CC2652P from reset before zigbee2mqtt starts (Requires=module-reset@zigbee.service)
+RDEPENDS:${PN} += "gateway-module-reset gateway-id"
 SYSTEMD_AUTO_ENABLE:${PN} = "enable"
 
-FILES:${PN} += " \
-    ${sysconfdir}/udev/rules.d/99-zigbee.rules \
-    /var/lib/zigbee2mqtt \
-"
+# CM4 IO Board dev setup: the coordinator is a USB stick, matched by VID/PID
+# (files/board-cm4io/99-zigbee.rules -> /dev/zigbee). Default: Sonoff
+# ZBDongle-P (CC2652P, CP2102N bridge), fits "adapter: zstack" in
+# configuration.yaml. For a ZBDongle-E (EFR32) also change the adapter to "ember".
+# @USER_CONFIG: USB vendor ID of the Zigbee USB stick (CM4 IO Board dev setup only)
+ZIGBEE2MQTT_USB_VID ?= "10c4"
+# @USER_CONFIG: USB product ID of the Zigbee USB stick (CM4 IO Board dev setup only)
+ZIGBEE2MQTT_USB_PID ?= "ea60"
 
 # @serialport/bindings-cpp ships pre-built native .node binaries for multiple
 # architectures/libcs. These arrive already stripped; suppress the QA error
@@ -244,13 +280,43 @@ INSANE_SKIP:${PN} += "already-stripped"
 do_install:append() {
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/services/zigbee2mqtt.service ${D}${systemd_system_unitdir}/
+    install -d ${D}${libexecdir}/gateway-os
+    sed -e 's|@ZIGBEE2MQTT_CHANNEL@|${ZIGBEE2MQTT_CHANNEL}|' \
+        ${WORKDIR}/zigbee2mqtt-channel > ${D}${libexecdir}/gateway-os/zigbee2mqtt-channel
+    chmod 0755 ${D}${libexecdir}/gateway-os/zigbee2mqtt-channel
+    sed -i -e 's|@ZIGBEE2MQTT_MEMORY_HIGH@|${ZIGBEE2MQTT_MEMORY_HIGH}|' \
+        -e 's|@ZIGBEE2MQTT_MEMORY_MAX@|${ZIGBEE2MQTT_MEMORY_MAX}|' \
+        -e 's|@ZIGBEE2MQTT_NODE_HEAP@|${ZIGBEE2MQTT_NODE_HEAP}|' \
+        ${D}${systemd_system_unitdir}/zigbee2mqtt.service
 
     install -d ${D}${sysconfdir}/udev/rules.d
-    install -m 0644 ${WORKDIR}/99-zigbee.rules ${D}${sysconfdir}/udev/rules.d/
+    sed -e 's|@ZIGBEE2MQTT_USB_VID@|${ZIGBEE2MQTT_USB_VID}|g' \
+        -e 's|@ZIGBEE2MQTT_USB_PID@|${ZIGBEE2MQTT_USB_PID}|g' \
+        ${WORKDIR}/99-zigbee.rules > ${D}${sysconfdir}/udev/rules.d/99-zigbee.rules
+    chmod 0644 ${D}${sysconfdir}/udev/rules.d/99-zigbee.rules
 
     install -d ${D}/var/lib/zigbee2mqtt
     install -m 0644 ${WORKDIR}/configuration.yaml ${D}/var/lib/zigbee2mqtt/
-    sed -i 's|@ZIGBEE2MQTT_MQTT_SERVER@|${ZIGBEE2MQTT_MQTT_SERVER}|g' ${D}/var/lib/zigbee2mqtt/configuration.yaml
+    sed -i -e 's|@ZIGBEE2MQTT_MQTT_SERVER@|${ZIGBEE2MQTT_MQTT_SERVER}|g' \
+        -e 's|@ZIGBEE2MQTT_BASE_TOPIC@|${ZIGBEE2MQTT_BASE_TOPIC}|g' \
+        ${D}/var/lib/zigbee2mqtt/configuration.yaml
+
+    # The Home Assistant name of the bridge device is hard-coded in Zigbee2MQTT
+    # (no config option). Replace it, and fail loudly if an update moves it.
+    ha_js="${D}${prefix}/lib/node_modules/zigbee2mqtt/dist/extension/homeassistant.js"
+    grep -q 'name: "Zigbee2MQTT Bridge"' "${ha_js}" || bbfatal "Zigbee2MQTT bridge name not found in ${ha_js}"
+    sed -i 's|name: "Zigbee2MQTT Bridge"|name: "${ZIGBEE2MQTT_HA_BRIDGE_NAME}"|' "${ha_js}"
+
+    # Zigbee2MQTT derives the bridge's entity IDs from that name. Reduce them
+    # to [a-z0-9_] so names like "IoT-Gateway (Zigbee)" give valid HA entity
+    # IDs (iot_gateway_zigbee_...).
+    grep -q 'payload.object_id = devicePayload.name.replace(' "${ha_js}" || bbfatal "Zigbee2MQTT object_id hook not found in ${ha_js}"
+    sed -i '/payload.object_id = devicePayload.name.replace(/a\            if (entity === this.bridge) { payload.object_id = payload.object_id.replace(/[^a-z0-9_]+/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, ""); }' "${ha_js}"
+
+    # Link the bridge to the gateway device "IoT-Gateway" (gateway-telemetry,
+    # identifier = /etc/machine-id), so HA shows it as one of its connected devices.
+    grep -q '// Link devices & groups to bridge.' "${ha_js}" || bbfatal "Zigbee2MQTT via_device hook not found in ${ha_js}"
+    sed -i 's|^\(\s*\)// Link devices & groups to bridge.|\1if (entity === this.bridge) { try { payload.via_device = require("node:fs").readFileSync("/etc/machine-id", "utf8").trim(); } catch (e) { } }\n&|' "${ha_js}"
 
     prebuild_dir="${D}${prefix}/lib/node_modules/zigbee2mqtt/node_modules/@serialport/bindings-cpp/prebuilds"
     if [ -d "${prebuild_dir}" ]; then
@@ -270,6 +336,12 @@ do_install:append() {
         fi
     fi
 }
+
+FILES:${PN} += " \
+    ${libexecdir}/gateway-os/zigbee2mqtt-channel \
+    ${sysconfdir}/udev/rules.d/99-zigbee.rules \
+    /var/lib/zigbee2mqtt \
+"
 
 LICENSE:${PN} = "GPL-3.0-only"
 LICENSE:${PN}-babel-runtime = "MIT"

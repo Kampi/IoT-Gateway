@@ -1,7 +1,10 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
 [connection]
 id=eth-dhcp
 type=ethernet
-interface-name=end0
+interface-name=eth0
 autoconnect=true
 autoconnect-priority=10
 autoconnect-retries=0
