@@ -21,13 +21,15 @@ Environment=NODE_OPTIONS=--max-old-space-size=@ZIGBEE2MQTT_NODE_HEAP@
 # Gateway ID (e.g. iot-gateway-a1b2c3d4) for the default base topic
 # "@GATEWAY_ID@/zigbee", filled in once at the first start.
 EnvironmentFile=/run/gateway-id.env
+# Broker login (README "MQTT"), passed as ZIGBEE2MQTT_CONFIG_MQTT_USER/_PASSWORD
+EnvironmentFile=-/etc/default/gateway-mqtt
 ExecStartPre=/bin/sed -i "s|@GATEWAY_ID@|${GATEWAY_ID}|g" /var/lib/zigbee2mqtt/configuration.yaml
 # Default channel (ZIGBEE2MQTT_CHANNEL) for a new network, written once into
 # configuration.yaml. An existing network keeps its channel.
 ExecStartPre=/usr/libexec/gateway-os/zigbee2mqtt-channel
 # Give the CC2652P time to boot after the reset.
 ExecStartPre=/bin/sleep 2
-ExecStart=/usr/bin/node /usr/lib/node_modules/zigbee2mqtt/index.js
+ExecStart=/usr/libexec/gateway-os/mqtt-login zigbee2mqtt /usr/bin/node /usr/lib/node_modules/zigbee2mqtt/index.js
 WorkingDirectory=/usr/lib/node_modules/zigbee2mqtt
 Restart=on-failure
 RestartSec=10s

@@ -60,3 +60,6 @@ FILES:${PN} += " \
     ${sysconfdir}/chirpstack-gateway-bridge/chirpstack-gateway-bridge.toml \
     ${systemd_system_unitdir}/chirpstack-gateway-bridge.service \
 "
+
+# Common MQTT broker login (/etc/default/gateway-mqtt, mqtt-login)
+RDEPENDS:${PN} += "gateway-mqtt"

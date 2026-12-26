@@ -114,6 +114,7 @@ IMAGE_INSTALL:append = " \
     gateway-logging \
     gateway-backup \
     gateway-telemetry \
+    gateway-mqtt \
     gateway-id \
     nrf5340-rcp-firmware \
     cc2652p-firmware \

@@ -335,12 +335,22 @@ class GatewayIO:
         self.client.loop_stop()
 
 
+def mqtt_login():
+    """Login of the broker: IO_MQTT_*, else MQTT_* of gateway-telemetry, else
+    the common login of /etc/default/gateway-mqtt (README "MQTT")."""
+    for prefix in ("IO_MQTT", "MQTT", "GATEWAY_MQTT"):
+        if env(f"{prefix}_USERNAME"):
+            return env(f"{prefix}_USERNAME"), env(f"{prefix}_PASSWORD")
+    return "", ""
+
+
 def load_config():
+    username, password = mqtt_login()
     return {
         "mqtt_host": env("IO_MQTT_HOST") or env("MQTT_HOST", "localhost"),
         "mqtt_port": env_int("IO_MQTT_PORT", 0) or env_int("MQTT_PORT", 1883),
-        "mqtt_username": env("IO_MQTT_USERNAME") or env("MQTT_USERNAME"),
-        "mqtt_password": env("IO_MQTT_PASSWORD") or env("MQTT_PASSWORD"),
+        "mqtt_username": username,
+        "mqtt_password": password,
         "discovery_prefix": env("HA_DISCOVERY_PREFIX", "homeassistant"),
         "device_name": env("IO_DEVICE_NAME", "IoT-Gateway (I/O)"),
         "state_interval": env_int("IO_STATE_INTERVAL", 30),

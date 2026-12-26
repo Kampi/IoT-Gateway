@@ -1294,8 +1294,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Publish gateway telemetry to Home Assistant via MQTT discovery")
     parser.add_argument("--host", default=os.environ.get("MQTT_HOST", "localhost"), help="MQTT broker host")
     parser.add_argument("--port", type=int, default=int(os.environ.get("MQTT_PORT", "1883")), help="MQTT broker port")
-    parser.add_argument("--username", default=os.environ.get("MQTT_USERNAME") or None, help="MQTT username")
-    parser.add_argument("--password", default=os.environ.get("MQTT_PASSWORD") or None, help="MQTT password")
+    # Login: MQTT_USERNAME / MQTT_PASSWORD of /etc/default/gateway-telemetry,
+    # else the common login of /etc/default/gateway-mqtt (README "MQTT")
+    login = "MQTT" if os.environ.get("MQTT_USERNAME") else "GATEWAY_MQTT"
+    parser.add_argument("--username", default=os.environ.get(f"{login}_USERNAME") or None, help="MQTT username")
+    parser.add_argument("--password", default=os.environ.get(f"{login}_PASSWORD") or None, help="MQTT password")
     parser.add_argument("--timeout", type=int, default=60, help="MQTT keepalive interval in seconds")
     parser.add_argument(
         "--interval",

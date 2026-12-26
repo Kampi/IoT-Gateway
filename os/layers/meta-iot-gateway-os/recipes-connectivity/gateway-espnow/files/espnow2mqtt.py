@@ -604,6 +604,7 @@ class Bridge:
 def load_config():
     with open("/etc/machine-id") as f:
         machine_id = f.read().strip()
+    login = "MQTT" if env("MQTT_USERNAME") else "GATEWAY_MQTT"
     return {
         "device": env("ESPNOW_DEVICE", "/dev/espnow"),
         "base_topic": env("ESPNOW_BASE_TOPIC", "espnow").replace("@GATEWAY_ID@", env("GATEWAY_ID", "iot-gateway")),
@@ -612,8 +613,10 @@ def load_config():
         "client_id": f"espnow2mqtt-{machine_id}",
         "mqtt_host": env("ESPNOW_MQTT_HOST") or env("MQTT_HOST", "localhost"),
         "mqtt_port": int(env("MQTT_PORT") or 1883),
-        "mqtt_username": env("MQTT_USERNAME"),
-        "mqtt_password": env("MQTT_PASSWORD"),
+        # Login: MQTT_* of gateway-telemetry, else the common login of
+        # /etc/default/gateway-mqtt (README "MQTT")
+        "mqtt_username": env(f"{login}_USERNAME"),
+        "mqtt_password": env(f"{login}_PASSWORD"),
         # Identifier of the gateway device in Home Assistant (gateway-telemetry)
         "device_id": machine_id,
         "ha_discovery": env("ESPNOW_HA_DISCOVERY", "1") == "1",

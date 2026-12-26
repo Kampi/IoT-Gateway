@@ -1,0 +1,60 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# Loads the firewall (README "Firewall"), ExecStart/ExecReload of
+# gateway-firewall.service: /etc/nftables/gateway-firewall.nft plus the hosts
+# of GATEWAY_FIREWALL_OTBR_REST_HOSTS (/etc/default/gateway-firewall) in the
+# sets otbr_rest_v4 / otbr_rest_v6, in one nft transaction.
+#
+# Empty setting: every host (0.0.0.0/0, ::/0), as before. Entries that are no
+# address are skipped. If nft rejects the hosts, the rules are loaded without
+# them (REST API only through lo) and the unit fails, so it is never left
+# without a firewall.
+
+set -u
+
+RULES=/etc/nftables/gateway-firewall.nft
+NFT=/usr/sbin/nft
+
+v4=""
+v6=""
+for host in ${GATEWAY_FIREWALL_OTBR_REST_HOSTS:-}; do
+    case "${host}" in
+    *:*)
+        if echo "${host}" | grep -qE '^[0-9A-Fa-f:.]+(/[0-9]{1,3})?$'; then
+            v6="${v6:+${v6}, }${host}"
+            continue
+        fi
+        ;;
+    *)
+        if echo "${host}" | grep -qE '^[0-9]{1,3}(\.[0-9]{1,3}){3}(/[0-9]{1,2})?$'; then
+            v4="${v4:+${v4}, }${host}"
+            continue
+        fi
+        ;;
+    esac
+    echo "GATEWAY_FIREWALL_OTBR_REST_HOSTS: '${host}' is no IPv4/IPv6 address or prefix, skipped" >&2
+done
+
+if [ -z "${GATEWAY_FIREWALL_OTBR_REST_HOSTS:-}" ]; then
+    echo "Warning: REST API of the Thread border router (8081/tcp) open for every host," \
+        "set GATEWAY_FIREWALL_OTBR_REST_HOSTS in /etc/default/gateway-firewall" >&2
+    v4="0.0.0.0/0"
+    v6="::/0"
+else
+    echo "REST API of the Thread border router (8081/tcp) open for: ${v4:-no IPv4 host}; ${v6:-no IPv6 host}"
+fi
+
+elements=""
+[ -z "${v4}" ] || elements="add element inet gateway_firewall otbr_rest_v4 { ${v4} }"
+[ -z "${v6}" ] || elements="${elements}
+add element inet gateway_firewall otbr_rest_v6 { ${v6} }"
+
+if printf '%s\n%s\n' "$(cat "${RULES}")" "${elements}" | "${NFT}" -f -; then
+    exit 0
+fi
+
+echo "Could not load the firewall with the REST API hosts, loading it without them" >&2
+"${NFT}" -f "${RULES}" || exit 1
+exit 1

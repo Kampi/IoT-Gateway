@@ -63,3 +63,6 @@ do_install() {
 
 # GATEWAY_BOARD selects whether the service is enabled
 PACKAGE_ARCH = "${MACHINE_ARCH}"
+
+# Common MQTT broker login (/etc/default/gateway-mqtt, mqtt-login)
+RDEPENDS:${PN} += "gateway-mqtt"

@@ -54,7 +54,7 @@ GATEWAY_UPDATE_REBOOT ?= "1"
 # GATEWAY_BOARD changes the configuration
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
-RDEPENDS:${PN} = "python3-core python3-json python3-logging python3-shell python3-paho-mqtt libgpiod-tools iw"
+RDEPENDS:${PN} = "gateway-mqtt python3-core python3-json python3-logging python3-shell python3-paho-mqtt libgpiod-tools iw"
 
 SYSTEMD_SERVICE:${PN} = "gateway-telemetry.service"
 SYSTEMD_AUTO_ENABLE:${PN} = "enable"

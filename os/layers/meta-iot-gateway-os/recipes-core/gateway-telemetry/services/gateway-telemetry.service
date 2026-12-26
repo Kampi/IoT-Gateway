@@ -8,6 +8,9 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+# Broker login (README "MQTT"), a non-empty MQTT_USERNAME / MQTT_PASSWORD in
+# /etc/default/gateway-telemetry still override it
+EnvironmentFile=-/etc/default/gateway-mqtt
 EnvironmentFile=-/etc/default/gateway-telemetry
 ExecStart=/usr/bin/python3 /usr/libexec/gateway-os/gateway-telemetry.py
 Restart=on-failure

@@ -8,6 +8,7 @@ Wants=network-online.target
 
 [Service]
 Type=simple
+EnvironmentFile=-/etc/default/gateway-mqtt
 EnvironmentFile=-/etc/default/gateway-telemetry
 EnvironmentFile=-/etc/default/gateway-io
 ExecStart=/usr/bin/python3 /usr/libexec/gateway-os/gateway-io.py

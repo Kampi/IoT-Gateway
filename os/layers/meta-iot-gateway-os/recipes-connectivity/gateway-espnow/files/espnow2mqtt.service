@@ -13,6 +13,7 @@ Wants=network-online.target gateway-id.service
 [Service]
 Type=simple
 EnvironmentFile=-/run/gateway-id.env
+EnvironmentFile=-/etc/default/gateway-mqtt
 EnvironmentFile=-/etc/default/gateway-telemetry
 EnvironmentFile=/etc/default/espnow2mqtt
 ExecStart=/usr/bin/python3 /usr/libexec/gateway-os/espnow2mqtt.py

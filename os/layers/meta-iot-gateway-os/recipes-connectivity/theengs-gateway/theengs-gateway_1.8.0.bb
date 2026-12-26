@@ -69,3 +69,6 @@ RDEPENDS:${PN} += " \
     python3-pycryptodomex \
     python3-theengsdecoder \
 "
+
+# Common MQTT broker login (/etc/default/gateway-mqtt, mqtt-login)
+RDEPENDS:${PN} += "gateway-mqtt"

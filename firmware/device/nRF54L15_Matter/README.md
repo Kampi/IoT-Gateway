@@ -116,7 +116,7 @@ credentials to the device. This is the most common reason commissioning fails.
 >
 > The LAN router needs a static IPv6 route to the gateway's fixed OMR prefix
 > (default: `fdf2:83ec:1caf:1::/64`), see
-> [scripts/home-assistant/README.md](../../scripts/home-assistant/README.md).
+> [scripts/home-assistant/README.md](../../../scripts/home-assistant/README.md).
 
 ### Without a phone (on-network commissioning)
 

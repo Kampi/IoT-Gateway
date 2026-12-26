@@ -223,6 +223,7 @@ SRC_URI = " \
     file://99-zigbee.rules \
     file://configuration.yaml \
     file://zigbee2mqtt-channel \
+    file://zigbee2mqtt-check-defaults.js \
 "
 
 S = "${WORKDIR}/npm"
@@ -237,6 +238,21 @@ ZIGBEE2MQTT_MQTT_SERVER ?= "mqtt://localhost"
 # CM4 serial number), which zigbee2mqtt.service fills in at the first start.
 # @USER_CONFIG: MQTT base topic of Zigbee2MQTT, unique per broker. @GATEWAY_ID@ = gateway ID from the CM4 serial number (gateway-id)
 ZIGBEE2MQTT_BASE_TOPIC ?= "@GATEWAY_ID@/zigbee"
+
+# Own default data of Zigbee2MQTT (os/secrets/README.md), all optional:
+#   configuration.yaml       instead of files/configuration.yaml (network key,
+#                            PAN ID, devices, groups, ...)
+#   coordinator_backup.json  network of an existing coordinator, restored to
+#                            the CC2652P at the first start (migration)
+#   database.db              devices of that network (migration)
+#   external_converters/     own converters (*.mjs, *.js, *.cjs)
+# Only a new gateway (or unchanged data) gets them: Zigbee2MQTT keeps its data
+# on DATA and rewrites them at runtime.
+# @USER_CONFIG: Optional default data of Zigbee2MQTT: configuration.yaml (@ZIGBEE2MQTT_MQTT_SERVER@ / @ZIGBEE2MQTT_BASE_TOPIC@ / @GATEWAY_ID@ are replaced), coordinator_backup.json, database.db, external_converters/ (see os/secrets/README.md). Missing = defaults of the layer
+ZIGBEE2MQTT_DEFAULT_DIR ?= "${GATEWAY_SECRETS_DIR}/zigbee2mqtt"
+# Rebuild when one of them appears, changes or disappears (a folder is
+# checksummed with all its files)
+do_install[file-checksums] += "${@' '.join('%s:%s' % (f, os.path.exists(f)) for f in [os.path.join(d.getVar('ZIGBEE2MQTT_DEFAULT_DIR'), n) for n in ('configuration.yaml', 'coordinator_backup.json', 'database.db', 'external_converters')])}"
 
 # @USER_CONFIG: Name of the Zigbee bridge device in Home Assistant, parent of all Zigbee devices
 ZIGBEE2MQTT_HA_BRIDGE_NAME ?= "IoT-Gateway (Zigbee)"
@@ -296,10 +312,55 @@ do_install:append() {
     chmod 0644 ${D}${sysconfdir}/udev/rules.d/99-zigbee.rules
 
     install -d ${D}/var/lib/zigbee2mqtt
-    install -m 0644 ${WORKDIR}/configuration.yaml ${D}/var/lib/zigbee2mqtt/
+    defaults="${ZIGBEE2MQTT_DEFAULT_DIR}"
+    conf="${defaults}/configuration.yaml"
+    if [ -f "${conf}" ]; then
+        # Own default configuration (may contain the network key): only
+        # readable by root. The serial port must stay /dev/zigbee (udev rule).
+        grep -qE '^serial:' "${conf}" || bbfatal "${conf}: no 'serial:' section, Zigbee2MQTT needs port /dev/zigbee"
+        grep -qE '^[[:space:]]+port:[[:space:]]*/dev/zigbee[[:space:]]*$' "${conf}" || \
+            bbwarn "${conf}: serial port is not /dev/zigbee, the coordinator of the gateway is /dev/zigbee"
+        grep -qE '^mqtt:' "${conf}" || bbwarn "${conf}: no 'mqtt:' section, Zigbee2MQTT uses mqtt://localhost"
+        install -m 0600 "${conf}" ${D}/var/lib/zigbee2mqtt/configuration.yaml
+        bbnote "Zigbee2MQTT default configuration from ${conf}, the image contains it"
+    else
+        install -m 0644 ${WORKDIR}/configuration.yaml ${D}/var/lib/zigbee2mqtt/
+    fi
     sed -i -e 's|@ZIGBEE2MQTT_MQTT_SERVER@|${ZIGBEE2MQTT_MQTT_SERVER}|g' \
         -e 's|@ZIGBEE2MQTT_BASE_TOPIC@|${ZIGBEE2MQTT_BASE_TOPIC}|g' \
         ${D}/var/lib/zigbee2mqtt/configuration.yaml
+
+    # Network of an existing coordinator and its devices (migration). They
+    # contain the network key: only readable by root.
+    for f in coordinator_backup.json database.db; do
+        if [ -f "${defaults}/${f}" ]; then
+            install -m 0600 "${defaults}/${f}" ${D}/var/lib/zigbee2mqtt/${f}
+            bbnote "Zigbee2MQTT ${f} from ${defaults}, the image contains it"
+        fi
+    done
+    if [ -d "${defaults}/external_converters" ]; then
+        install -d ${D}/var/lib/zigbee2mqtt/external_converters
+        for f in "${defaults}"/external_converters/*; do
+            case "${f}" in
+            *.mjs|*.js|*.cjs) install -m 0644 "${f}" ${D}/var/lib/zigbee2mqtt/external_converters/ ;;
+            *) [ -e "${f}" ] && bbwarn "${f}: not installed, external converters are *.mjs, *.js or *.cjs" ;;
+            esac
+        done
+    fi
+
+    # Syntax of configuration.yaml (placeholders filled in), database.db and
+    # coordinator_backup.json, and the backup matches the network of the
+    # configuration. With the YAML parser of Zigbee2MQTT (js-yaml) and the
+    # native Node.js of the npm class.
+    if [ -f "${conf}" ] || [ -f "${defaults}/coordinator_backup.json" ] || [ -f "${defaults}/database.db" ]; then
+        node ${WORKDIR}/zigbee2mqtt-check-defaults.js \
+            "${D}${prefix}/lib/node_modules/zigbee2mqtt/node_modules/js-yaml" \
+            ${D}/var/lib/zigbee2mqtt/configuration.yaml ${D}/var/lib/zigbee2mqtt > ${T}/zigbee2mqtt-check.log 2>&1 || \
+            bbfatal "Zigbee2MQTT default data in ${defaults}: $(cat ${T}/zigbee2mqtt-check.log)"
+        while read -r line; do
+            bbwarn "Zigbee2MQTT default data in ${defaults}: ${line#WARNING: }"
+        done < ${T}/zigbee2mqtt-check.log
+    fi
 
     # The Home Assistant name of the bridge device is hard-coded in Zigbee2MQTT
     # (no config option). Replace it, and fail loudly if an update moves it.
@@ -501,3 +562,6 @@ LICENSE:${PN}-zigbee-herdsman-converters = "MIT"
 LICENSE:${PN}-zigbee-on-host = "Unknown"
 LICENSE:${PN}-zigbee2mqtt-frontend = "Unknown"
 LICENSE:${PN}-zigbee2mqtt-windfront = "Unknown"
+
+# Common MQTT broker login (/etc/default/gateway-mqtt, mqtt-login)
+RDEPENDS:${PN} += "gateway-mqtt"

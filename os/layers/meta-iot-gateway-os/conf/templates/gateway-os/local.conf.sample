@@ -279,6 +279,13 @@ WMBUSMETERS_MQTT_SERVER = "192.168.1.10"
 THEENGS_MQTT_HOST       = "192.168.1.10"
 TELEMETRY_MQTT_HOST     = "192.168.1.10"
 
+# Broker with a login (allow_anonymous false): copy
+# os/secrets/mqtt.conf.sample to os/secrets/mqtt.conf (ignored by git) and
+# fill it in. The image then contains the login (README "MQTT login").
+# Optional own Zigbee2MQTT data (configuration, network and devices of an
+# existing coordinator, converters): os/secrets/zigbee2mqtt/ (README "Zigbee").
+#GATEWAY_SECRETS_DIR = "/secure/gateway-secrets"
+
 # The ChirpStack Gateway Bridge runs on the gateway itself.
 LORA_SERVER_ADDRESS     = "localhost"
 
@@ -287,6 +294,11 @@ LORA_SERVER_ADDRESS     = "localhost"
 #OTBR_INFRA_IFACE        = "wlan0"
 #OTBR_OMR_PREFIX         = "fdf2:83ec:1caf:1::/64"
 #OTBR_INFRA_IPV6_ADDRESS = "fd8f:e72d:8065:0:3f1e:f55:3464:19db/64"
+
+# Hosts that may use the REST API of the Thread border router (8081/tcp,
+# Home Assistant OTBR integration, returns the Thread network key). Empty =
+# every host in the LAN. IPv4/IPv6 addresses or prefixes (README "Firewall")
+#GATEWAY_FIREWALL_OTBR_REST_HOSTS = "192.168.1.10 fd00::10"
 
 # Zigbee USB stick on the CM4 IO Board (defaults: Sonoff ZBDongle-P, TI CC2531: 0451/16a8)
 #ZIGBEE2MQTT_USB_VID     = "10c4"

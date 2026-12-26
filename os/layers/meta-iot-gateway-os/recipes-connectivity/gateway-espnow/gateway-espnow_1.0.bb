@@ -92,3 +92,6 @@ FILES:${PN} += "${datadir}/espnow ${nonarch_base_libdir}/udev/rules.d"
 
 # GATEWAY_BOARD changes the udev rule
 PACKAGE_ARCH = "${MACHINE_ARCH}"
+
+# Common MQTT broker login (/etc/default/gateway-mqtt, mqtt-login)
+RDEPENDS:${PN} += "gateway-mqtt"

@@ -8,6 +8,13 @@ downloads/
 # keys/ holds public DEBUG keys and is tracked (keys/README.md). Own keys
 # for the field belong outside the repository (GATEWAY_KEYS_DIR).
 
+# secrets/ holds local secrets (MQTT login), only the README and the samples
+# are tracked (secrets/README.md)
+secrets/**
+!secrets/**/
+!secrets/README.md
+!secrets/**/*.sample
+
 # Export directory (deploy artifacts)
 export/
 

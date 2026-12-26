@@ -17,6 +17,10 @@ MemoryMax=@THEENGS_MEMORY_MAX@
 # The adapter is not powered on at boot (no BlueZ AutoEnable). '-' = don't fail
 # if it's already on or bluetoothctl reports an error, Theengs then logs the cause.
 ExecStartPre=-/usr/bin/bluetoothctl power on
+# Broker login (README "MQTT"): user / pass of the configuration on DATA,
+# also for a configuration of an older image
+EnvironmentFile=-/etc/default/gateway-mqtt
+ExecStartPre=/usr/libexec/gateway-os/mqtt-login theengs /var/lib/theengs-gateway/theengsgw.conf
 ExecStart=/usr/bin/TheengsGateway --config /var/lib/theengs-gateway/theengsgw.conf
 Restart=on-failure
 RestartSec=10s

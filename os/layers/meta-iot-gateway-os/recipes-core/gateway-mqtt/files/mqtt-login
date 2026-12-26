@@ -1,0 +1,112 @@
+#!/bin/sh
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+
+# Hands the common MQTT login (/etc/default/gateway-mqtt, README "MQTT") to
+# services that can't read it themselves. The login comes from the
+# environment: the units load the file with EnvironmentFile=, so it never
+# shows up on a command line (process list) or in the journal.
+#
+#   mqtt-login zigbee2mqtt <command...>  exec <command> with
+#                                        ZIGBEE2MQTT_CONFIG_MQTT_USER/_PASSWORD
+#   mqtt-login chirpstack <command...>   exec <command> with
+#                                        INTEGRATION__MQTT__AUTH__GENERIC__USERNAME/_PASSWORD
+#   mqtt-login mosquitto <dir>           write <dir>/mosquitto_pub and mosquitto_sub
+#                                        (options file of the mosquitto clients,
+#                                        used with XDG_CONFIG_HOME=<dir>)
+#   mqtt-login theengs <config>          set "user" and "pass" in the JSON
+#                                        configuration of Theengs Gateway
+#   mqtt-login restart                   restart all running services that
+#                                        use the broker (after a change)
+#
+# Empty GATEWAY_MQTT_USERNAME = anonymous connection.
+
+set -eu
+
+CONF=/etc/default/gateway-mqtt
+SERVICES="gateway-telemetry gateway-io espnow2mqtt gateway-power-monitor zigbee2mqtt \
+chirpstack-gateway-bridge theengs-gateway wmbusmeters"
+
+user=${GATEWAY_MQTT_USERNAME:-}
+pass=${GATEWAY_MQTT_PASSWORD:-}
+
+usage() {
+    echo "Usage: $0 zigbee2mqtt|chirpstack <command...> | mosquitto <dir> | theengs <config> | restart" >&2
+    exit 2
+}
+
+[ $# -ge 1 ] || usage
+mode=$1
+shift
+
+case "${mode}" in
+zigbee2mqtt)
+    [ $# -ge 1 ] || usage
+    if [ -n "${user}" ]; then
+        export ZIGBEE2MQTT_CONFIG_MQTT_USER="${user}"
+        export ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD="${pass}"
+    fi
+    unset GATEWAY_MQTT_USERNAME GATEWAY_MQTT_PASSWORD
+    exec "$@"
+    ;;
+chirpstack)
+    [ $# -ge 1 ] || usage
+    if [ -n "${user}" ]; then
+        export INTEGRATION__MQTT__AUTH__GENERIC__USERNAME="${user}"
+        export INTEGRATION__MQTT__AUTH__GENERIC__PASSWORD="${pass}"
+    fi
+    unset GATEWAY_MQTT_USERNAME GATEWAY_MQTT_PASSWORD
+    exec "$@"
+    ;;
+mosquitto)
+    [ $# -eq 1 ] || usage
+    dir=$1
+    umask 077
+    mkdir -p "${dir}"
+    chmod 0700 "${dir}"
+    for client in mosquitto_pub mosquitto_sub; do
+        tmp="${dir}/.${client}.tmp"
+        : > "${tmp}"
+        if [ -n "${user}" ]; then
+            # One option per line, the value is the rest of the line
+            printf -- '-u %s\n-P %s\n' "${user}" "${pass}" > "${tmp}"
+        fi
+        mv -f "${tmp}" "${dir}/${client}"
+    done
+    ;;
+theengs)
+    [ $# -eq 1 ] || usage
+    [ -f "$1" ] || exit 0
+    chmod 0600 "$1"
+    THEENGS_CONFIG="$1" GATEWAY_MQTT_USERNAME="${user}" GATEWAY_MQTT_PASSWORD="${pass}" python3 - <<'EOF'
+import json
+import os
+
+path = os.environ["THEENGS_CONFIG"]
+with open(path) as f:
+    config = json.load(f)
+user = os.environ["GATEWAY_MQTT_USERNAME"]
+password = os.environ["GATEWAY_MQTT_PASSWORD"] if user else ""
+if config.get("user") != user or config.get("pass") != password:
+    config["user"] = user
+    config["pass"] = password
+    tmp = path + ".tmp"
+    with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+        json.dump(config, f, sort_keys=True, indent=4)
+    os.replace(tmp, path)
+    print("MQTT login " + ("set" if user else "removed") + " in " + path)
+EOF
+    ;;
+restart)
+    [ -r "${CONF}" ] || { echo "${CONF} not readable (run as root)" >&2; exit 1; }
+    for service in ${SERVICES}; do
+        if systemctl -q is-active "${service}.service"; then
+            echo "Restarting ${service}"
+            systemctl restart "${service}.service" || true
+        fi
+    done
+    ;;
+*)
+    usage
+    ;;
+esac

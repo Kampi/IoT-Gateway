@@ -48,6 +48,9 @@ log = logging.getLogger("gateway-power-monitor")
 STATE_DIR = "/run/gateway-power"
 STATE_FILE = os.path.join(STATE_DIR, "state")
 TELEMETRY_CONF = "/etc/default/gateway-telemetry"
+# Options file of mosquitto_pub with the broker login (XDG_CONFIG_HOME), so
+# the password is not on the command line (process list)
+MQTT_LOGIN_DIR = os.path.join(STATE_DIR, "mqtt")
 
 
 def env_int(name, default):
@@ -104,8 +107,14 @@ def write_state(source):
 
 
 def mqtt_settings():
-    """Broker settings of gateway-telemetry (shell style KEY="value" file)."""
-    conf = {}
+    """Broker settings of gateway-telemetry (shell style KEY="value" file).
+    The login comes from /etc/default/gateway-mqtt (environment of the unit),
+    a non-empty MQTT_USERNAME in the file of gateway-telemetry overrides it."""
+    conf = {
+        "MQTT_USERNAME": os.environ.get("GATEWAY_MQTT_USERNAME", ""),
+        "MQTT_PASSWORD": os.environ.get("GATEWAY_MQTT_PASSWORD", ""),
+    }
+    login = dict(conf)
     try:
         with open(TELEMETRY_CONF) as f:
             for line in f:
@@ -116,6 +125,9 @@ def mqtt_settings():
                 conf[key.strip()] = " ".join(shlex.split(value)) if value.strip() else ""
     except OSError:
         pass
+    if not conf.get("MQTT_USERNAME"):
+        # Empty MQTT_USERNAME in the file of gateway-telemetry (older image)
+        conf.update(login)
     return conf
 
 
@@ -146,12 +158,36 @@ def publish(topic, payload, retain=False):
     ]
     if retain:
         cmd.append("-r")
+    env = None
     if conf.get("MQTT_USERNAME"):
-        cmd += ["-u", conf["MQTT_USERNAME"], "-P", conf.get("MQTT_PASSWORD", "")]
+        try:
+            write_mqtt_login(conf["MQTT_USERNAME"], conf.get("MQTT_PASSWORD", ""))
+            env = dict(os.environ, XDG_CONFIG_HOME=MQTT_LOGIN_DIR)
+        except OSError as exc:
+            log.warning("Could not write the MQTT login for mosquitto_pub: %s", exc)
+            return
     try:
-        subprocess.run(cmd, timeout=3, capture_output=True)
+        subprocess.run(cmd, timeout=3, capture_output=True, env=env)
     except (OSError, subprocess.TimeoutExpired) as exc:
         log.warning("Could not publish to %s: %s", topic, exc)
+
+
+def write_mqtt_login(user, password):
+    """Options file of mosquitto_pub (one option per line, the value is the
+    rest of the line), only readable by root."""
+    os.makedirs(MQTT_LOGIN_DIR, mode=0o700, exist_ok=True)
+    path = os.path.join(MQTT_LOGIN_DIR, "mosquitto_pub")
+    content = f"-u {user}\n-P {password}\n"
+    try:
+        with open(path) as f:
+            if f.read() == content:
+                return
+    except OSError:
+        pass
+    tmp = path + ".tmp"
+    with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+        f.write(content)
+    os.replace(tmp, path)
 
 
 def send_event(event_type, **extra):

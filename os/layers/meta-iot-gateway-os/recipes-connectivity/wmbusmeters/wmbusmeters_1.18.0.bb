@@ -82,3 +82,6 @@ FILES:${PN} += " \
     ${sysconfdir}/udev/rules.d/99-wmbus.rules \
     ${sysconfdir}/logrotate.d/wmbusmeters \
 "
+
+# Common MQTT broker login (/etc/default/gateway-mqtt, mqtt-login)
+RDEPENDS:${PN} += "gateway-mqtt"

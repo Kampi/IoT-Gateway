@@ -3,11 +3,15 @@
 # Copyright (c) 2026 Daniel Kampert
 
 # Firewall of the IoT Gateway (README "Firewall"). Loaded by
-# gateway-firewall.service before the network comes up.
+# gateway-firewall.service (/usr/libexec/gateway-os/gateway-firewall) before
+# the network comes up. Load it with that script, not with "nft -f" alone: the
+# script adds the hosts of GATEWAY_FIREWALL_OTBR_REST_HOSTS
+# (/etc/default/gateway-firewall) to the sets otbr_rest_v4 / otbr_rest_v6.
 #
 # Incoming: everything is dropped except
 #   - all interfaces but uap0: SSH, mDNS, OpenThread border router
-#     (REST API, Border Agent, TREL), DHCP/DHCPv6 client, ICMP
+#     (Border Agent, TREL; REST API only from the hosts of
+#     GATEWAY_FIREWALL_OTBR_REST_HOSTS), DHCP/DHCPv6 client, ICMP
 #   - uap0 (open captive portal access point): DHCP, DNS, HTTP of the
 #     portal, ICMP - no SSH
 #   - wpan0 (Thread network): everything (SRP, DNS, ... of otbr-agent)
@@ -32,6 +36,22 @@ table inet gateway_firewall {
     set extra_udp {
         type inet_service
         @EXTRA_UDP_ELEMENTS@
+    }
+
+    # Hosts that may use the REST API of the OpenThread border router
+    # (8081/tcp, no login, returns the network key of the Thread network),
+    # filled by gateway-firewall from GATEWAY_FIREWALL_OTBR_REST_HOSTS.
+    # Empty setting = 0.0.0.0/0 and ::/0 (every host, as before).
+    set otbr_rest_v4 {
+        type ipv4_addr
+        flags interval
+        auto-merge
+    }
+
+    set otbr_rest_v6 {
+        type ipv6_addr
+        flags interval
+        auto-merge
     }
 
     chain input {
@@ -71,11 +91,14 @@ table inet gateway_firewall {
         udp sport 67 udp dport 68 accept
         ip6 saddr fe80::/10 udp sport 547 udp dport 546 accept
 
-        # OpenThread border router: REST API (Home Assistant OTBR integration),
-        # Border Agent (MeshCoP commissioning, DTLS) and TREL (Thread over the
-        # infrastructure link to other border routers); fixed ports from
-        # OTBR_BORDER_AGENT_PORT / OTBR_TREL_PORT (ot-br-posix_%.bbappend)
-        tcp dport 8081 accept
+        # OpenThread border router: REST API (Home Assistant OTBR integration,
+        # only the hosts of the sets otbr_rest_v4 / otbr_rest_v6; lo is always
+        # allowed, see chain input), Border Agent (MeshCoP commissioning, DTLS)
+        # and TREL (Thread over the infrastructure link to other border
+        # routers); fixed ports from OTBR_BORDER_AGENT_PORT / OTBR_TREL_PORT
+        # (ot-br-posix_%.bbappend)
+        ip saddr @otbr_rest_v4 tcp dport 8081 accept
+        ip6 saddr @otbr_rest_v6 tcp dport 8081 accept
         udp dport { @OTBR_BORDER_AGENT_PORT@, @OTBR_TREL_PORT@ } accept
 
         tcp dport @extra_tcp accept

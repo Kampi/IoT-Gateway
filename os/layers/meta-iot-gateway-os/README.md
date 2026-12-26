@@ -151,12 +151,15 @@ THEENGS_MQTT_HOST       = "192.168.1.10"
 TELEMETRY_MQTT_HOST     = "192.168.1.10"
 ```
 
+A broker with a login: `os/secrets/mqtt.conf` (see [MQTT login](#mqtt-login)).
+
 <!-- USER_CONFIG_START -->
 
 | Variable | Default | Description | Recipe |
 | --- | --- | --- | --- |
 | `GATEWAY_BOARD` | `mainboard` | Target hardware: "mainboard" (IoT-Gateway PCB rev 2.0.0 with the CM4, see gateway/) or "cm4io" (CM4 on the Raspberry Pi CM4 IO Board as dev setup, nRF5340-DK as Thread RCP on UART2) | `gateway-os.conf` |
 | `GATEWAY_KEYS_DIR` | `${TOPDIR}/../keys` | Folder with the signing keys (rauc/, nrf5340/), default: public debug keys in os/keys | `gateway-os.conf` |
+| `GATEWAY_SECRETS_DIR` | `${TOPDIR}/../secrets` | Folder with the local secrets (mqtt.conf), ignored by git except the README and the samples | `gateway-os.conf` |
 | `GATEWAY_ROOTFS_SLOT_SIZE` | `2048` | Size of each of the two rootfs slots in MiB (A/B updates with RAUC) | `gateway-os.conf` |
 | `OTBR_BORDER_AGENT_PORT` | `31191` | UDP port of the Thread Border Agent (MeshCoP commissioning), opened by gateway-firewall | `gateway-os.conf` |
 | `OTBR_TREL_PORT` | `31192` | UDP port of TREL (Thread over the infrastructure link), opened by gateway-firewall | `gateway-os.conf` |
@@ -172,6 +175,7 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `ESPNOW_DEVICE_NAME` | `IoT-Gateway (ESP-NOW)` | Name of the ESP-NOW bridge device in Home Assistant, parent of all ESP-NOW senders | `gateway-espnow_1.0.bb` |
 | `GATEWAY_FIREWALL_TCP_PORTS` | `` | Additional TCP ports open on all interfaces but uap0, space separated (e.g. 8080 for the Zigbee2MQTT frontend) | `gateway-firewall_1.0.bb` |
 | `GATEWAY_FIREWALL_UDP_PORTS` | `` | Additional UDP ports open on all interfaces but uap0, space separated | `gateway-firewall_1.0.bb` |
+| `GATEWAY_FIREWALL_OTBR_REST_HOSTS` | `` | Hosts that may use the REST API of the Thread border router (8081/tcp), IPv4/IPv6 addresses or prefixes, space separated (e.g. "192.168.1.10 fd00::10"). Empty = every host in the LAN. On the gateway: /etc/default/gateway-firewall | `gateway-firewall_1.0.bb` |
 | `LORA_SERVER_ADDRESS` | `localhost` | Address of the ChirpStack Gateway Bridge (Semtech UDP server) | `lora-packet-forwarder_2.1.0.bb` |
 | `LORA_USB_PATH` | `${GATEWAY_USB_HUB}.3` | USB port (sysfs name) of the RAK5146 for /dev/lora (empty = any port, CM4 IO Board) | `lora-packet-forwarder_2.1.0.bb` |
 | `NRF5340_FW_SRC` | `${TOPDIR}/../../firmware/nRF5340` | nRF5340 firmware sources (west manifest app/west.yml, configs, overlays) | `nrf5340-rcp-firmware_2.7.0.bb` |
@@ -189,6 +193,7 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `WMBUSMETERS_DEVICE` | `/dev/wmbus:iu891a:t1` | wM-Bus receiver for wmbusmeters (device:type:link modes, e.g. /dev/wmbus:iu891a:t1) | `wmbusmeters_1.18.0.bb` |
 | `ZIGBEE2MQTT_MQTT_SERVER` | `mqtt://localhost` | MQTT broker URL for Zigbee2MQTT (e.g. mqtt://192.168.1.10) | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_BASE_TOPIC` | `@GATEWAY_ID@/zigbee` | MQTT base topic of Zigbee2MQTT, unique per broker. @GATEWAY_ID@ = gateway ID from the CM4 serial number (gateway-id) | `zigbee2mqtt_2.12.0.bb` |
+| `ZIGBEE2MQTT_DEFAULT_DIR` | `${GATEWAY_SECRETS_DIR}/zigbee2mqtt` | Optional default data of Zigbee2MQTT: configuration.yaml (@ZIGBEE2MQTT_MQTT_SERVER@ / @ZIGBEE2MQTT_BASE_TOPIC@ / @GATEWAY_ID@ are replaced), coordinator_backup.json, database.db, external_converters/ (see os/secrets/README.md). Missing = defaults of the layer | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_HA_BRIDGE_NAME` | `IoT-Gateway (Zigbee)` | Name of the Zigbee bridge device in Home Assistant, parent of all Zigbee devices | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_CHANNEL` | `25` | Zigbee channel (11-26) of a new network, written once into configuration.yaml (advanced: channel:). An existing network keeps its channel. Empty = Zigbee2MQTT default (11) | `zigbee2mqtt_2.12.0.bb` |
 | `ZIGBEE2MQTT_MEMORY_HIGH` | `384M` | systemd MemoryHigh= of Zigbee2MQTT (memory is reclaimed above it) | `zigbee2mqtt_2.12.0.bb` |
@@ -206,6 +211,7 @@ TELEMETRY_MQTT_HOST     = "192.168.1.10"
 | `GATEWAY_IO_MQTT_HOST` | `` | MQTT broker host for the GPIO bridge (empty = same as gateway-telemetry, TELEMETRY_MQTT_HOST) | `gateway-io_1.0.bb` |
 | `GATEWAY_IO_DEVICE_NAME` | `IoT-Gateway (I/O)` | Name of the I/O device in Home Assistant (GPIO header) | `gateway-io_1.0.bb` |
 | `GATEWAY_IO_GPIO_CONFIG` | `gpio-num0=binary_sensor gpio-num1=binary_sensor gpio-num2=binary_sensor gpio-num3=binary_sensor gpio-num4=binary_sensor gpio-num5=binary_sensor gpio-num6=binary_sensor gpio-num7=binary_sensor` | GPIO header lines as Home Assistant entities, "<line>=switch|binary_sensor|off[,inverted][,on]" space separated (empty = none) | `gateway-io_1.0.bb` |
+| `GATEWAY_MQTT_LOGIN_FILE` | `${GATEWAY_SECRETS_DIR}/mqtt.conf` | MQTT broker login of all services (GATEWAY_MQTT_USERNAME / GATEWAY_MQTT_PASSWORD, see os/secrets/mqtt.conf.sample). Missing file = anonymous connection | `gateway-mqtt_1.0.bb` |
 | `POWER_BATTERY_LEVEL` | `1` | Level of powermux-status (GPIO7) on battery (TPS2121 ST: 1 = battery, 0 = mains) | `gateway-power-monitor_1.0.bb` |
 | `POWER_SHUTDOWN_PERCENT` | `10` | Clean shutdown when the gateway runs on battery and the battery is at or below this charge in % | `gateway-power-monitor_1.0.bb` |
 | `POWER_SHUTDOWN_DELAY` | `5` | Ride-through time for mains dropouts: clean shutdown after this many seconds on battery (0 = only at POWER_SHUTDOWN_PERCENT) | `gateway-power-monitor_1.0.bb` |
@@ -541,6 +547,13 @@ them per board: see [Board variants](#board-variants).
   `zigbee2mqtt` starts ([Module reset](#module-reset))
 - **Service:** `zigbee2mqtt`, data in `/var/lib/zigbee2mqtt/`. On the CM4 IO
   Board started when the USB stick is plugged in
+- **Default data:** `recipes-connectivity/zigbee2mqtt/files/configuration.yaml`,
+  or your own in `os/secrets/zigbee2mqtt/` (ignored by git,
+  `ZIGBEE2MQTT_DEFAULT_DIR`): `configuration.yaml` (template
+  `configuration.yaml.sample`), `coordinator_backup.json` and `database.db`
+  to move an existing network with its devices, `external_converters/` (e.g.
+  BeeLight). Only a new gateway gets them: existing data on DATA stay
+  ([os/secrets/README.md](../../secrets/README.md))
 - **Discovery watchdog** (`gateway-telemetry`, #42): Zigbee2MQTT publishes its
   Home Assistant discovery configs only when it starts, not when it reconnects.
   A broker without persistence loses them at a restart, Home Assistant loses
@@ -741,6 +754,47 @@ set up yet) it keeps retrying the broker (5 to 60 s) instead of exiting:
 | Mains Power, Power Event | power source and events of `gateway-power-monitor` (mainboard) |
 | GatewayOS (update) | installed / latest version, install button (`GATEWAY_UPDATE_SERVER`, see Updates) |
 
+#### MQTT login
+
+A broker that requires a login (Mosquitto `allow_anonymous false`) needs it
+in one place for all services: `/etc/default/gateway-mqtt` (package
+`gateway-mqtt`, only readable by root):
+
+```sh
+GATEWAY_MQTT_USERNAME="gateway"
+GATEWAY_MQTT_PASSWORD="secret"
+```
+
+Empty `GATEWAY_MQTT_USERNAME` (default) = anonymous connection as before.
+Values in double quotes, without `"`, `\`, `$` and `` ` ``.
+
+- **Build:** `cp os/secrets/mqtt.conf.sample os/secrets/mqtt.conf` and fill
+  it in. Git ignores everything in `os/secrets/` except the README and the
+  samples ([os/secrets/README.md](../../secrets/README.md),
+  `GATEWAY_SECRETS_DIR`, `GATEWAY_MQTT_LOGIN_FILE`). The build checks the
+  file and installs it as `/etc/default/gateway-mqtt`. **The image and every
+  bundle built with it then contain the login:** don't publish them. Without
+  the file the image has no login.
+- **On the gateway:** edit `/etc/default/gateway-mqtt`, then
+  `/usr/libexec/gateway-os/mqtt-login restart` (restarts all running services
+  that use the broker). The file is on the `/etc` overlay: it survives OTA
+  updates, and a changed file stays even if a new image brings another one.
+  It is part of the [backup](#backup) when it was changed on the gateway.
+
+| Service | How it gets the login |
+| --- | --- |
+| `gateway-telemetry`, `gateway-io`, `espnow2mqtt`, `gateway-power-monitor` | environment (`EnvironmentFile=`). A non-empty `MQTT_USERNAME` / `MQTT_PASSWORD` in `/etc/default/gateway-telemetry` (`IO_MQTT_*` in `/etc/default/gateway-io`) still overrides it |
+| `zigbee2mqtt` | `ZIGBEE2MQTT_CONFIG_MQTT_USER` / `_PASSWORD` (`mqtt-login zigbee2mqtt`). Zigbee2MQTT writes them into `configuration.yaml` the next time it saves its settings: after removing the login, delete `user` / `password` under `mqtt:` there too |
+| `chirpstack-gateway-bridge` | `INTEGRATION__MQTT__AUTH__GENERIC__USERNAME` / `_PASSWORD` (`mqtt-login chirpstack`) |
+| `theengs-gateway` | `user` / `pass` in `/var/lib/theengs-gateway/theengsgw.conf` (mode 0600), set before every start, also in a configuration of an older image (`mqtt-login theengs`) |
+| `wmbusmeters`, `gateway-power-monitor` (`mosquitto_pub`) | options file `mosquitto_pub` in a private directory (`XDG_CONFIG_HOME`, `/run/wmbusmeters/mqtt`, `/run/gateway-power/mqtt`), not on the command line |
+
+The password is never on a command line (process list) or in the journal.
+A wrong password: the services log the refused connection (wmbusmeters in
+`/var/log/wmbusmeters/`) and keep retrying or are restarted by systemd; after
+the correction and `mqtt-login restart` they connect again. TLS (8883) is
+not supported yet.
+
 
 ### GPIO header
 
@@ -886,7 +940,7 @@ are not touched.
 
 | Direction / interface | Allowed |
 | --- | --- |
-| incoming, all interfaces but `uap0` | SSH (22/tcp), mDNS (5353/udp), OTBR REST API (8081/tcp, Home Assistant OTBR integration), Thread Border Agent (`OTBR_BORDER_AGENT_PORT`, 31191/udp), TREL (`OTBR_TREL_PORT`, 31192/udp), DHCP/DHCPv6 client, ICMP/ICMPv6, `GATEWAY_FIREWALL_TCP_PORTS` / `_UDP_PORTS` |
+| incoming, all interfaces but `uap0` | SSH (22/tcp), mDNS (5353/udp), OTBR REST API (8081/tcp, Home Assistant OTBR integration, only from `GATEWAY_FIREWALL_OTBR_REST_HOSTS`), Thread Border Agent (`OTBR_BORDER_AGENT_PORT`, 31191/udp), TREL (`OTBR_TREL_PORT`, 31192/udp), DHCP/DHCPv6 client, ICMP/ICMPv6, `GATEWAY_FIREWALL_TCP_PORTS` / `_UDP_PORTS` |
 | incoming, `uap0` (open captive portal AP) | DHCP, DNS and HTTP of the portal, ICMP. **No SSH** |
 | incoming, `wpan0` (Thread) | everything (SRP, DNS, ... of `otbr-agent`) |
 | answers to connections of the gateway | everything (MQTT, NTP, updates, backup, ...) |
@@ -898,10 +952,37 @@ and `OTBR_TREL_PORT` (`gateway-os.conf`) fix them in `ot-br-posix` (build
 flags, TREL with patch `0002-trel-bind-configured-udp-port-in-network-byte-order.patch`)
 and open them in the firewall. Both are below the ephemeral port range.
 
+**REST API of the border router (8081/tcp):** `otbr-agent` has no login
+there, and `GET /node/dataset/active` returns the active dataset with the
+network key of the Thread network: every host that reaches the port can join
+the Thread network (Matter traffic has its own encryption). The Home
+Assistant OTBR integration needs the port, so it is open only for the hosts
+of `GATEWAY_FIREWALL_OTBR_REST_HOSTS` (`local.conf`, on the gateway
+`/etc/default/gateway-firewall`): IPv4 and IPv6 addresses or prefixes, space
+separated, e.g. `"192.168.1.10 fd00::10"`. Home Assistant may reach the
+gateway through IPv6 (also link-local `fe80::`): add those addresses too.
+The build checks the values; on the gateway entries that are no address are
+skipped. `/usr/libexec/gateway-os/gateway-firewall` loads the rules and puts
+the hosts in the sets `otbr_rest_v4` / `otbr_rest_v6`; if nft rejects them,
+the rules are loaded without them (API only through `lo`) and the unit fails.
+Scripts on the gateway use the API through `lo`, which is always allowed.
+
+**Empty setting (default): the port is open for every host**, as before, and
+the firewall logs a warning. Decided so that an OTA update doesn't break the
+Home Assistant integration of existing gateways; set the hosts for every
+gateway in the field. Changes on the gateway survive OTA updates (`/etc`
+overlay):
+
+```bash
+echo 'GATEWAY_FIREWALL_OTBR_REST_HOSTS="192.168.1.10 fd00::10"' > /etc/default/gateway-firewall
+systemctl reload gateway-firewall
+nft list set inet gateway_firewall otbr_rest_v4
+```
+
 The Zigbee2MQTT frontend (8080/tcp) is closed by default:
 `GATEWAY_FIREWALL_TCP_PORTS = "8080"`. On the gateway: edit
 `/etc/nftables/gateway-firewall.nft` and run `systemctl reload
-gateway-firewall`; check with `nft list table inet gateway_firewall`. Turn
+gateway-firewall` (not `nft -f`, it would leave the REST API sets empty); check with `nft list table inet gateway_firewall`. Turn
 it off for a test: `systemctl stop gateway-firewall`.
 
 ---
@@ -1060,7 +1141,10 @@ or PID 1 hang for 15 s, the SoC resets. Check:
 (`/data/overlay-<dir>/upper`): Wi-Fi and network settings, SSH host keys,
 `machine-id` (identifies the gateway in Home Assistant), hostname,
 Zigbee2MQTT (coordinator DB and network backup), Thread dataset and the
-backup key. Not included: the journal archive. The archive
+backup key. Also the MQTT login (`/etc/default/gateway-mqtt`, if changed on
+the gateway; Zigbee2MQTT and Theengs Gateway keep a copy in their
+configuration on `/var/lib`): keep the archives on a host only you can
+read. Not included: the journal archive. The archive
 `<GATEWAY_ID>-<timestamp>.tar.gz` (e.g. `iot-gateway-a1b2c3d4-20261114-000030.tar.gz`,
 GNU tar with xattrs, a few MB) is pushed via `rsync`/ssh to
 `GATEWAY_BACKUP_REMOTE` (`local.conf`, on the gateway

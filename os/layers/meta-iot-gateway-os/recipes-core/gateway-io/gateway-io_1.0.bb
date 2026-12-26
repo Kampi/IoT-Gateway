@@ -62,3 +62,6 @@ FILES:${PN} = " \
     ${sysconfdir}/default/gateway-io \
     ${systemd_system_unitdir}/gateway-io.service \
 "
+
+# Common MQTT broker login (/etc/default/gateway-mqtt, mqtt-login)
+RDEPENDS:${PN} += "gateway-mqtt"

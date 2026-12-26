@@ -12,8 +12,10 @@ Conflicts=shutdown.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/sbin/nft -f /etc/nftables/gateway-firewall.nft
-ExecReload=/usr/sbin/nft -f /etc/nftables/gateway-firewall.nft
+# GATEWAY_FIREWALL_OTBR_REST_HOSTS (README "Firewall")
+EnvironmentFile=-/etc/default/gateway-firewall
+ExecStart=/usr/libexec/gateway-os/gateway-firewall
+ExecReload=/usr/libexec/gateway-os/gateway-firewall
 ExecStop=/usr/sbin/nft delete table inet gateway_firewall
 
 [Install]

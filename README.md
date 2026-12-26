@@ -67,14 +67,16 @@ information about the project.
 | ---- | ------- |
 | `.github` | GitHub Actions workflows and agent skills |
 | `3d-print` | Bambu Studio project of the enclosure |
-| `cad` | STEP model of the board for the enclosure design |
-| `docs` | Block diagram, calculations and device picture |
+| `cad` | [Fusion project and STEP models](cad/README.md) of the enclosure |
+| `docs` | Block diagram, calculations and pictures of the device and the PCB, content of the [website](https://kampi.github.io/IoT-Gateway/) (`pages.json`) |
 | `firmware` | Firmware of the radio coprocessors and test devices |
 | `gateway` | KiCad project of the PCB and its changelog |
 | `os` | GatewayOS (Yocto layers and build system) |
-| `scripts` | Helper scripts for CI/CD |
+| `scripts` | Helper scripts for CI/CD, setup of the flashing station, Home Assistant and Node-RED examples |
 
 ## Hardware
+
+![Top view of the IoT-Gateway PCB](docs/PCB.png)
 
 ### Antennas
 
