@@ -1,21 +1,19 @@
 <p align="center" width="100%">
-  <img alt="Logo" width="33%" src="Images/Logos/Logo.png">
+  <img alt="Logo" width="33%" src="Logos/Logo.png">
 </p>
 
-<h1 align="center">Template</h1>
+<h1 align="center">IoT-Gateway</h1>
 
 <p align="center" width="100%">
-  <a href="${GIT_URL}/actions/workflows/hw-pcb.yaml">
-    <img alt="CI Badge" src="${GIT_URL}/actions/workflows/hw-pcb.yaml/badge.svg">
+  <a href="https://github.com/Kampi/IoT-Gateway/actions/workflows/hw-pcb.yaml">
+    <img alt="CI Badge" src="https://github.com/Kampi/IoT-Gateway/actions/workflows/hw-pcb.yaml/badge.svg">
   </a>
 </p>
 
 ***
 
 <p align="center">
-  <img alt="3D Top Angled" src="Images/Template-angled_top.png" width="45%">
-&nbsp; &nbsp; &nbsp; &nbsp;
-  <img alt="3D Bottom Angled" src="Images/Template-angled_bottom.png" width="45%">
+  <img alt="Top view of the PCB" src="../docs/PCB.png" width="60%">
 </p>
 
 ***
@@ -24,7 +22,7 @@
 
 | Parameter | Value |
 | --- | --- |
-| Dimensions | 32.0 × 24.0 mm |
+| Dimensions | 204.0 × 150.0 mm |
 
 ***
 

@@ -1,0 +1,148 @@
+# =============================================================================
+# Workflow: Documentation
+# =============================================================================
+#
+# Trigger:
+#   - workflow_dispatch: Manual trigger via GitHub UI
+#   - push to branches 'main' or 'master' and pull_request (only when the
+#     documentation, the script or this file change)
+#
+# Function:
+#   Builds the website with the hardware outputs of the latest release and the
+#   software documentation (scripts/python/build-pages.py, configured in
+#   docs/pages.json):
+#     - build: Creates the website and uploads it as workflow artifact.
+#     - deploy: Publishes the website on GitHub Pages. Only runs on the main
+#       branch. A commit with a release tag is skipped, because the workflow
+#       'Hardware / PCB Data' publishes it with the new hardware outputs.
+#
+# Variables:
+#   kicad_board         - Name of the KiCad PCB file, the release contains the
+#                         hardware outputs as '<kicad_board>.zip'
+#
+# Secrets:
+#   GITHUB_TOKEN        - Automatically provided by GitHub Actions
+# =============================================================================
+
+name: Documentation
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths: &paths
+      - '**/*.md'
+      - 'docs/**'
+      - 'scripts/python/build-pages.py'
+      - '.github/workflows/documentation.yaml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+env:
+  kicad_board: Gateway
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      release_tag: ${{ steps.release.outputs.tag }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Check for a release tag
+        id: release
+        shell: bash
+        run: |
+          tag="$(git tag --points-at HEAD | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | head -1 || true)"
+          echo "tag=${tag}" >> "${GITHUB_OUTPUT}"
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          # The Ubuntu package ruby-asciidoctor-pdf does not provide the command asciidoctor-pdf
+          sudo gem install --no-document asciidoctor asciidoctor-pdf 'rouge:~> 4.0'
+          pip3 install --break-system-packages markdown-it-py mdit-py-plugins
+
+      - name: Build the website
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          args=()
+          if gh release view --json tagName --jq .tagName; then
+            gh release download --pattern "${{ env.kicad_board }}.zip" --dir release
+            unzip -q "release/${{ env.kicad_board }}.zip" -d release
+            args+=(--hardware "$(dirname release/*/index.html)")
+          else
+            echo "::notice::No release available, the website only contains the software documentation"
+          fi
+          python3 scripts/python/build-pages.py --output site "${args[@]}"
+
+      - name: Upload website
+        uses: actions/upload-artifact@v7
+        with:
+          name: Website
+          path: site
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master') &&
+      needs.build.outputs.release_tag == ''
+    needs: build
+    runs-on: ubuntu-latest
+
+    # Same group as the deployment of a release in 'Hardware / PCB Data'
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment_retry.outputs.page_url || steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Download website
+        uses: actions/download-artifact@v8
+        with:
+          name: Website
+          path: site
+
+      - name: Upload pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+      # GitHub can list a new artifact with a delay ('No artifacts named "github-pages" were found').
+      # A failed deployment is repeated once, only the second failure fails the job.
+      - name: Deploy to GitHub Pages
+        id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+
+      - name: Wait before the second attempt
+        if: steps.deployment.outcome == 'failure'
+        shell: bash
+        run: |
+          echo "::warning title=Pages deployment failed::The deployment is repeated in 60 seconds"
+          sleep 60
+
+      - name: Deploy to GitHub Pages (second attempt)
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5

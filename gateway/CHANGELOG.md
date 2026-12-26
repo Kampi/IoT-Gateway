@@ -2,6 +2,27 @@
 
 ## [Unreleased]
 
+**Added:**
+
+- Add the dimensions of the PCB (204 mm x 150 mm) to the layout on User.6 (#45)
+- Add the 3D print project of the enclosure and the STEP models of its four parts: bottom, lid, front panel and rear panel (#45)
+
+**Changed:**
+
+- Change the solder mask to green and the silkscreen to white (#45)
+- Set the origin of the STEP file to the center of the board (#45)
+
+**Fixed:**
+
+- Replace the headers X1401 (I2C) and X1403 (RS485) with the Phoenix Contact MSTBA 2,5/4-G-5,08 (1757268) without screw flange (#45)
+- Move the via of the D1501 cathode net and refill the zones (#45)
+- Add the missing Mouser number of the crystal Y1401 (#45)
+
+**Removed:**
+
+- Remove the unused simulation fields Sim.Pins and Sim.Type from the symbols (#45)
+- Remove the single page PDFs from the generated outputs (#45)
+
 ## [2.0.0] - 2026-12-22
 
 **Added:**
