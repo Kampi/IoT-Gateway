@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-28
+
 **Added:**
 
 - Add the USB-A port X1701 on port 2 of the hub IC1701: 0.5 A power switch with ESD protection IC1702 (TPD3S014), switched by PRTPWR2 of the hub, C1713 (150 uF) on VBUS, R1706 and R1707 (0R) in the data lines (#41)
@@ -135,5 +137,6 @@
 
 - Initial release
 
-[unreleased]: https://github.com/Kampi/IoT-Gateway/compare/b36e82bef816c275af5a05d7221b4feb519f9760...HEAD
+[unreleased]: https://github.com/Kampi/IoT-Gateway/compare/2.0.0...HEAD
+[2.0.0]: https://github.com/Kampi/IoT-Gateway/compare/b36e82bef816c275af5a05d7221b4feb519f9760...2.0.0
 [1.0.0]: https://github.com/Kampi/IoT-Gateway/compare/2c87805c7de60d0e1c24a89913d6d8fa62eba933...b36e82bef816c275af5a05d7221b4feb519f9760
