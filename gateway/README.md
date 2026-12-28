@@ -13,7 +13,7 @@
 ***
 
 <p align="center">
-  <img alt="Top view of the PCB" src="../docs/PCB.png" width="60%">
+  <img alt="Top view of the PCB" src="../docs/images/PCB.png" width="60%">
 </p>
 
 ***

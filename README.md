@@ -8,7 +8,7 @@
 [![PCB](https://github.com/Kampi/IoT-Gateway/actions/workflows/hw-pcb.yaml/badge.svg)](https://github.com/Kampi/IoT-Gateway/actions/workflows/hw-pcb.yaml)
 [![Documentation](https://img.shields.io/badge/Documentation-HTML-007ec6?longCache=true&style=flat&logo=asciidoctor&colorA=555555)](https://Kampi.github.io/IoT-Gateway/)
 
-![IoT-Gateway in its 3D-printed enclosure](docs/Device.png)
+![IoT-Gateway in its 3D-printed enclosure](docs/images/Device.png)
 
 </div>
 
@@ -68,7 +68,7 @@ information about the project.
 | `.github` | GitHub Actions workflows and agent skills |
 | `3d-print` | Bambu Studio project of the enclosure |
 | `cad` | [Fusion project and STEP models](cad/README.md) of the enclosure |
-| `docs` | Block diagram, calculations and pictures of the device and the PCB, content of the [website](https://kampi.github.io/IoT-Gateway/) (`pages.json`), [wiki](https://github.com/Kampi/IoT-Gateway/wiki) as git submodule (`wiki`) |
+| `docs` | Block diagram, calculations and [pictures](docs/images) of the device and the PCB, content of the [website](https://kampi.github.io/IoT-Gateway/) (`pages.json`), [wiki](https://github.com/Kampi/IoT-Gateway/wiki) as git submodule (`wiki`) |
 | `firmware` | Firmware of the radio coprocessors and test devices |
 | `gateway` | KiCad project of the PCB and its changelog |
 | `os` | GatewayOS (Yocto layers and build system) |
@@ -76,7 +76,7 @@ information about the project.
 
 ## Hardware
 
-![Top view of the IoT-Gateway PCB](docs/PCB.png)
+![Top view of the IoT-Gateway PCB](docs/images/PCB.png)
 
 ### Antennas
 

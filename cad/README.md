@@ -4,7 +4,7 @@
 
 **[Open the enclosure in the Fusion web viewer](https://a360.co/4guYCCz)**
 
-<img alt="Exploded view of the enclosure with the board" src="../docs/Housing.png" width="500">
+<img alt="Exploded view of the enclosure with the board" src="../docs/images/Housing.png" width="500">
 
 | File | Content |
 | ---- | ------- |
