@@ -2,245 +2,31 @@
 <export version="E">
   <design>
     <source>/__w/IoT-Gateway/IoT-Gateway/gateway/Gateway.kicad_sch</source>
-    <date>2026-12-24T09:53:05</date>
+    <date>2026-12-28T18:41:13</date>
     <tool>Eeschema 10.0.5-unknown-202607221313~667fa36054~ubuntu25.10.1</tool>
     <textvar name="ASSEMBLY_NOTES"/>
     <textvar name="BOARD_NAME">Gateway</textvar>
     <textvar name="COMPANY">Kampis-Elektroecke</textvar>
     <textvar name="DESIGNER">Daniel Kampert</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">74016e4</textvar>
-    <textvar name="GIT_HASH_SCH">11b63ec</textvar>
+    <textvar name="GIT_HASH_PCB">01c7369</textvar>
+    <textvar name="GIT_HASH_SCH">992c98d</textvar>
     <textvar name="GIT_URL">https://github.com/Kampi/IoT-Gateway</textvar>
-    <textvar name="PCB_VARIANT">PRELIMINARY</textvar>
+    <textvar name="PCB_VARIANT">CHECKED</textvar>
     <textvar name="PROJECT_NAME">IoT-Gateway</textvar>
     <textvar name="RELEASE_BODY_..."> </textvar>
     <textvar name="RELEASE_BODY_1.0.0">**Added:**
 
 - Initial release</textvar>
-    <textvar name="RELEASE_BODY_2.0.0">**Added:**
-
-- Add the USB-A port X1701 on port 2 of the hub IC1701: 0.5 A power switch with ESD protection IC1702 (TPD3S014), switched by PRTPWR2 of the hub, C1713 (150 uF) on VBUS, R1706 and R1707 (0R) in the data lines (#41)
-
-- Add the UART header X1801 (not assembled) for the ESP32-C3 M1801 (#41)
-
-- Add LED drivers Q1001, Q1101, Q1201, Q1301 and Q1801 (BSS138) for the status LEDs of the radio modules and the ESP32-C3: the LEDs no longer load the reset and enable lines (#41)
-
-- Add the inverter Q701 (BSS138) for PowerMux-Status, the ST output of IC703 is 5 V (#41)
-
-- Add the USB 2.0 hub IC1701 (USB2514BT, 4 ports) on USB_2 of the SoM on the new USB sheet: RS485 on port 1, USB-A port on port 2, LoRa on port 3, ESP32-C3 on port 4, only port 1 non-removable, battery charging disabled (#9)
-
-- Add an RS485 port X1405 with the USB-UART IC1406 (FT230XQ) on port 1 of the hub, the transceiver IC1407 (THVD1400D), the TVS diode D1402 (SM712) and a switchable 120 Ohm termination (JP1402) (#9)
-
-- Add the ESP32-C3 module M1801 (ESP32-C3-WROOM-02U-N4) as ESP-NOW bridge on port 4 of the hub, ESP-Enable on P2 of the GPIO expander IC902 (#9)
-
-- Add the surge protection IC601 (TVS1800DRVR) on the DC input: hot plugging a 12 V adapter causes spikes above 30 V, the absolute maximum of the TPS2121 IC602 is 24 V (#41)
-
-- Add the reverse polarity protection Q601 (P-channel MOSFET DMP4015SK3Q-13) with the gate resistor R612 (10k) between the DC jack X601 and IC601: with a reversed adapter the TVS diode IC601 shorted the input (#41)
-
-- Add the global 3.3 V buck converter IC704 (SY21113IADC, 3 A, synchronous) on the Power sheet for the radio modules and the USB hub: inductor L703 (4.7 uH, SRP5030T-4R7M like L701), feedback divider R721/R722 (100k/22k1) with the feedforward capacitor C726 (100 pF) for 3.31 V (#41)
-
-- Add the second PoE bridge rectifier D1605 to D1608 for the second pair set and the TVS diode D1609 (SMAJ58A) on the input of the PoE module M1601, bridge rectifiers with 100 V diodes B2100A-13-F instead of SS36 (#41)
-
-**Changed:**
-
-- Renumber the references of the schematic and the layout, the entries of #41 use the new references (#41)
-
-- Replace the obsolete I/O expander IC1404 PCF8574ATS with PCF8574APWR, same pinout and I2C address, footprint TSSOP-20 (#41)
-
-- Replace expensive passive parts, LEDs and D1401 with standard types of the same value and package to reduce the assembly costs: 10 uF CL21A106KAYNNNE (X5R instead of X6S), 22 uF CL21A226MAYNNNE, 2.2 uF CL21B225KAFNNNE, 470 nF CL21B474KBFNNNE, 50 V capacitors of KYOCERA AVX, 1 % resistors of the YAGEO RC series (R719 AR0805FR-0718K7L), LEDs LTST-C170KSKT and LTST-C170KRKT (#41)
-
-- Replace R607 with ERJ-6CWFR010V (1 %), C1607 with CC1206KKX7RDBB102, IC802 with TPS22965NDSGR and Y1401 with Q13FC1350000212 (#41)
-
-- Replace R1607 with RCV20101M00FKEF (1 M, 2010, 2 kV), same footprint (#41)
-
-- Replace C1713 with TAJD157K010RNJ, footprint CP_EIA-7343-31_Kemet-D with the matching 3D model (#41)
-
-- Replace the inductor L1501 with SRP7050TA-100M, footprint L_Bourns_SRP7028A_7.3x6.6mm (same land pattern), moved by 0.25 mm in the layout (#41)
-
-- Replace the thermistor TH801 with TX08F103F3435ER, the NCP21XH103J03RB is not available, the temperature window of IC801 is unchanged (#41)
-
-- Replace the inductor L701 XAL5030-472MEC with SRP5030T-4R7M, the XAL5030-472MEC is not in stock (#41)
-
-- Replace the 1 uF capacitors C702 and C1801 with 08055C105KAT2A (50 V, X7R), the Y5V type 08053G105MAT2A loses a large part of its capacitance over temperature and voltage (#41)
-
-- Update `docs/Calculations.xlsx`: 3.3 V loads through the buck converter IC704, charge current of 1 A, current references (#41)
-
-- Update the GitHub Actions of the PCB pipeline to Node.js 24 and repair the caches of the 3D models and KiCost (#41)
-
-- Unify the test points: Value ~, TP801, TP901 and TP902 excluded from the position files, TP1301 without the Config +WMBUS (KiBot stops with an error in the assembly document) (#41)
-
-- Rename the jumpers J801 and J1801 to JP801 and JP1801, change the Value of the M.2 socket X1501 from mPCIe to NVMe, of the debug connector X1201 from DEBUG to SWD and the text size of X1402 to 0.8 mm (#41)
-
-- Use LED901 (LED_nACT of the CM4) as Ready LED, controlled by gateway-ready-led (#41)
-
-- Connect GPIO_VREF of the CM4 and the enable of IC704 to the 3.3 V output of the CM4: the radio modules and the hub are off when the CM4 is off (#41)
-
-- Connect LoRa-Reset to GPIO25, AT-DET to GPIO20 and ESP-Enable to GPIO16 of the CM4 and update the Interface-Tree tables, the PCF8574 IC902 is removed (#41)
-
-- Change the series resistors of the status LEDs R903, R1001, R1101, R1201, R1202, R1303 and R1801 to 470R (#41)
-
-- Change R906 to 0R and rename SW901 to Power (GLOBAL_EN) (#41)
-
-- Exclude the not assembled parts from the position files and set R908 (nRPIBOOT) to DNP, the CM4 boots from the eMMC (#41)
-
-- Set the revision to 2.0.0_Dev and update the sheet names of the title page (#41)
-
-- Consolidate parts: C1504 100n instead of 68n, R1202 CR0805-JW-680ELF like the other 68R, order data of R906 (#41)
-
-- Update the tables of the Interface-Tree sheet to the CM4: pins, I2C addresses and interfaces (#41)
-
-- Update the block diagram (`docs/IoT-Gateway.drawio` and the Block Diagram sheet) to the CM4: power path with the input and power multiplexers, the battery and the global 3.3 V buck IC704, radio modules, USB hub with its ports, NVMe and the I2C devices (#41)
-
-- Make wM-Bus an assembly option: all parts of the wM-Bus sheet have the Config +WMBUS, R1803, R1804 and C1802 of the ESP sheet no longer (#41)
-
-- Replace the Verdin iMX8MM X902 with the Raspberry Pi CM4 M901 from the SoM sheet of the Paco mainboard: Thread on UART2 (GPIO0 to GPIO3), Zigbee on UART4 (GPIO8, GPIO9), wM-Bus on UART5 (GPIO12, GPIO13), console on GPIO14 and GPIO15, I2C on SDA0 and SCL0, USB of the CM4 to the hub IC1701, resistors in 0805. The power enables, ESP32-C3, GPIO header, ADC and AT-DET are not connected yet (GPIO expander) (#41)
-
-- Replace the Battery sheet with the battery circuit of the Paco mainboard: pull-ups to +3V3, all resistors and capacitors in 0805, references of the parts with the same function kept from the layout (#41)
-
-- Replace the NVMe sheet with the PCIe sheet of the Paco mainboard without the ESD protection on the PCIe lanes, ~{CLKREQ} of the SSD on PCIe.~{CLK-REQ}, all resistors and capacitors in 0805, references of the parts with the same function kept from the layout (#41)
-
-- Change R708 from 24k9 to 24k: the LM62460 IC701 supplies 5.17 V, so the CM4 gets at least 4.75 V at 4.45 A through IC703 (#41)
-
-- Change R719 from 23k2 to 18k7: current limit of IC703 5.2 A typical, 4.7 A minimum, above the worst case of 4.45 A on +5V (#41)
-
-- Change R605 from 33k to 23k2: current limit of IC602 4.35 A typical, 3.85 A minimum, above the worst case input current of 3.74 A at 12 V (#41)
-
-- Replace the 0402 resistor R1401 and capacitor C1401 of the RTC with 0805 parts (RT0805FRE13100KL, 08055C104K4Z4A) (#41)
-
-- Replace the 0402 parts of the USB hub and the RS485 port with 0805 parts (#9)
-
-- Update the SoM pin table on the Interface - Tree sheet (#9)
-
-- Replace the 10 uF capacitors with KGM21FS61E106KU (25 V, X6S) (#16)
-
-- Replace the 470 nF capacitors C705 and C706 with KAF21KR71H474MU (#17)
-
-- Replace the 10 uH inductor L1501 with 744314101 (#18)
-
-- Replace the LDOs IC703, IC1001, IC1101, IC1201 and IC1301 with TLV75733PDYDR (#19)
-
-- Replace the level shifter IC1403 with TXS0108EPWR (#20)
-
-- Replace R705, R806, R1002, R1104, R1202 and R1302 with the ELF variants (#21)
-
-- Replace R803 and R902 with 1 % resistors (#22)
-
-- Replace R807 with AC0805FR-0722K6L (#23)
-
-**Fixed:**
-
-- Increase the clearance between the copper ring and the hole of the SMD spacers H907, H908, H911, H912, H1001, H1002 and H1502 to 0.15 mm with the footprints Wuerth:9774015151 and Wuerth:9774025151, fixes the hole clearance DRC errors (#41)
-
-- Output capacitor C1601 of the PoE module has a rated voltage of 6.3 V on the 12 V output: replaced by EEE-FN1E471UP (470 uF, 25 V), footprint CP_Elec_8x10.5 (#41)
-
-- Battery protection IC804 trips while charging: R803 changed from 18k to 40k2, the charge current is 1 A instead of 2.2 A (#41)
-
-- IC701 runs at 400 kHz, L702 (2.2 uH) is too small for this frequency: RT connected to GND for 2.2 MHz (#41)
-
-- HS_IND of the USB hub IC1701 shorted to GND: the strap CFG_SEL1 uses the pull-down R1708 (#41)
-
-- RS485 driver IC1405 undefined until the FT230XQ is configured: pull-down R1408 on DE and ~{RE} (#41)
-
-- SSD-Power-Enable below the threshold of IC1501 during the boot: R1501 changed from 100k to 10k (#41)
-
-- AT-DET reports PoE+ on boards without PoE: pull-up R1604 always fitted (#41)
-
-- Missing 3D models of IC801, IC802, IC803, IC1601 and Y1701: footprints with the same pads from the own libraries (#41)
-
-- Wrong or missing Mouser numbers of C809, C1602, C1603, R901, R904, R905, R1402, R1403, R1406, R1407 and R1603 (#41)
-
-- Value of IC603 (INA219BxD) and IC804 (BQ29704) changed to the type in the order data, the light pipes have a Value, MP901 and MP902 are in the position file (#41)
-
-- Unify the description, the datasheet and the order data of identical parts, R1501 uses the same 10k as the other resistors, the CM4 M901 and the antennas are marked as Enclosed (#41)
-
-- Link the spacers H907, H908, H911, H912, H1001, H1002 and H1502 to the KiCad footprints of the library Mounting_Wuerth (#41)
-
-- Correct the design notes of the power sheets and the battery protection table, add the rail table to the Power - Topology sheet (#41)
-
-- PoE detection: AT-DET opto IC1601 with the series resistor R1603 27k (1206) of the Ag5400 datasheet and R1604 10k, bridge rectifier outputs on PoE-P and PoE-N (#41)
-
-- Footprint of BAT1401 changed to Keystone 3030TR, VDDH of M1201 connected to +3V3 (#41)
-
-- Symbol and footprint of the USB hub IC1701 missing in the libraries: USB2514BT added to Microchip, SQFN-36 footprint added to Package_QFN (#41)
-
-- ERC errors on the PCIe lanes: the M.2 socket X1501 uses Connector_Kampi:Bus_M.2_Socket_M with the pin types of the module side, the symbols of M901 and the mechanical parts are updated from the library (#41)
-
-- Component type of the light pipes MP901 to MP1801 changed to through_hole and of the BT40E M1201 to smd like in the library, M1201 was missing in the position files (#41)
-
-- R1604 and R1603 reset by Update Symbols from Library: R1604 linked to the Part-DB part CR0805-FX-1002ELF, R1603 (27k, 1206) uses the generic symbol Device:R (#41)
-
-- LoRa concentrator M1001 listed as second LED SM0805YC in the BoM: Value LoRa changed to RAK5146-220 and order data added (#41)
-
-- Mouser part number of C1701 and C1702 corrected (#41)
-
-- Order data of the Zigbee module M1101 added (RF-BM-2652P2I with antenna connector) (#41)
-
-- Order data of the wM-Bus module M1301 (404922 with u.FL connector) and of the input parts IC601, R603 and R604 added (#41)
-
-- DC jack has no priority over PoE, the TPS2121 IC602 ran in VCOMP mode with PR1 and CP2 at GND: divider R603 / R604 (82k5 / 10k) from IN1 to PR1, the DC jack has priority above 9.8 V typical (#31)
-
-- C1301, C1302 and Q1301 fitted without the wM-Bus module: assembly option +WMBUS added (#41)
-
-- KiBot crashes in the assembly document: the component count uses the filter exclude_mechanical, the internal filter \_mechanical also excludes the DNP parts that are not in the BoM and the position files (#41)
-
-- Layout: Verdin power button SW902 removed, the corner mounting holes H901 to H904 have own references and symbols on the SoM sheet (#41)
-
-- Turn on the battery protection IC804 after the cell is connected: Q803 pulls V- to BAT- through R813 on a pulse of Battery-Wake (#12)
-
-- Use the TXB0102DCU symbol for IC1102 and IC1303 (#24)
-
-- Correct the datasheet links of X601 and IC801 (#25)
-
-- Correct the Mouser part numbers of the resistors (#26)
-
-- Add the company name to the title block (#27)
-
-- Use the project name as title of the generated documents (#28)
-
-- Hide unused columns of the revision history (#29)
-
-- Labels of the LEDs and connectors missing on the silkscreen of the Gerbers (#11)
-
-- NVMe slot doesn't work: PCIe.RX_N on the wrong SODIMM pin, PERST# and CLKREQ# swapped on the M.2 socket, no level shifter and no pull-down for PERST# (#15)
-
-- Use the 1.8 V LDO TLV75718PDBV for IC705 on +1V8 (#30)
-
-- Ready LED LED901 much darker than the other LEDs: R902 changed to 150R and Q901 to PMV16XN (#33)
-
-- Status output ST of IC601 has a pull-down instead of a pull-up: R604 replaced by the pull-up R613 to +3V3 (#32)
-
-- Solder paste missing on PGND, VCC and RESET of IC701 (LM62460): footprint updated from the library (#36)
-
-- CAN controller doesn't start without an external module: on-board CAN transceiver IC1405 (TCAN1044V, VIO 1.8 V, STB tied to GND) instead of the level shifter TXB0102, ESD protection D1401 (ESD2CAN24), common-mode choke FL1401 (ACT45B), 120R termination through the solder jumper JP1401 and X1404 with CAN_H, CAN_L and GND only (#35)
-
-- Too much solder paste on the pads: global solder paste ratio of -10 %, exposed pad of IC702 split into 2 x 2 paste windows and explicit paste margins of 0 removed from M1201 (#37)
-
-- USB-C port doesn't work: D+ and D- swapped at the USB-C receptacle X1701 (#40)
-
-**Removed:**
-
-- Remove the divider R611/R612 and the ADC bus: the INA219 IC602 measures V_In (#41)
-
-- Remove the LDOs IC1001, IC1101, IC1201, IC1301 and IC1801 of the radio modules and their power enables on P3 to P7 of IC902: the modules are powered by IC704 and controlled through their reset lines (#41)
-
-- Remove docs/pinout-config.xml, the pin configuration of the Verdin module (#41)
-
-- Remove the external USB-C OTG port X1701 with the TUSB320 IC1703, USB-INT and the OTG bus: the CM4 has a single USB 2.0 port, it is used for the hub IC1701, the eMMC is programmed on the CM4 IO Board (#41)
-
-- Remove the CAN bus: transceiver IC1405, connector X1404, termination JP1401, common-mode choke FL1401, ESD protection D1401, R1410, C1406 and C1409 (#41)
-
-- Remove the level shifter IC1502 (74LVC1G07) of ~{PERST} and the connection of ~{CTRL_WAKE1_MICO} to the SSD (#41)
-
-- Remove the second I2C port, its connector X1405 is used for RS485 (#9)</textvar>
+    <textvar name="RELEASE_BODY_2.0.0">Version 2.0.0 not found.</textvar>
     <textvar name="RELEASE_BODY_2.2.0">Version 2.2.0 not found.</textvar>
     <textvar name="RELEASE_BODY_UNRELEASED">Version Unreleased not found.</textvar>
     <textvar name="RELEASE_BODY_x.y.z">Version x.y.z not found.</textvar>
-    <textvar name="RELEASE_DATE">2026-12-24</textvar>
-    <textvar name="RELEASE_DATE_NUM">2026-12-24</textvar>
+    <textvar name="RELEASE_DATE">2026-12-28</textvar>
+    <textvar name="RELEASE_DATE_NUM">2026-12-28</textvar>
     <textvar name="RELEASE_TITLE_..."> </textvar>
     <textvar name="RELEASE_TITLE_1.0.0">Version 1.0.0 - 2026-10-30</textvar>
-    <textvar name="RELEASE_TITLE_2.0.0">Version 2.0.0 - 2026-12-22</textvar>
+    <textvar name="RELEASE_TITLE_2.0.0">Version 2.0.0 not found.</textvar>
     <textvar name="RELEASE_TITLE_2.2.0">Version 2.2.0 not found.</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased not found.</textvar>
     <textvar name="RELEASE_TITLE_x.y.z">Version x.y.z not found.</textvar>
@@ -3444,19 +3230,19 @@
     <comp ref="R719">
       <value>18k7</value>
       <footprint>Resistor_SMD:R_0805_2012Metric</footprint>
-      <datasheet>https://www.digikey.at/en/products/detail/yageo/AR0805FR-0718K7L/5904913</datasheet>
+      <datasheet>https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf</datasheet>
       <description>Resistor</description>
       <fields>
         <field name="manf">YAGEO</field>
-        <field name="manf#">AR0805FR-0718K7L</field>
+        <field name="manf#">RC0805FR-0718K7L</field>
         <field name="mouser#"/>
         <field name="Footprint">Resistor_SMD:R_0805_2012Metric</field>
-        <field name="Datasheet">https://www.digikey.at/en/products/detail/yageo/AR0805FR-0718K7L/5904913</field>
+        <field name="Datasheet">https://www.mouser.com/catalog/specsheets/YAGEO_PYu_RC_Group_51_RoHS_L_12.pdf</field>
         <field name="Description">Resistor</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="manf" value="YAGEO"/>
-      <property name="manf#" value="AR0805FR-0718K7L"/>
+      <property name="manf#" value="RC0805FR-0718K7L"/>
       <property name="mouser#" value=""/>
       <property name="Sheetname" value="Power"/>
       <property name="Sheetfile" value="Power.kicad_sch"/>
@@ -3827,8 +3613,6 @@
         <field name="manf#">1043</field>
         <field name="mouser#">534-1043</field>
         <field name="Sim.Device">V</field>
-        <field name="Sim.Type">DC</field>
-        <field name="Sim.Pins">1=+ 2=-</field>
         <field name="Footprint">Keystone:1043</field>
         <field name="Datasheet">https://www.mouser.de/datasheet/3/201/1/1043.pdf</field>
         <field name="Description">Single-cell battery</field>
@@ -3838,8 +3622,6 @@
       <property name="manf#" value="1043"/>
       <property name="mouser#" value="534-1043"/>
       <property name="Sim.Device" value="V"/>
-      <property name="Sim.Type" value="DC"/>
-      <property name="Sim.Pins" value="1=+ 2=-"/>
       <property name="Sheetname" value="Battery"/>
       <property name="Sheetfile" value="Battery.kicad_sch"/>
       <property name="ki_keywords" value="battery cell"/>
@@ -5606,7 +5388,6 @@
         <field name="manf">LITEON</field>
         <field name="manf#">LTST-C170KSKT</field>
         <field name="mouser#"/>
-        <field name="Sim.Pins">1=K 2=A</field>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric</field>
         <field name="Datasheet">https://www.lcsc.com/product-detail/C125091.html</field>
         <field name="Description">Yellow 587 nm Water Clear</field>
@@ -5615,7 +5396,6 @@
       <property name="manf" value="LITEON"/>
       <property name="manf#" value="LTST-C170KSKT"/>
       <property name="mouser#" value=""/>
-      <property name="Sim.Pins" value="1=K 2=A"/>
       <property name="Sheetname" value="System on Module"/>
       <property name="Sheetfile" value="SoM.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -5640,7 +5420,6 @@
         <field name="manf">LITEON</field>
         <field name="manf#">LTST-C170KRKT</field>
         <field name="mouser#"/>
-        <field name="Sim.Pins">1=K 2=A</field>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric</field>
         <field name="Datasheet">https://www.lcsc.com/product-detail/C94868.html</field>
         <field name="Description">Red 631 nm Water Clear</field>
@@ -5649,7 +5428,6 @@
       <property name="manf" value="LITEON"/>
       <property name="manf#" value="LTST-C170KRKT"/>
       <property name="mouser#" value=""/>
-      <property name="Sim.Pins" value="1=K 2=A"/>
       <property name="Sheetname" value="System on Module"/>
       <property name="Sheetfile" value="SoM.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -6345,6 +6123,38 @@
         </unit>
       </units>
     </comp>
+    <comp ref="SW902">
+      <value>Reset</value>
+      <footprint>Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2</footprint>
+      <datasheet>https://www.ckswitches.com/media/1479/kmr2.pdf</datasheet>
+      <description>Reset of the CM4 (RUN_PG), not assembled (bring-up only)</description>
+      <fields>
+        <field name="manf">C&amp;K</field>
+        <field name="manf#">KMR221GLFS</field>
+        <field name="mouser#">611-KMR221GLFS</field>
+        <field name="Footprint">Button_Switch_SMD:SW_Push_1P1T_NO_CK_KMR2</field>
+        <field name="Datasheet">https://www.ckswitches.com/media/1479/kmr2.pdf</field>
+        <field name="Description">Reset of the CM4 (RUN_PG), not assembled (bring-up only)</field>
+      </fields>
+      <libsource lib="Switch" part="SW_Push" description="Push button switch, generic, two pins"/>
+      <property name="manf" value="C&amp;K"/>
+      <property name="manf#" value="KMR221GLFS"/>
+      <property name="mouser#" value="611-KMR221GLFS"/>
+      <property name="Sheetname" value="System on Module"/>
+      <property name="Sheetfile" value="SoM.kicad_sch"/>
+      <property name="dnp"/>
+      <property name="ki_keywords" value="switch normally-open pushbutton push-button"/>
+      <sheetpath names="/Project Architecture/System on Module/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/e744f3ce-03a6-44a6-8792-1447ef232b9a/"/>
+      <tstamps>5ded7937-5226-4bd5-8140-8c8388da9712</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="TP901">
       <value>~</value>
       <footprint>Testpoints_Kampi:TestPoint_Pad_1.0x1.0mm</footprint>
@@ -6978,7 +6788,6 @@
         <field name="manf">LITEON</field>
         <field name="manf#">LTST-C170KSKT</field>
         <field name="mouser#"/>
-        <field name="Sim.Pins">1=K 2=A</field>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric</field>
         <field name="Datasheet">https://www.lcsc.com/product-detail/C125091.html</field>
         <field name="Description">Yellow 587 nm Water Clear</field>
@@ -6987,7 +6796,6 @@
       <property name="manf" value="LITEON"/>
       <property name="manf#" value="LTST-C170KSKT"/>
       <property name="mouser#" value=""/>
-      <property name="Sim.Pins" value="1=K 2=A"/>
       <property name="Sheetname" value="LoRa"/>
       <property name="Sheetfile" value="LoRa.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -7409,7 +7217,6 @@
         <field name="manf">LITEON</field>
         <field name="manf#">LTST-C170KSKT</field>
         <field name="mouser#"/>
-        <field name="Sim.Pins">1=K 2=A</field>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric</field>
         <field name="Datasheet">https://www.lcsc.com/product-detail/C125091.html</field>
         <field name="Description">Yellow 587 nm Water Clear</field>
@@ -7418,7 +7225,6 @@
       <property name="manf" value="LITEON"/>
       <property name="manf#" value="LTST-C170KSKT"/>
       <property name="mouser#" value=""/>
-      <property name="Sim.Pins" value="1=K 2=A"/>
       <property name="Sheetname" value="Zigbee"/>
       <property name="Sheetfile" value="Zigbee.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -7970,7 +7776,6 @@
         <field name="manf">LITEON</field>
         <field name="manf#">LTST-C170KSKT</field>
         <field name="mouser#"/>
-        <field name="Sim.Pins">1=K 2=A</field>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric</field>
         <field name="Datasheet">https://www.lcsc.com/product-detail/C125091.html</field>
         <field name="Description">Yellow 587 nm Water Clear</field>
@@ -7979,7 +7784,6 @@
       <property name="manf" value="LITEON"/>
       <property name="manf#" value="LTST-C170KSKT"/>
       <property name="mouser#" value=""/>
-      <property name="Sim.Pins" value="1=K 2=A"/>
       <property name="Sheetname" value="Thread"/>
       <property name="Sheetfile" value="Thread.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -8004,7 +7808,6 @@
         <field name="manf">LITEON</field>
         <field name="manf#">LTST-C170KSKT</field>
         <field name="mouser#"/>
-        <field name="Sim.Pins">1=K 2=A</field>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric</field>
         <field name="Datasheet">https://www.lcsc.com/product-detail/C125091.html</field>
         <field name="Description">Yellow 587 nm Water Clear</field>
@@ -8013,7 +7816,6 @@
       <property name="manf" value="LITEON"/>
       <property name="manf#" value="LTST-C170KSKT"/>
       <property name="mouser#" value=""/>
-      <property name="Sim.Pins" value="1=K 2=A"/>
       <property name="Sheetname" value="Thread"/>
       <property name="Sheetfile" value="Thread.kicad_sch"/>
       <property name="exclude_from_bom"/>
@@ -8879,7 +8681,6 @@
         <field name="manf#">LTST-C170KSKT</field>
         <field name="mouser#"/>
         <field name="Config">+WMBUS</field>
-        <field name="Sim.Pins">1=K 2=A</field>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric</field>
         <field name="Datasheet">https://www.lcsc.com/product-detail/C125091.html</field>
         <field name="Description">Yellow 587 nm Water Clear</field>
@@ -8889,7 +8690,6 @@
       <property name="manf#" value="LTST-C170KSKT"/>
       <property name="mouser#" value=""/>
       <property name="Config" value="+WMBUS"/>
-      <property name="Sim.Pins" value="1=K 2=A"/>
       <property name="Sheetname" value="wMBus"/>
       <property name="Sheetfile" value="wMBus.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -9296,8 +9096,6 @@
         <field name="mouser#">534-3030TR</field>
         <field name="Config"/>
         <field name="Sim.Device">V</field>
-        <field name="Sim.Type">DC</field>
-        <field name="Sim.Pins">1=+ 2=-</field>
         <field name="Footprint">Keystone:3030TR</field>
         <field name="Datasheet">https://www.mouser.de/datasheet/3/201/1/3030.pdf</field>
         <field name="Description">Single-cell battery</field>
@@ -9308,8 +9106,6 @@
       <property name="mouser#" value="534-3030TR"/>
       <property name="Config" value=""/>
       <property name="Sim.Device" value="V"/>
-      <property name="Sim.Type" value="DC"/>
-      <property name="Sim.Pins" value="1=+ 2=-"/>
       <property name="Sheetname" value="Peripherals"/>
       <property name="Sheetfile" value="Peripherals.kicad_sch"/>
       <property name="ki_keywords" value="battery cell"/>
@@ -10761,19 +10557,19 @@
     <comp ref="Y1401">
       <value>32 kHz</value>
       <footprint>Crystal:Crystal_SMD_MicroCrystal_CC7V-T1A-2Pin_3.2x1.5mm</footprint>
-      <datasheet>https://www.buerklin.com/en/p/epson/quartze/q13fc1350000212/77D627/</datasheet>
+      <datasheet>https://abracon.com/Resonators/ABS07.pdf</datasheet>
       <description>Two pin crystal</description>
       <fields>
-        <field name="manf">Epson</field>
-        <field name="manf#">Q13FC1350000212</field>
+        <field name="manf">Abracon</field>
+        <field name="manf#">ABS07-32.768KHZ-7-T</field>
         <field name="mouser#"/>
         <field name="Footprint">Crystal:Crystal_SMD_MicroCrystal_CC7V-T1A-2Pin_3.2x1.5mm</field>
-        <field name="Datasheet">https://www.buerklin.com/en/p/epson/quartze/q13fc1350000212/77D627/</field>
+        <field name="Datasheet">https://abracon.com/Resonators/ABS07.pdf</field>
         <field name="Description">Two pin crystal</field>
       </fields>
       <libsource lib="Device" part="Crystal" description="Two pin crystal"/>
-      <property name="manf" value="Epson"/>
-      <property name="manf#" value="Q13FC1350000212"/>
+      <property name="manf" value="Abracon"/>
+      <property name="manf#" value="ABS07-32.768KHZ-7-T"/>
       <property name="mouser#" value=""/>
       <property name="Sheetname" value="Peripherals"/>
       <property name="Sheetfile" value="Peripherals.kicad_sch"/>
@@ -14253,7 +14049,6 @@
         <field name="manf">LITEON</field>
         <field name="manf#">LTST-C170KSKT</field>
         <field name="mouser#"/>
-        <field name="Sim.Pins">1=K 2=A</field>
         <field name="Footprint">LED_SMD:LED_0805_2012Metric</field>
         <field name="Datasheet">https://www.lcsc.com/product-detail/C125091.html</field>
         <field name="Description">Yellow 587 nm Water Clear</field>
@@ -14262,7 +14057,6 @@
       <property name="manf" value="LITEON"/>
       <property name="manf#" value="LTST-C170KSKT"/>
       <property name="mouser#" value=""/>
-      <property name="Sim.Pins" value="1=K 2=A"/>
       <property name="Sheetname" value="ESP"/>
       <property name="Sheetfile" value="ESP.kicad_sch"/>
       <property name="ki_keywords" value="LED diode"/>
@@ -16395,6 +16189,20 @@
         <pin num="10" name="V_{DC}-" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="Switch" part="SW_Push">
+      <description>Push button switch, generic, two pins</description>
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Push button switch, generic, two pins</field>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="Switch" part="SW_Push_Shielded">
       <description>Generic push-button switch, two contact pins and shield pin(s)</description>
       <fields>
@@ -17312,21 +17120,25 @@
       <node ref="M901" pin="55" pinfunction="GPIO14_55" pintype="bidirectional"/>
       <node ref="X903" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
     </net>
-    <net code="57" name="/Project Architecture/System on Module/Thread.Boot" class="Default">
+    <net code="57" name="/Project Architecture/System on Module/RUN_PG" class="Default">
+      <node ref="M901" pin="92" pinfunction="RUN-PG_92" pintype="passive"/>
+      <node ref="SW902" pin="2" pinfunction="2_2" pintype="passive"/>
+    </net>
+    <net code="58" name="/Project Architecture/System on Module/Thread.Boot" class="Default">
       <node ref="M1201" pin="Z6" pinfunction="P1.15_Z6" pintype="bidirectional"/>
       <node ref="M901" pin="30" pinfunction="GPIO6_30" pintype="bidirectional"/>
       <node ref="R1206" pin="2" pintype="passive"/>
       <node ref="TP1202" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="58" name="/Project Architecture/System on Module/Thread.CTS" class="Default">
+    <net code="59" name="/Project Architecture/System on Module/Thread.CTS" class="Default">
       <node ref="M901" pin="58" pinfunction="GPIO2_58" pintype="bidirectional"/>
       <node ref="R1205" pin="2" pintype="passive"/>
     </net>
-    <net code="59" name="/Project Architecture/System on Module/Thread.RTS" class="Default">
+    <net code="60" name="/Project Architecture/System on Module/Thread.RTS" class="Default">
       <node ref="M901" pin="56" pinfunction="GPIO3_56" pintype="bidirectional"/>
       <node ref="R1204" pin="2" pintype="passive"/>
     </net>
-    <net code="60" name="/Project Architecture/System on Module/Thread.Reset" class="Default">
+    <net code="61" name="/Project Architecture/System on Module/Thread.Reset" class="Default">
       <node ref="M1201" pin="14" pinfunction="~{RESET}_14" pintype="input"/>
       <node ref="M901" pin="34" pinfunction="GPIO5_34" pintype="bidirectional"/>
       <node ref="Q1201" pin="1" pinfunction="G_1" pintype="input"/>
@@ -17334,120 +17146,120 @@
       <node ref="TP1201" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="X1201" pin="10" pinfunction="~{RESET}_10" pintype="open_collector"/>
     </net>
-    <net code="61" name="/Project Architecture/System on Module/Thread.RxD" class="Default">
+    <net code="62" name="/Project Architecture/System on Module/Thread.RxD" class="Default">
       <node ref="M901" pin="35" pinfunction="ID-SC_35" pintype="bidirectional"/>
       <node ref="R1207" pin="2" pintype="passive"/>
     </net>
-    <net code="62" name="/Project Architecture/System on Module/Thread.TxD" class="Default">
+    <net code="63" name="/Project Architecture/System on Module/Thread.TxD" class="Default">
       <node ref="M901" pin="36" pinfunction="ID-SD_36" pintype="bidirectional"/>
       <node ref="R1208" pin="1" pintype="passive"/>
     </net>
-    <net code="64" name="/Project Architecture/System on Module/USB-Perip.D_N" class="USB_90,Default">
+    <net code="65" name="/Project Architecture/System on Module/USB-Perip.D_N" class="USB_90,Default">
       <node ref="IC1701" pin="30" pinfunction="USBDM_UP_30" pintype="bidirectional"/>
       <node ref="M901" pin="103" pinfunction="USB2-_103" pintype="passive"/>
     </net>
-    <net code="65" name="/Project Architecture/System on Module/USB-Perip.D_P" class="USB_90,Default">
+    <net code="66" name="/Project Architecture/System on Module/USB-Perip.D_P" class="USB_90,Default">
       <node ref="IC1701" pin="31" pinfunction="USBDP_UP_31" pintype="bidirectional"/>
       <node ref="M901" pin="105" pinfunction="USB2+_105" pintype="passive"/>
     </net>
-    <net code="67" name="/Project Architecture/System on Module/Zigbee.Boot" class="Default">
+    <net code="68" name="/Project Architecture/System on Module/Zigbee.Boot" class="Default">
       <node ref="M1101" pin="16" pinfunction="DIO15_16" pintype="bidirectional"/>
       <node ref="M901" pin="45" pinfunction="GPIO24_45" pintype="bidirectional"/>
       <node ref="R1105" pin="2" pintype="passive"/>
     </net>
-    <net code="68" name="/Project Architecture/System on Module/Zigbee.Reset" class="Default">
+    <net code="69" name="/Project Architecture/System on Module/Zigbee.Reset" class="Default">
       <node ref="M1101" pin="10" pinfunction="~{RESET}_10" pintype="input"/>
       <node ref="M901" pin="26" pinfunction="GPIO19_26" pintype="bidirectional"/>
       <node ref="Q1101" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R1104" pin="2" pintype="passive"/>
       <node ref="TP1101" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="69" name="/Project Architecture/System on Module/Zigbee.RxD" class="Default">
+    <net code="70" name="/Project Architecture/System on Module/Zigbee.RxD" class="Default">
       <node ref="M901" pin="40" pinfunction="GPIO9_40" pintype="bidirectional"/>
       <node ref="R1103" pin="1" pintype="passive"/>
     </net>
-    <net code="70" name="/Project Architecture/System on Module/Zigbee.TxD" class="Default">
+    <net code="71" name="/Project Architecture/System on Module/Zigbee.TxD" class="Default">
       <node ref="M901" pin="39" pinfunction="GPIO8_39" pintype="bidirectional"/>
       <node ref="R1102" pin="1" pintype="passive"/>
     </net>
-    <net code="72" name="/Project Architecture/System on Module/wM-Bus.Reset" class="Default">
+    <net code="73" name="/Project Architecture/System on Module/wM-Bus.Reset" class="Default">
       <node ref="M1301" pin="25" pinfunction="~{RESET}_25" pintype="input"/>
       <node ref="M901" pin="38" pinfunction="GPIO11_38" pintype="bidirectional"/>
       <node ref="Q1301" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R1304" pin="2" pintype="passive"/>
       <node ref="TP1301" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="73" name="/Project Architecture/System on Module/wM-Bus.RxD" class="Default">
+    <net code="74" name="/Project Architecture/System on Module/wM-Bus.RxD" class="Default">
       <node ref="M901" pin="28" pinfunction="GPIO13_28" pintype="bidirectional"/>
       <node ref="R1301" pin="1" pintype="passive"/>
     </net>
-    <net code="74" name="/Project Architecture/System on Module/wM-Bus.TxD" class="Default">
+    <net code="75" name="/Project Architecture/System on Module/wM-Bus.TxD" class="Default">
       <node ref="M901" pin="31" pinfunction="GPIO12_31" pintype="bidirectional"/>
       <node ref="R1302" pin="1" pintype="passive"/>
     </net>
-    <net code="76" name="/Project Architecture/Thread/Console-RxD" class="Default">
+    <net code="77" name="/Project Architecture/Thread/Console-RxD" class="Default">
       <node ref="M1201" pin="2" pinfunction="P1.03_2" pintype="bidirectional"/>
       <node ref="X1202" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
     </net>
-    <net code="77" name="/Project Architecture/Thread/Console-TxD" class="Default">
+    <net code="78" name="/Project Architecture/Thread/Console-TxD" class="Default">
       <node ref="M1201" pin="1" pinfunction="P1.02_1" pintype="bidirectional"/>
       <node ref="X1202" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
     </net>
-    <net code="78" name="/Project Architecture/Thread/SWDCLK" class="Default">
+    <net code="79" name="/Project Architecture/Thread/SWDCLK" class="Default">
       <node ref="M1201" pin="15" pinfunction="SWDCLK_15" pintype="input"/>
       <node ref="X1201" pin="4" pinfunction="SWCLK/TCK_4" pintype="output"/>
     </net>
-    <net code="79" name="/Project Architecture/Thread/SWDIO" class="Default">
+    <net code="80" name="/Project Architecture/Thread/SWDIO" class="Default">
       <node ref="M1201" pin="16" pinfunction="SWDIO_16" pintype="bidirectional"/>
       <node ref="X1201" pin="2" pinfunction="SWDIO/TMS_2" pintype="bidirectional"/>
     </net>
-    <net code="80" name="/Project Architecture/Thread/Thread-CTS" class="Default">
+    <net code="81" name="/Project Architecture/Thread/Thread-CTS" class="Default">
       <node ref="M1201" pin="C4" pinfunction="P0.23_C4" pintype="bidirectional"/>
       <node ref="R1204" pin="1" pintype="passive"/>
     </net>
-    <net code="81" name="/Project Architecture/Thread/Thread-RTS" class="Default">
+    <net code="82" name="/Project Architecture/Thread/Thread-RTS" class="Default">
       <node ref="M1201" pin="C3" pinfunction="P0.24_C3" pintype="bidirectional"/>
       <node ref="R1205" pin="1" pintype="passive"/>
     </net>
-    <net code="82" name="/Project Architecture/Thread/Thread-RxD" class="Default">
+    <net code="83" name="/Project Architecture/Thread/Thread-RxD" class="Default">
       <node ref="M1201" pin="D5" pinfunction="P0.22_D5" pintype="bidirectional"/>
       <node ref="R1208" pin="2" pintype="passive"/>
     </net>
-    <net code="83" name="/Project Architecture/Thread/Thread-TxD" class="Default">
+    <net code="84" name="/Project Architecture/Thread/Thread-TxD" class="Default">
       <node ref="M1201" pin="C5" pinfunction="P0.20_C5" pintype="bidirectional"/>
       <node ref="R1207" pin="1" pintype="passive"/>
     </net>
-    <net code="84" name="/Project Architecture/USB/D_N" class="USB_90,Default">
+    <net code="85" name="/Project Architecture/USB/D_N" class="USB_90,Default">
       <node ref="IC1701" pin="3" pinfunction="USBDM_DN2/PRT_DIS_M2_3" pintype="bidirectional"/>
       <node ref="R1707" pin="1" pintype="passive"/>
     </net>
-    <net code="85" name="/Project Architecture/USB/D_P" class="USB_90,Default">
+    <net code="86" name="/Project Architecture/USB/D_P" class="USB_90,Default">
       <node ref="IC1701" pin="4" pinfunction="USBDP_DN2/PRT_DIS_P2_4" pintype="bidirectional"/>
       <node ref="R1706" pin="1" pintype="passive"/>
     </net>
-    <net code="86" name="/Project Architecture/USB/Port2-Enable" class="Default">
+    <net code="87" name="/Project Architecture/USB/Port2-Enable" class="Default">
       <node ref="IC1701" pin="16" pinfunction="PRTPWR2/BC_EN2_16" pintype="bidirectional"/>
       <node ref="IC1702" pin="1" pinfunction="EN_1" pintype="input"/>
     </net>
-    <net code="87" name="/Project Architecture/USB/USB-D_N" class="USB_90,Default">
+    <net code="88" name="/Project Architecture/USB/USB-D_N" class="USB_90,Default">
       <node ref="IC1702" pin="5" pinfunction="D1_5" pintype="passive"/>
       <node ref="R1707" pin="2" pintype="passive"/>
       <node ref="X1701" pin="2" pinfunction="D-_2" pintype="bidirectional"/>
     </net>
-    <net code="88" name="/Project Architecture/USB/USB-D_P" class="USB_90,Default">
+    <net code="89" name="/Project Architecture/USB/USB-D_P" class="USB_90,Default">
       <node ref="IC1702" pin="6" pinfunction="D2_6" pintype="passive"/>
       <node ref="R1706" pin="2" pintype="passive"/>
       <node ref="X1701" pin="3" pinfunction="D+_3" pintype="bidirectional"/>
     </net>
-    <net code="89" name="/Project Architecture/Zigbee/CC2652-RxD" class="Default">
+    <net code="90" name="/Project Architecture/Zigbee/CC2652-RxD" class="Default">
       <node ref="M1101" pin="8" pinfunction="DIO12_8" pintype="bidirectional"/>
       <node ref="R1102" pin="2" pintype="passive"/>
     </net>
-    <net code="90" name="/Project Architecture/Zigbee/CC2652-TxD" class="Default">
+    <net code="91" name="/Project Architecture/Zigbee/CC2652-TxD" class="Default">
       <node ref="M1101" pin="9" pinfunction="DIO13_9" pintype="bidirectional"/>
       <node ref="R1103" pin="2" pintype="passive"/>
     </net>
-    <net code="91" name="GND" class="GND,Default">
+    <net code="92" name="GND" class="GND,Default">
       <node ref="BAT1401" pin="2" pinfunction="-_2" pintype="passive"/>
       <node ref="C1001" pin="1" pintype="passive"/>
       <node ref="C1002" pin="2" pintype="passive"/>
@@ -17707,6 +17519,7 @@
       <node ref="R907" pin="1" pintype="passive"/>
       <node ref="R908" pin="1" pintype="passive"/>
       <node ref="SW901" pin="SH" pinfunction="B_SH" pintype="passive"/>
+      <node ref="SW902" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="TH801" pin="2" pintype="passive"/>
       <node ref="X1001" pin="15" pinfunction="GND_15" pintype="passive"/>
       <node ref="X1001" pin="18" pinfunction="GND_18" pintype="passive"/>
@@ -17752,7 +17565,7 @@
       <node ref="Y1701" pin="2" pinfunction="G_2" pintype="passive"/>
       <node ref="Y1701" pin="4" pinfunction="G_4" pintype="passive"/>
     </net>
-    <net code="92" name="Net-(BAT801-+)" class="Default">
+    <net code="93" name="Net-(BAT801-+)" class="Default">
       <node ref="BAT801" pin="1" pinfunction="+_1" pintype="passive"/>
       <node ref="C805" pin="1" pintype="passive"/>
       <node ref="C807" pin="1" pintype="passive"/>
@@ -17767,7 +17580,7 @@
       <node ref="R815" pin="1" pintype="passive"/>
       <node ref="TP803" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="93" name="Net-(BAT801--)" class="Default">
+    <net code="94" name="Net-(BAT801--)" class="Default">
       <node ref="BAT801" pin="2" pinfunction="-_2" pintype="passive"/>
       <node ref="C808" pin="2" pintype="passive"/>
       <node ref="C809" pin="2" pintype="passive"/>
@@ -17779,36 +17592,36 @@
       <node ref="R810" pin="1" pintype="passive"/>
       <node ref="R813" pin="1" pintype="passive"/>
     </net>
-    <net code="94" name="Net-(BAT1401-+)" class="Default">
+    <net code="95" name="Net-(BAT1401-+)" class="Default">
       <node ref="BAT1401" pin="1" pinfunction="+_1" pintype="passive"/>
       <node ref="D1401" pin="1" pintype="passive"/>
     </net>
-    <net code="95" name="Net-(C710-Pad1)" class="Default">
+    <net code="96" name="Net-(C710-Pad1)" class="Default">
       <node ref="C710" pin="1" pintype="passive"/>
       <node ref="R704" pin="2" pintype="passive"/>
     </net>
-    <net code="96" name="Net-(C718-Pad2)" class="Default">
+    <net code="97" name="Net-(C718-Pad2)" class="Default">
       <node ref="C718" pin="2" pintype="passive"/>
       <node ref="R709" pin="2" pintype="passive"/>
     </net>
-    <net code="97" name="Net-(C804-Pad1)" class="Default">
+    <net code="98" name="Net-(C804-Pad1)" class="Default">
       <node ref="C804" pin="1" pintype="passive"/>
       <node ref="IC801" pin="13" pinfunction="SW_13" pintype="passive"/>
       <node ref="IC801" pin="14" pinfunction="SW_14" pintype="passive"/>
       <node ref="L801" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="98" name="Net-(C1607-Pad1)" class="Default">
+    <net code="99" name="Net-(C1607-Pad1)" class="Default">
       <node ref="C1607" pin="1" pintype="passive"/>
       <node ref="R1607" pin="1" pintype="passive"/>
       <node ref="X1601" pin="SH" pintype="passive"/>
     </net>
-    <net code="99" name="Net-(D701-A)" class="Default">
+    <net code="100" name="Net-(D701-A)" class="Default">
       <node ref="D701" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="IC702" pin="6" pinfunction="SW_6" pintype="output"/>
       <node ref="IC702" pin="7" pinfunction="SW_7" pintype="output"/>
       <node ref="L701" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="100" name="Net-(D701-K)" class="Default">
+    <net code="101" name="Net-(D701-K)" class="Default">
       <node ref="C715" pin="1" pintype="passive"/>
       <node ref="C717" pin="1" pintype="passive"/>
       <node ref="D701" pin="1" pinfunction="K_1" pintype="passive"/>
@@ -17818,25 +17631,25 @@
       <node ref="R714" pin="1" pintype="passive"/>
       <node ref="TP703" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="101" name="Net-(D1402-A1)" class="Default">
+    <net code="102" name="Net-(D1402-A1)" class="Default">
       <node ref="D1402" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="IC1405" pin="6" pinfunction="A_6" pintype="bidirectional"/>
       <node ref="JP1401" pin="1" pinfunction="A_1" pintype="passive"/>
       <node ref="X1403" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="102" name="Net-(D1402-A2)" class="Default">
+    <net code="103" name="Net-(D1402-A2)" class="Default">
       <node ref="D1402" pin="2" pinfunction="A2_2" pintype="passive"/>
       <node ref="IC1405" pin="7" pinfunction="B_7" pintype="bidirectional"/>
       <node ref="R1405" pin="2" pintype="passive"/>
       <node ref="X1403" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
     </net>
-    <net code="103" name="Net-(D1501-K)" class="Default">
+    <net code="104" name="Net-(D1501-K)" class="Default">
       <node ref="C1505" pin="1" pintype="passive"/>
       <node ref="D1501" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="IC1501" pin="8" pinfunction="SW_8" pintype="passive"/>
       <node ref="L1501" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="104" name="Net-(D1601-A)" class="Default">
+    <net code="105" name="Net-(D1601-A)" class="Default">
       <node ref="C1603" pin="2" pintype="passive"/>
       <node ref="C1604" pin="2" pintype="passive"/>
       <node ref="D1601" pin="2" pinfunction="A_2" pintype="passive"/>
@@ -17847,7 +17660,7 @@
       <node ref="M1601" pin="2" pinfunction="V_{IN}-_2" pintype="passive"/>
       <node ref="TP1603" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="105" name="Net-(D1603-K)" class="Default">
+    <net code="106" name="Net-(D1603-K)" class="Default">
       <node ref="C1602" pin="2" pintype="passive"/>
       <node ref="C1604" pin="1" pintype="passive"/>
       <node ref="D1603" pin="1" pinfunction="K_1" pintype="passive"/>
@@ -17859,11 +17672,11 @@
       <node ref="R1603" pin="2" pintype="passive"/>
       <node ref="TP1602" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="106" name="Net-(IC602-ILIM)" class="Default">
+    <net code="107" name="Net-(IC602-ILIM)" class="Default">
       <node ref="IC602" pin="10" pinfunction="ILIM_10" pintype="output"/>
       <node ref="R605" pin="1" pintype="passive"/>
     </net>
-    <net code="107" name="Net-(IC602-IN1)" class="Default">
+    <net code="108" name="Net-(IC602-IN1)" class="Default">
       <node ref="C601" pin="1" pintype="passive"/>
       <node ref="IC601" pin="4" pinfunction="IN_4" pintype="passive"/>
       <node ref="IC601" pin="5" pinfunction="IN_5" pintype="passive"/>
@@ -17873,38 +17686,38 @@
       <node ref="R601" pin="1" pintype="passive"/>
       <node ref="R603" pin="1" pintype="passive"/>
     </net>
-    <net code="108" name="Net-(IC602-OV1)" class="Default">
+    <net code="109" name="Net-(IC602-OV1)" class="Default">
       <node ref="IC602" pin="5" pinfunction="OV1_5" pintype="input"/>
       <node ref="R601" pin="2" pintype="passive"/>
       <node ref="R602" pin="1" pintype="passive"/>
       <node ref="TP601" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="109" name="Net-(IC602-PR1)" class="Default">
+    <net code="110" name="Net-(IC602-PR1)" class="Default">
       <node ref="IC602" pin="6" pinfunction="PR1_6" pintype="input"/>
       <node ref="R603" pin="2" pintype="passive"/>
       <node ref="R604" pin="1" pintype="passive"/>
     </net>
-    <net code="110" name="Net-(IC602-SS)" class="Default">
+    <net code="111" name="Net-(IC602-SS)" class="Default">
       <node ref="C602" pin="1" pintype="passive"/>
       <node ref="IC602" pin="11" pinfunction="SS_11" pintype="output"/>
     </net>
-    <net code="111" name="Net-(IC603-A0)" class="Default">
+    <net code="112" name="Net-(IC603-A0)" class="Default">
       <node ref="IC603" pin="2" pinfunction="A0_2" pintype="input"/>
       <node ref="R610" pin="2" pintype="passive"/>
       <node ref="R611" pin="2" pintype="passive"/>
     </net>
-    <net code="112" name="Net-(IC603-A1)" class="Default">
+    <net code="113" name="Net-(IC603-A1)" class="Default">
       <node ref="IC603" pin="1" pinfunction="A1_1" pintype="input"/>
       <node ref="R608" pin="1" pintype="passive"/>
       <node ref="R609" pin="1" pintype="passive"/>
     </net>
-    <net code="113" name="Net-(IC603-IN+)" class="Default">
+    <net code="114" name="Net-(IC603-IN+)" class="Default">
       <node ref="IC602" pin="1" pinfunction="OUT_1" pintype="power_out"/>
       <node ref="IC602" pin="8" pinfunction="OUT_8" pintype="power_out"/>
       <node ref="IC603" pin="8" pinfunction="IN+_8" pintype="input"/>
       <node ref="R607" pin="1" pintype="passive"/>
     </net>
-    <net code="114" name="Net-(IC701-BIAS)" class="Default">
+    <net code="115" name="Net-(IC701-BIAS)" class="Default">
       <node ref="C708" pin="2" pintype="passive"/>
       <node ref="C711" pin="2" pintype="passive"/>
       <node ref="C713" pin="2" pintype="passive"/>
@@ -17919,453 +17732,453 @@
       <node ref="R716" pin="1" pintype="passive"/>
       <node ref="TP702" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="115" name="Net-(IC701-CBOOT)" class="Default">
+    <net code="116" name="Net-(IC701-CBOOT)" class="Default">
       <node ref="C709" pin="1" pintype="passive"/>
       <node ref="IC701" pin="3" pinfunction="RBOOT_3" pintype="bidirectional"/>
       <node ref="IC701" pin="4" pinfunction="CBOOT_4" pintype="bidirectional"/>
     </net>
-    <net code="116" name="Net-(IC701-FB)" class="Default">
+    <net code="117" name="Net-(IC701-FB)" class="Default">
       <node ref="C718" pin="1" pintype="passive"/>
       <node ref="IC701" pin="7" pinfunction="FB_7" pintype="input"/>
       <node ref="R707" pin="2" pintype="passive"/>
       <node ref="R708" pin="1" pintype="passive"/>
     </net>
-    <net code="117" name="Net-(IC701-RESET)" class="Default">
+    <net code="118" name="Net-(IC701-RESET)" class="Default">
       <node ref="IC701" pin="10" pinfunction="RESET_10" pintype="input"/>
       <node ref="R702" pin="2" pintype="passive"/>
       <node ref="TP701" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="118" name="Net-(IC701-SW)" class="Default">
+    <net code="119" name="Net-(IC701-SW)" class="Default">
       <node ref="C709" pin="2" pintype="passive"/>
       <node ref="IC701" pin="16" pinfunction="SW_16" pintype="power_in"/>
       <node ref="L702" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="119" name="Net-(IC701-SpSp)" class="Default">
+    <net code="120" name="Net-(IC701-SpSp)" class="Default">
       <node ref="IC701" pin="11" pinfunction="SpSp_11" pintype="input"/>
       <node ref="R701" pin="2" pintype="passive"/>
     </net>
-    <net code="120" name="Net-(IC701-VCC)" class="Default">
+    <net code="121" name="Net-(IC701-VCC)" class="Default">
       <node ref="C702" pin="2" pintype="passive"/>
       <node ref="IC701" pin="6" pinfunction="VCC_6" pintype="passive"/>
     </net>
-    <net code="121" name="Net-(IC702-CLRES/FREQ)" class="Default">
+    <net code="122" name="Net-(IC702-CLRES/FREQ)" class="Default">
       <node ref="IC702" pin="9" pinfunction="CLRES/FREQ_9" pintype="passive"/>
       <node ref="R703" pin="1" pintype="passive"/>
     </net>
-    <net code="122" name="Net-(IC702-COMP)" class="Default">
+    <net code="123" name="Net-(IC702-COMP)" class="Default">
       <node ref="C712" pin="1" pintype="passive"/>
       <node ref="IC702" pin="1" pinfunction="COMP_1" pintype="passive"/>
       <node ref="R704" pin="1" pintype="passive"/>
     </net>
-    <net code="123" name="Net-(IC702-FB)" class="Default">
+    <net code="124" name="Net-(IC702-FB)" class="Default">
       <node ref="IC702" pin="2" pinfunction="FB_2" pintype="passive"/>
       <node ref="R705" pin="2" pintype="passive"/>
       <node ref="R706" pin="1" pintype="passive"/>
     </net>
-    <net code="124" name="Net-(IC702-SS)" class="Default">
+    <net code="125" name="Net-(IC702-SS)" class="Default">
       <node ref="C704" pin="1" pintype="passive"/>
       <node ref="IC702" pin="10" pinfunction="SS_10" pintype="passive"/>
     </net>
-    <net code="125" name="Net-(IC703-CP2)" class="Default">
+    <net code="126" name="Net-(IC703-CP2)" class="Default">
       <node ref="IC703" pin="3" pinfunction="CP2_3" pintype="input"/>
       <node ref="R714" pin="2" pintype="passive"/>
       <node ref="R715" pin="1" pintype="passive"/>
     </net>
-    <net code="126" name="Net-(IC703-ILIM)" class="Default">
+    <net code="127" name="Net-(IC703-ILIM)" class="Default">
       <node ref="IC703" pin="10" pinfunction="ILIM_10" pintype="output"/>
       <node ref="R719" pin="1" pintype="passive"/>
     </net>
-    <net code="127" name="Net-(IC703-OV1)" class="Default">
+    <net code="128" name="Net-(IC703-OV1)" class="Default">
       <node ref="IC703" pin="5" pinfunction="OV1_5" pintype="input"/>
       <node ref="R710" pin="2" pintype="passive"/>
       <node ref="R711" pin="1" pintype="passive"/>
     </net>
-    <net code="128" name="Net-(IC703-OV2)" class="Default">
+    <net code="129" name="Net-(IC703-OV2)" class="Default">
       <node ref="IC703" pin="4" pinfunction="OV2_4" pintype="input"/>
       <node ref="R712" pin="2" pintype="passive"/>
       <node ref="R713" pin="1" pintype="passive"/>
     </net>
-    <net code="129" name="Net-(IC703-PR1)" class="Default">
+    <net code="130" name="Net-(IC703-PR1)" class="Default">
       <node ref="IC703" pin="6" pinfunction="PR1_6" pintype="input"/>
       <node ref="R716" pin="2" pintype="passive"/>
       <node ref="R717" pin="1" pintype="passive"/>
       <node ref="R718" pin="1" pintype="passive"/>
     </net>
-    <net code="130" name="Net-(IC703-SS)" class="Default">
+    <net code="131" name="Net-(IC703-SS)" class="Default">
       <node ref="C721" pin="1" pintype="passive"/>
       <node ref="IC703" pin="11" pinfunction="SS_11" pintype="output"/>
     </net>
-    <net code="131" name="Net-(IC703-ST)" class="Default">
+    <net code="132" name="Net-(IC703-ST)" class="Default">
       <node ref="IC703" pin="9" pinfunction="ST_9" pintype="passive"/>
       <node ref="Q701" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R718" pin="2" pintype="passive"/>
       <node ref="R720" pin="2" pintype="passive"/>
     </net>
-    <net code="132" name="Net-(IC704-BS)" class="Default">
+    <net code="133" name="Net-(IC704-BS)" class="Default">
       <node ref="C723" pin="1" pintype="passive"/>
       <node ref="IC704" pin="1" pinfunction="BS_1" pintype="passive"/>
     </net>
-    <net code="133" name="Net-(IC704-FB)" class="Default">
+    <net code="134" name="Net-(IC704-FB)" class="Default">
       <node ref="C726" pin="1" pintype="passive"/>
       <node ref="IC704" pin="3" pinfunction="FB_3" pintype="input"/>
       <node ref="R721" pin="2" pintype="passive"/>
       <node ref="R722" pin="1" pintype="passive"/>
     </net>
-    <net code="134" name="Net-(IC704-LX)" class="Default">
+    <net code="135" name="Net-(IC704-LX)" class="Default">
       <node ref="C723" pin="2" pintype="passive"/>
       <node ref="IC704" pin="6" pinfunction="LX_6" pintype="passive"/>
       <node ref="L703" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="135" name="Net-(IC801-BTST)" class="Default">
+    <net code="136" name="Net-(IC801-BTST)" class="Default">
       <node ref="C804" pin="2" pintype="passive"/>
       <node ref="IC801" pin="15" pinfunction="BTST_15" pintype="passive"/>
     </net>
-    <net code="136" name="Net-(IC801-ICHG)" class="Default">
+    <net code="137" name="Net-(IC801-ICHG)" class="Default">
       <node ref="IC801" pin="4" pinfunction="ICHG_4" pintype="passive"/>
       <node ref="R803" pin="1" pintype="passive"/>
     </net>
-    <net code="137" name="Net-(IC801-PMID)" class="Default">
+    <net code="138" name="Net-(IC801-PMID)" class="Default">
       <node ref="C801" pin="1" pintype="passive"/>
       <node ref="IC801" pin="16" pinfunction="PMID_16" pintype="passive"/>
     </net>
-    <net code="138" name="Net-(IC801-TS)" class="Default">
+    <net code="139" name="Net-(IC801-TS)" class="Default">
       <node ref="IC801" pin="7" pinfunction="TS_7" pintype="passive"/>
       <node ref="R805" pin="2" pintype="passive"/>
       <node ref="R806" pin="1" pintype="passive"/>
       <node ref="TH801" pin="1" pintype="passive"/>
       <node ref="TP802" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="139" name="Net-(IC801-VSET)" class="Default">
+    <net code="140" name="Net-(IC801-VSET)" class="Default">
       <node ref="IC801" pin="9" pinfunction="VSET_9" pintype="passive"/>
       <node ref="R802" pin="1" pintype="passive"/>
     </net>
-    <net code="140" name="Net-(IC802-CT)" class="Default">
+    <net code="141" name="Net-(IC802-CT)" class="Default">
       <node ref="C806" pin="1" pintype="passive"/>
       <node ref="IC802" pin="6" pinfunction="CT_6" pintype="output"/>
     </net>
-    <net code="141" name="Net-(IC804-BAT)" class="Default">
+    <net code="142" name="Net-(IC804-BAT)" class="Default">
       <node ref="C808" pin="1" pintype="passive"/>
       <node ref="IC804" pin="5" pinfunction="BAT_5" pintype="input"/>
       <node ref="R815" pin="2" pintype="passive"/>
     </net>
-    <net code="142" name="Net-(IC804-Cout)" class="Default">
+    <net code="143" name="Net-(IC804-Cout)" class="Default">
       <node ref="IC804" pin="2" pinfunction="Cout_2" pintype="output"/>
       <node ref="Q801" pin="3" pinfunction="G_3" pintype="passive"/>
       <node ref="R809" pin="2" pintype="passive"/>
     </net>
-    <net code="143" name="Net-(IC804-Dout)" class="Default">
+    <net code="144" name="Net-(IC804-Dout)" class="Default">
       <node ref="IC804" pin="3" pinfunction="Dout_3" pintype="output"/>
       <node ref="Q802" pin="3" pinfunction="G_3" pintype="passive"/>
       <node ref="R810" pin="2" pintype="passive"/>
     </net>
-    <net code="144" name="Net-(IC804-V-)" class="Default">
+    <net code="145" name="Net-(IC804-V-)" class="Default">
       <node ref="IC804" pin="6" pinfunction="V-_6" pintype="input"/>
       <node ref="R808" pin="1" pintype="passive"/>
       <node ref="R814" pin="1" pintype="passive"/>
     </net>
-    <net code="145" name="Net-(IC901-Pad4)" class="Default">
+    <net code="146" name="Net-(IC901-Pad4)" class="Default">
       <node ref="IC901" pin="4" pintype="open_collector"/>
       <node ref="R909" pin="2" pintype="passive"/>
     </net>
-    <net code="146" name="Net-(IC1402-OSCI)" class="Default">
+    <net code="147" name="Net-(IC1402-OSCI)" class="Default">
       <node ref="IC1402" pin="1" pinfunction="OSCI_1" pintype="input"/>
       <node ref="Y1401" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="147" name="Net-(IC1402-OSCO)" class="Default">
+    <net code="148" name="Net-(IC1402-OSCO)" class="Default">
       <node ref="IC1402" pin="2" pinfunction="OSCO_2" pintype="output"/>
       <node ref="Y1401" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="148" name="Net-(IC1402-VDD)" class="Default">
+    <net code="149" name="Net-(IC1402-VDD)" class="Default">
       <node ref="C1401" pin="1" pintype="passive"/>
       <node ref="D1401" pin="3" pintype="passive"/>
       <node ref="IC1402" pin="8" pinfunction="VDD_8" pintype="power_in"/>
     </net>
-    <net code="149" name="Net-(IC1403-CBUS0)" class="Default">
+    <net code="150" name="Net-(IC1403-CBUS0)" class="Default">
       <node ref="IC1403" pin="12" pinfunction="CBUS0_12" pintype="bidirectional"/>
       <node ref="IC1405" pin="2" pinfunction="~{RE}_2" pintype="input"/>
       <node ref="IC1405" pin="3" pinfunction="DE_3" pintype="input"/>
       <node ref="R1408" pin="1" pintype="passive"/>
     </net>
-    <net code="150" name="Net-(IC1403-RXD)" class="Default">
+    <net code="151" name="Net-(IC1403-RXD)" class="Default">
       <node ref="IC1403" pin="2" pinfunction="RXD_2" pintype="input"/>
       <node ref="IC1405" pin="1" pinfunction="RO_1" pintype="output"/>
       <node ref="R1404" pin="2" pintype="passive"/>
     </net>
-    <net code="151" name="Net-(IC1403-TXD)" class="Default">
+    <net code="152" name="Net-(IC1403-TXD)" class="Default">
       <node ref="IC1403" pin="15" pinfunction="TXD_15" pintype="output"/>
       <node ref="IC1405" pin="4" pinfunction="DI_4" pintype="input"/>
     </net>
-    <net code="152" name="Net-(IC1403-USBDM)" class="Default">
+    <net code="153" name="Net-(IC1403-USBDM)" class="Default">
       <node ref="IC1403" pin="7" pinfunction="USBDM_7" pintype="bidirectional"/>
       <node ref="R1402" pin="2" pintype="passive"/>
     </net>
-    <net code="153" name="Net-(IC1403-USBDP)" class="Default">
+    <net code="154" name="Net-(IC1403-USBDP)" class="Default">
       <node ref="IC1403" pin="6" pinfunction="USBDP_6" pintype="bidirectional"/>
       <node ref="R1403" pin="2" pintype="passive"/>
     </net>
-    <net code="154" name="Net-(IC1403-~{RESET})" class="Default">
+    <net code="155" name="Net-(IC1403-~{RESET})" class="Default">
       <node ref="C1403" pin="1" pintype="passive"/>
       <node ref="IC1403" pin="9" pinfunction="~{RESET}_9" pintype="input"/>
       <node ref="R1401" pin="2" pintype="passive"/>
     </net>
-    <net code="155" name="Net-(IC1404-P0)" class="Default">
+    <net code="156" name="Net-(IC1404-P0)" class="Default">
       <node ref="IC1404" pin="10" pinfunction="P0_10" pintype="bidirectional"/>
       <node ref="IC1407" pin="1" pinfunction="A1_1" pintype="bidirectional"/>
     </net>
-    <net code="156" name="Net-(IC1404-P1)" class="Default">
+    <net code="157" name="Net-(IC1404-P1)" class="Default">
       <node ref="IC1404" pin="11" pinfunction="P1_11" pintype="bidirectional"/>
       <node ref="IC1407" pin="3" pinfunction="A2_3" pintype="bidirectional"/>
     </net>
-    <net code="157" name="Net-(IC1404-P2)" class="Default">
+    <net code="158" name="Net-(IC1404-P2)" class="Default">
       <node ref="IC1404" pin="12" pinfunction="P2_12" pintype="bidirectional"/>
       <node ref="IC1407" pin="4" pinfunction="A3_4" pintype="bidirectional"/>
     </net>
-    <net code="158" name="Net-(IC1404-P3)" class="Default">
+    <net code="159" name="Net-(IC1404-P3)" class="Default">
       <node ref="IC1404" pin="14" pinfunction="P3_14" pintype="bidirectional"/>
       <node ref="IC1407" pin="5" pinfunction="A4_5" pintype="bidirectional"/>
     </net>
-    <net code="159" name="Net-(IC1404-P4)" class="Default">
+    <net code="160" name="Net-(IC1404-P4)" class="Default">
       <node ref="IC1404" pin="16" pinfunction="P4_16" pintype="bidirectional"/>
       <node ref="IC1407" pin="6" pinfunction="A5_6" pintype="bidirectional"/>
     </net>
-    <net code="160" name="Net-(IC1404-P5)" class="Default">
+    <net code="161" name="Net-(IC1404-P5)" class="Default">
       <node ref="IC1404" pin="17" pinfunction="P5_17" pintype="bidirectional"/>
       <node ref="IC1407" pin="7" pinfunction="A6_7" pintype="bidirectional"/>
     </net>
-    <net code="161" name="Net-(IC1404-P6)" class="Default">
+    <net code="162" name="Net-(IC1404-P6)" class="Default">
       <node ref="IC1404" pin="19" pinfunction="P6_19" pintype="bidirectional"/>
       <node ref="IC1407" pin="8" pinfunction="A7_8" pintype="bidirectional"/>
     </net>
-    <net code="162" name="Net-(IC1404-P7)" class="Default">
+    <net code="163" name="Net-(IC1404-P7)" class="Default">
       <node ref="IC1404" pin="20" pinfunction="P7_20" pintype="bidirectional"/>
       <node ref="IC1407" pin="9" pinfunction="A8_9" pintype="bidirectional"/>
     </net>
-    <net code="163" name="Net-(IC1406-B1)" class="Default">
+    <net code="164" name="Net-(IC1406-B1)" class="Default">
       <node ref="IC1406" pin="8" pinfunction="B1_8" pintype="bidirectional"/>
       <node ref="R1406" pin="2" pintype="passive"/>
       <node ref="X1401" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="164" name="Net-(IC1406-B2)" class="Default">
+    <net code="165" name="Net-(IC1406-B2)" class="Default">
       <node ref="IC1406" pin="1" pinfunction="B2_1" pintype="bidirectional"/>
       <node ref="R1407" pin="2" pintype="passive"/>
       <node ref="X1401" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
     </net>
-    <net code="165" name="Net-(IC1407-B1)" class="Default">
+    <net code="166" name="Net-(IC1407-B1)" class="Default">
       <node ref="IC1407" pin="20" pinfunction="B1_20" pintype="bidirectional"/>
       <node ref="X1402" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
     </net>
-    <net code="166" name="Net-(IC1407-B2)" class="Default">
+    <net code="167" name="Net-(IC1407-B2)" class="Default">
       <node ref="IC1407" pin="18" pinfunction="B2_18" pintype="bidirectional"/>
       <node ref="X1402" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
     </net>
-    <net code="167" name="Net-(IC1407-B3)" class="Default">
+    <net code="168" name="Net-(IC1407-B3)" class="Default">
       <node ref="IC1407" pin="17" pinfunction="B3_17" pintype="bidirectional"/>
       <node ref="X1402" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
     </net>
-    <net code="168" name="Net-(IC1407-B4)" class="Default">
+    <net code="169" name="Net-(IC1407-B4)" class="Default">
       <node ref="IC1407" pin="16" pinfunction="B4_16" pintype="bidirectional"/>
       <node ref="X1402" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
     </net>
-    <net code="169" name="Net-(IC1407-B5)" class="Default">
+    <net code="170" name="Net-(IC1407-B5)" class="Default">
       <node ref="IC1407" pin="15" pinfunction="B5_15" pintype="bidirectional"/>
       <node ref="X1402" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
     </net>
-    <net code="170" name="Net-(IC1407-B6)" class="Default">
+    <net code="171" name="Net-(IC1407-B6)" class="Default">
       <node ref="IC1407" pin="14" pinfunction="B6_14" pintype="bidirectional"/>
       <node ref="X1402" pin="7" pinfunction="Pin_7_7" pintype="passive"/>
     </net>
-    <net code="171" name="Net-(IC1407-B7)" class="Default">
+    <net code="172" name="Net-(IC1407-B7)" class="Default">
       <node ref="IC1407" pin="13" pinfunction="B7_13" pintype="bidirectional"/>
       <node ref="X1402" pin="8" pinfunction="Pin_8_8" pintype="passive"/>
     </net>
-    <net code="172" name="Net-(IC1407-B8)" class="Default">
+    <net code="173" name="Net-(IC1407-B8)" class="Default">
       <node ref="IC1407" pin="12" pinfunction="B8_12" pintype="bidirectional"/>
       <node ref="X1402" pin="9" pinfunction="Pin_9_9" pintype="passive"/>
     </net>
-    <net code="173" name="Net-(IC1501-BOOT)" class="Default">
+    <net code="174" name="Net-(IC1501-BOOT)" class="Default">
       <node ref="C1505" pin="2" pintype="passive"/>
       <node ref="IC1501" pin="1" pinfunction="BOOT_1" pintype="passive"/>
     </net>
-    <net code="174" name="Net-(IC1501-FB)" class="Default">
+    <net code="175" name="Net-(IC1501-FB)" class="Default">
       <node ref="C1506" pin="2" pintype="passive"/>
       <node ref="IC1501" pin="4" pinfunction="FB_4" pintype="input"/>
       <node ref="R1504" pin="2" pintype="passive"/>
       <node ref="R1505" pin="1" pintype="passive"/>
       <node ref="TP1501" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="175" name="Net-(IC1501-~{EN1})" class="Default">
+    <net code="176" name="Net-(IC1501-~{EN1})" class="Default">
       <node ref="IC1501" pin="3" pinfunction="~{EN1}_3" pintype="input"/>
       <node ref="R1503" pin="1" pintype="passive"/>
     </net>
-    <net code="176" name="Net-(IC1601-Pad1)" class="Default">
+    <net code="177" name="Net-(IC1601-Pad1)" class="Default">
       <node ref="IC1601" pin="1" pintype="passive"/>
       <node ref="R1603" pin="1" pintype="passive"/>
     </net>
-    <net code="177" name="Net-(IC1701-CRFILT)" class="Default">
+    <net code="178" name="Net-(IC1701-CRFILT)" class="Default">
       <node ref="C1711" pin="1" pintype="passive"/>
       <node ref="IC1701" pin="14" pinfunction="CRFILT_14" pintype="passive"/>
     </net>
-    <net code="178" name="Net-(IC1701-HS_IND/CFG_SEL1)" class="Default">
+    <net code="179" name="Net-(IC1701-HS_IND/CFG_SEL1)" class="Default">
       <node ref="IC1701" pin="25" pinfunction="HS_IND/CFG_SEL1_25" pintype="bidirectional"/>
       <node ref="R1708" pin="2" pintype="passive"/>
     </net>
-    <net code="179" name="Net-(IC1701-PLLFILT)" class="Default">
+    <net code="180" name="Net-(IC1701-PLLFILT)" class="Default">
       <node ref="C1709" pin="1" pintype="passive"/>
       <node ref="IC1701" pin="34" pinfunction="PLLFILT_34" pintype="passive"/>
     </net>
-    <net code="180" name="Net-(IC1701-RBIAS)" class="Default">
+    <net code="181" name="Net-(IC1701-RBIAS)" class="Default">
       <node ref="IC1701" pin="35" pinfunction="RBIAS_35" pintype="passive"/>
       <node ref="R1705" pin="1" pintype="passive"/>
     </net>
-    <net code="181" name="Net-(IC1701-SDA/SMBDATA/NON_REM1)" class="I2C,Default">
+    <net code="182" name="Net-(IC1701-SDA/SMBDATA/NON_REM1)" class="I2C,Default">
       <node ref="IC1701" pin="22" pinfunction="SDA/SMBDATA/NON_REM1_22" pintype="bidirectional"/>
       <node ref="R1704" pin="2" pintype="passive"/>
     </net>
-    <net code="182" name="Net-(IC1701-SUSP_IND/LOCAL_PWR/NON_REM0)" class="Default">
+    <net code="183" name="Net-(IC1701-SUSP_IND/LOCAL_PWR/NON_REM0)" class="Default">
       <node ref="IC1701" pin="28" pinfunction="SUSP_IND/LOCAL_PWR/NON_REM0_28" pintype="bidirectional"/>
       <node ref="R1701" pin="1" pintype="passive"/>
     </net>
-    <net code="183" name="Net-(IC1701-XTALIN/CLKIN)" class="Default">
+    <net code="184" name="Net-(IC1701-XTALIN/CLKIN)" class="Default">
       <node ref="C1701" pin="2" pintype="passive"/>
       <node ref="IC1701" pin="33" pinfunction="XTALIN/CLKIN_33" pintype="input"/>
       <node ref="R1702" pin="1" pintype="passive"/>
       <node ref="Y1701" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="184" name="Net-(IC1701-XTALOUT)" class="Default">
+    <net code="185" name="Net-(IC1701-XTALOUT)" class="Default">
       <node ref="C1702" pin="2" pintype="passive"/>
       <node ref="IC1701" pin="32" pinfunction="XTALOUT_32" pintype="output"/>
       <node ref="R1702" pin="2" pintype="passive"/>
       <node ref="Y1701" pin="3" pinfunction="3_3" pintype="passive"/>
     </net>
-    <net code="185" name="Net-(IC1701-~{RESET})" class="Default">
+    <net code="186" name="Net-(IC1701-~{RESET})" class="Default">
       <node ref="C1703" pin="1" pintype="passive"/>
       <node ref="IC1701" pin="26" pinfunction="~{RESET}_26" pintype="input"/>
       <node ref="R1703" pin="2" pintype="passive"/>
     </net>
-    <net code="186" name="Net-(IC1702-OUT)" class="Default">
+    <net code="187" name="Net-(IC1702-OUT)" class="Default">
       <node ref="C1713" pin="1" pintype="passive"/>
       <node ref="IC1702" pin="4" pinfunction="OUT_4" pintype="passive"/>
       <node ref="X1701" pin="1" pinfunction="VBUS_1" pintype="power_in"/>
     </net>
-    <net code="187" name="Net-(JP801-Pin_1)" class="Default">
+    <net code="188" name="Net-(JP801-Pin_1)" class="Default">
       <node ref="JP801" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="Q803" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R814" pin="2" pintype="passive"/>
     </net>
-    <net code="188" name="Net-(JP1401-B)" class="Default">
+    <net code="189" name="Net-(JP1401-B)" class="Default">
       <node ref="JP1401" pin="2" pinfunction="B_2" pintype="passive"/>
       <node ref="R1405" pin="1" pintype="passive"/>
     </net>
-    <net code="189" name="Net-(JP1801-Pin_2)" class="Default">
+    <net code="190" name="Net-(JP1801-Pin_2)" class="Default">
       <node ref="JP1801" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="M1801" pin="8" pinfunction="IO9_8" pintype="bidirectional"/>
     </net>
-    <net code="190" name="Net-(LED901-K)" class="Default">
+    <net code="191" name="Net-(LED901-K)" class="Default">
       <node ref="LED901" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R903" pin="1" pintype="passive"/>
     </net>
-    <net code="191" name="Net-(LED902-K)" class="Default">
+    <net code="192" name="Net-(LED902-K)" class="Default">
       <node ref="LED902" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R909" pin="1" pintype="passive"/>
     </net>
-    <net code="192" name="Net-(LED1001-K)" class="Default">
+    <net code="193" name="Net-(LED1001-K)" class="Default">
       <node ref="LED1001" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R1001" pin="1" pintype="passive"/>
     </net>
-    <net code="193" name="Net-(LED1101-K)" class="Default">
+    <net code="194" name="Net-(LED1101-K)" class="Default">
       <node ref="LED1101" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R1101" pin="1" pintype="passive"/>
     </net>
-    <net code="194" name="Net-(LED1201-K)" class="Default">
+    <net code="195" name="Net-(LED1201-K)" class="Default">
       <node ref="LED1201" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R1201" pin="1" pintype="passive"/>
     </net>
-    <net code="195" name="Net-(LED1202-A)" class="Default">
+    <net code="196" name="Net-(LED1202-A)" class="Default">
       <node ref="LED1202" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R1202" pin="2" pintype="passive"/>
     </net>
-    <net code="196" name="Net-(LED1301-K)" class="Default">
+    <net code="197" name="Net-(LED1301-K)" class="Default">
       <node ref="LED1301" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R1303" pin="1" pintype="passive"/>
     </net>
-    <net code="197" name="Net-(LED1801-K)" class="Default">
+    <net code="198" name="Net-(LED1801-K)" class="Default">
       <node ref="LED1801" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="R1801" pin="1" pintype="passive"/>
     </net>
-    <net code="198" name="Net-(M901A-Global-EN)" class="Default">
+    <net code="199" name="Net-(M901A-Global-EN)" class="Default">
       <node ref="M901" pin="99" pinfunction="Global-EN_99" pintype="input"/>
       <node ref="SW901" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="199" name="Net-(M901A-~{BT-Disable})" class="Default">
+    <net code="200" name="Net-(M901A-~{BT-Disable})" class="Default">
       <node ref="M901" pin="91" pinfunction="~{BT-Disable}_91" pintype="input"/>
       <node ref="R907" pin="2" pintype="passive"/>
     </net>
-    <net code="200" name="Net-(M901A-~{EEPROM-WP})" class="Default">
+    <net code="201" name="Net-(M901A-~{EEPROM-WP})" class="Default">
       <node ref="M901" pin="20" pinfunction="~{EEPROM-WP}_20" pintype="bidirectional"/>
       <node ref="R906" pin="1" pintype="passive"/>
     </net>
-    <net code="201" name="Net-(M901A-~{LED-Activity})" class="Default">
+    <net code="202" name="Net-(M901A-~{LED-Activity})" class="Default">
       <node ref="M901" pin="21" pinfunction="~{LED-Activity}_21" pintype="open_collector"/>
       <node ref="R903" pin="2" pintype="passive"/>
     </net>
-    <net code="202" name="Net-(M901A-~{LED-PWR})" class="Default">
+    <net code="203" name="Net-(M901A-~{LED-PWR})" class="Default">
       <node ref="IC901" pin="2" pintype="input"/>
       <node ref="M901" pin="95" pinfunction="~{LED-PWR}_95" pintype="output"/>
     </net>
-    <net code="203" name="Net-(M901A-~{RPIBOOT})" class="Default">
+    <net code="204" name="Net-(M901A-~{RPIBOOT})" class="Default">
       <node ref="M901" pin="93" pinfunction="~{RPIBOOT}_93" pintype="input"/>
       <node ref="R908" pin="2" pintype="passive"/>
     </net>
-    <net code="204" name="Net-(M901A-~{WiFi-Disable})" class="Default">
+    <net code="205" name="Net-(M901A-~{WiFi-Disable})" class="Default">
       <node ref="M901" pin="89" pinfunction="~{WiFi-Disable}_89" pintype="input"/>
       <node ref="R902" pin="2" pintype="passive"/>
     </net>
-    <net code="205" name="Net-(M1201-P0.05/AIN1)" class="Default">
+    <net code="206" name="Net-(M1201-P0.05/AIN1)" class="Default">
       <node ref="M1201" pin="6" pinfunction="P0.05/AIN1_6" pintype="bidirectional"/>
       <node ref="R1202" pin="1" pintype="passive"/>
     </net>
-    <net code="206" name="Net-(M1301-RxD)" class="Default">
+    <net code="207" name="Net-(M1301-RxD)" class="Default">
       <node ref="M1301" pin="18" pinfunction="RxD_18" pintype="input"/>
       <node ref="R1302" pin="2" pintype="passive"/>
     </net>
-    <net code="207" name="Net-(M1301-TxD)" class="Default">
+    <net code="208" name="Net-(M1301-TxD)" class="Default">
       <node ref="M1301" pin="19" pinfunction="TxD_19" pintype="output"/>
       <node ref="R1301" pin="2" pintype="passive"/>
     </net>
-    <net code="208" name="Net-(M1601-ADJ)" class="Default">
+    <net code="209" name="Net-(M1601-ADJ)" class="Default">
       <node ref="M1601" pin="9" pinfunction="ADJ_9" pintype="input"/>
       <node ref="R1601" pin="2" pintype="passive"/>
       <node ref="R1602" pin="1" pintype="passive"/>
     </net>
-    <net code="209" name="Net-(M1601-AT-DET)" class="Default">
+    <net code="210" name="Net-(M1601-AT-DET)" class="Default">
       <node ref="IC1601" pin="2" pintype="passive"/>
       <node ref="M1601" pin="3" pinfunction="AT-DET_3" pintype="output"/>
     </net>
-    <net code="210" name="Net-(M1801-IO2)" class="Default">
+    <net code="211" name="Net-(M1801-IO2)" class="Default">
       <node ref="M1801" pin="16" pinfunction="IO2_16" pintype="bidirectional"/>
       <node ref="R1804" pin="2" pintype="passive"/>
     </net>
-    <net code="211" name="Net-(M1801-IO8)" class="Default">
+    <net code="212" name="Net-(M1801-IO8)" class="Default">
       <node ref="M1801" pin="7" pinfunction="IO8_7" pintype="bidirectional"/>
       <node ref="R1803" pin="2" pintype="passive"/>
     </net>
-    <net code="212" name="Net-(M1801-IO20/RXD)" class="Default">
+    <net code="213" name="Net-(M1801-IO20/RXD)" class="Default">
       <node ref="M1801" pin="11" pinfunction="IO20/RXD_11" pintype="bidirectional"/>
       <node ref="X1801" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
     </net>
-    <net code="213" name="Net-(M1801-IO21/TXD)" class="Default">
+    <net code="214" name="Net-(M1801-IO21/TXD)" class="Default">
       <node ref="M1801" pin="12" pinfunction="IO21/TXD_12" pintype="bidirectional"/>
       <node ref="X1801" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
     </net>
-    <net code="214" name="Net-(Q601-D)" class="Default">
+    <net code="215" name="Net-(Q601-D)" class="Default">
       <node ref="Q601" pin="2" pinfunction="D_2" pintype="passive"/>
       <node ref="X601" pin="1" pintype="passive"/>
     </net>
-    <net code="215" name="Net-(Q601-G)" class="Default">
+    <net code="216" name="Net-(Q601-G)" class="Default">
       <node ref="Q601" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R612" pin="1" pintype="passive"/>
     </net>
-    <net code="216" name="Net-(Q801-D-Pad1)" class="Default">
+    <net code="217" name="Net-(Q801-D-Pad1)" class="Default">
       <node ref="Q801" pin="1" pinfunction="D_1" pintype="passive"/>
       <node ref="Q801" pin="2" pinfunction="D_2" pintype="passive"/>
       <node ref="Q801" pin="5" pinfunction="D_5" pintype="passive"/>
@@ -18377,62 +18190,62 @@
       <node ref="Q802" pin="6" pinfunction="D_6" pintype="passive"/>
       <node ref="Q802" pin="8" pinfunction="D_8" pintype="passive"/>
     </net>
-    <net code="217" name="Net-(Q803-G)" class="Default">
+    <net code="218" name="Net-(Q803-G)" class="Default">
       <node ref="Q803" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R812" pin="2" pintype="passive"/>
       <node ref="R813" pin="2" pintype="passive"/>
     </net>
-    <net code="218" name="Net-(Q1001-D)" class="Default">
+    <net code="219" name="Net-(Q1001-D)" class="Default">
       <node ref="Q1001" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R1001" pin="2" pintype="passive"/>
     </net>
-    <net code="219" name="Net-(Q1101-D)" class="Default">
+    <net code="220" name="Net-(Q1101-D)" class="Default">
       <node ref="Q1101" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R1101" pin="2" pintype="passive"/>
     </net>
-    <net code="220" name="Net-(Q1201-D)" class="Default">
+    <net code="221" name="Net-(Q1201-D)" class="Default">
       <node ref="Q1201" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R1201" pin="2" pintype="passive"/>
     </net>
-    <net code="221" name="Net-(Q1301-D)" class="Default">
+    <net code="222" name="Net-(Q1301-D)" class="Default">
       <node ref="Q1301" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R1303" pin="2" pintype="passive"/>
     </net>
-    <net code="222" name="Net-(Q1801-D)" class="Default">
+    <net code="223" name="Net-(Q1801-D)" class="Default">
       <node ref="Q1801" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="R1801" pin="2" pintype="passive"/>
     </net>
-    <net code="223" name="Net-(R901-Pad2)" class="Default">
+    <net code="224" name="Net-(R901-Pad2)" class="Default">
       <node ref="R901" pin="2" pintype="passive"/>
       <node ref="SW901" pin="2" pinfunction="2_2" pintype="passive"/>
     </net>
-    <net code="224" name="Net-(X1501-PEDET)" class="Default">
+    <net code="225" name="Net-(X1501-PEDET)" class="Default">
       <node ref="R1507" pin="1" pintype="passive"/>
       <node ref="X1501" pin="69" pinfunction="PEDET_69" pintype="passive"/>
     </net>
-    <net code="225" name="Net-(X1501-~{PEWAKE})" class="Default">
+    <net code="226" name="Net-(X1501-~{PEWAKE})" class="Default">
       <node ref="R1506" pin="2" pintype="passive"/>
       <node ref="X1501" pin="54" pinfunction="~{PEWAKE}_54" pintype="bidirectional"/>
     </net>
-    <net code="226" name="Net-(X1601-LED1-)" class="Default">
+    <net code="227" name="Net-(X1601-LED1-)" class="Default">
       <node ref="R1606" pin="2" pintype="passive"/>
       <node ref="X1601" pin="15" pinfunction="LED1-_15" pintype="passive"/>
     </net>
-    <net code="227" name="Net-(X1601-LED2+)" class="Default">
+    <net code="228" name="Net-(X1601-LED2+)" class="Default">
       <node ref="R1605" pin="2" pintype="passive"/>
       <node ref="X1601" pin="13" pinfunction="LED2+_13" pintype="passive"/>
     </net>
-    <net code="228" name="Net-(X1601-MXCT1)" class="Default">
+    <net code="229" name="Net-(X1601-MXCT1)" class="Default">
       <node ref="C1605" pin="1" pintype="passive"/>
       <node ref="X1601" pin="12" pinfunction="MXCT1_12" pintype="passive"/>
       <node ref="X1601" pin="6" pinfunction="MXCT2_6" pintype="passive"/>
     </net>
-    <net code="229" name="Net-(X1601-MXCT3)" class="Default">
+    <net code="230" name="Net-(X1601-MXCT3)" class="Default">
       <node ref="C1606" pin="1" pintype="passive"/>
       <node ref="X1601" pin="1" pinfunction="MXCT3_1" pintype="passive"/>
       <node ref="X1601" pin="7" pinfunction="MXCT4_7" pintype="passive"/>
     </net>
-    <net code="230" name="V_{In}" class="Default">
+    <net code="231" name="V_{In}" class="Default">
       <node ref="C1501" pin="1" pintype="passive"/>
       <node ref="C1502" pin="1" pintype="passive"/>
       <node ref="C1503" pin="1" pintype="passive"/>
@@ -18452,144 +18265,141 @@
       <node ref="R702" pin="1" pintype="passive"/>
       <node ref="TP603" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="231" name="unconnected-(AE901-A-Pad1)" class="Default">
+    <net code="232" name="unconnected-(AE901-A-Pad1)" class="Default">
       <node ref="AE901" pin="1" pinfunction="A_1" pintype="input+no_connect"/>
     </net>
-    <net code="232" name="unconnected-(AE1001-A-Pad1)" class="Default">
+    <net code="233" name="unconnected-(AE1001-A-Pad1)" class="Default">
       <node ref="AE1001" pin="1" pinfunction="A_1" pintype="input+no_connect"/>
     </net>
-    <net code="233" name="unconnected-(AE1101-A-Pad1)" class="Default">
+    <net code="234" name="unconnected-(AE1101-A-Pad1)" class="Default">
       <node ref="AE1101" pin="1" pinfunction="A_1" pintype="input+no_connect"/>
     </net>
-    <net code="234" name="unconnected-(AE1201-A-Pad1)" class="Default">
+    <net code="235" name="unconnected-(AE1201-A-Pad1)" class="Default">
       <node ref="AE1201" pin="1" pinfunction="A_1" pintype="input+no_connect"/>
     </net>
-    <net code="235" name="unconnected-(AE1301-A-Pad1)" class="Default">
+    <net code="236" name="unconnected-(AE1301-A-Pad1)" class="Default">
       <node ref="AE1301" pin="1" pinfunction="A_1" pintype="input+no_connect"/>
     </net>
-    <net code="236" name="unconnected-(AE1801-A-Pad1)" class="Default">
+    <net code="237" name="unconnected-(AE1801-A-Pad1)" class="Default">
       <node ref="AE1801" pin="1" pinfunction="A_1" pintype="input+no_connect"/>
     </net>
-    <net code="237" name="unconnected-(H901-Pad1)" class="Default">
+    <net code="238" name="unconnected-(H901-Pad1)" class="Default">
       <node ref="H901" pin="1" pinfunction="1_1" pintype="input+no_connect"/>
     </net>
-    <net code="238" name="unconnected-(H902-Pad1)" class="Default">
+    <net code="239" name="unconnected-(H902-Pad1)" class="Default">
       <node ref="H902" pin="1" pinfunction="1_1" pintype="input+no_connect"/>
     </net>
-    <net code="239" name="unconnected-(H903-Pad1)" class="Default">
+    <net code="240" name="unconnected-(H903-Pad1)" class="Default">
       <node ref="H903" pin="1" pinfunction="1_1" pintype="input+no_connect"/>
     </net>
-    <net code="240" name="unconnected-(IC801-NC-Pad8)" class="Default">
+    <net code="241" name="unconnected-(IC801-NC-Pad8)" class="Default">
       <node ref="IC801" pin="8" pinfunction="NC_8" pintype="no_connect"/>
     </net>
-    <net code="241" name="unconnected-(IC804-NC-Pad1)" class="Default">
+    <net code="242" name="unconnected-(IC804-NC-Pad1)" class="Default">
       <node ref="IC804" pin="1" pinfunction="NC_1" pintype="no_connect"/>
     </net>
-    <net code="242" name="unconnected-(IC901-NC-Pad1)" class="Default">
+    <net code="243" name="unconnected-(IC901-NC-Pad1)" class="Default">
       <node ref="IC901" pin="1" pinfunction="NC_1" pintype="free"/>
     </net>
-    <net code="243" name="unconnected-(IC1401-NC-Pad1)" class="Default">
+    <net code="244" name="unconnected-(IC1401-NC-Pad1)" class="Default">
       <node ref="IC1401" pin="1" pinfunction="NC_1" pintype="no_connect"/>
     </net>
-    <net code="244" name="unconnected-(IC1401-NC-Pad2)" class="Default">
+    <net code="245" name="unconnected-(IC1401-NC-Pad2)" class="Default">
       <node ref="IC1401" pin="2" pinfunction="NC_2" pintype="no_connect"/>
     </net>
-    <net code="245" name="unconnected-(IC1401-NC-Pad3)" class="Default">
+    <net code="246" name="unconnected-(IC1401-NC-Pad3)" class="Default">
       <node ref="IC1401" pin="3" pinfunction="NC_3" pintype="no_connect"/>
     </net>
-    <net code="246" name="unconnected-(IC1401-NC-Pad7)" class="Default">
+    <net code="247" name="unconnected-(IC1401-NC-Pad7)" class="Default">
       <node ref="IC1401" pin="7" pinfunction="NC_7" pintype="no_connect"/>
     </net>
-    <net code="247" name="unconnected-(IC1402-CLKO-Pad7)" class="Default">
+    <net code="248" name="unconnected-(IC1402-CLKO-Pad7)" class="Default">
       <node ref="IC1402" pin="7" pinfunction="CLKO_7" pintype="output+no_connect"/>
     </net>
-    <net code="248" name="unconnected-(IC1402-~{INT}-Pad3)" class="Default">
+    <net code="249" name="unconnected-(IC1402-~{INT}-Pad3)" class="Default">
       <node ref="IC1402" pin="3" pinfunction="~{INT}_3" pintype="output+no_connect"/>
     </net>
-    <net code="249" name="unconnected-(IC1403-CBUS1-Pad11)" class="Default">
+    <net code="250" name="unconnected-(IC1403-CBUS1-Pad11)" class="Default">
       <node ref="IC1403" pin="11" pinfunction="CBUS1_11" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="250" name="unconnected-(IC1403-CBUS2-Pad5)" class="Default">
+    <net code="251" name="unconnected-(IC1403-CBUS2-Pad5)" class="Default">
       <node ref="IC1403" pin="5" pinfunction="CBUS2_5" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="251" name="unconnected-(IC1403-CBUS3-Pad14)" class="Default">
+    <net code="252" name="unconnected-(IC1403-CBUS3-Pad14)" class="Default">
       <node ref="IC1403" pin="14" pinfunction="CBUS3_14" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="252" name="unconnected-(IC1403-~{CTS}-Pad4)" class="Default">
+    <net code="253" name="unconnected-(IC1403-~{CTS}-Pad4)" class="Default">
       <node ref="IC1403" pin="4" pinfunction="~{CTS}_4" pintype="input+no_connect"/>
     </net>
-    <net code="253" name="unconnected-(IC1403-~{RTS}-Pad16)" class="Default">
+    <net code="254" name="unconnected-(IC1403-~{RTS}-Pad16)" class="Default">
       <node ref="IC1403" pin="16" pinfunction="~{RTS}_16" pintype="output+no_connect"/>
     </net>
-    <net code="254" name="unconnected-(IC1404-NC-Pad3)" class="Default">
+    <net code="255" name="unconnected-(IC1404-NC-Pad3)" class="Default">
       <node ref="IC1404" pin="3" pinfunction="NC_3" pintype="no_connect"/>
     </net>
-    <net code="255" name="unconnected-(IC1404-NC-Pad8)" class="Default">
+    <net code="256" name="unconnected-(IC1404-NC-Pad8)" class="Default">
       <node ref="IC1404" pin="8" pinfunction="NC_8" pintype="no_connect"/>
     </net>
-    <net code="256" name="unconnected-(IC1404-NC-Pad13)" class="Default">
+    <net code="257" name="unconnected-(IC1404-NC-Pad13)" class="Default">
       <node ref="IC1404" pin="13" pinfunction="NC_13" pintype="no_connect"/>
     </net>
-    <net code="257" name="unconnected-(IC1404-NC-Pad18)" class="Default">
+    <net code="258" name="unconnected-(IC1404-NC-Pad18)" class="Default">
       <node ref="IC1404" pin="18" pinfunction="NC_18" pintype="no_connect"/>
     </net>
-    <net code="258" name="unconnected-(IC1404-~{INT}-Pad1)" class="Default">
+    <net code="259" name="unconnected-(IC1404-~{INT}-Pad1)" class="Default">
       <node ref="IC1404" pin="1" pinfunction="~{INT}_1" pintype="open_collector+no_connect"/>
     </net>
-    <net code="259" name="unconnected-(IC1501-PG-Pad2)" class="Default">
+    <net code="260" name="unconnected-(IC1501-PG-Pad2)" class="Default">
       <node ref="IC1501" pin="2" pinfunction="PG_2" pintype="output+no_connect"/>
     </net>
-    <net code="260" name="unconnected-(IC1701-PRTPWR1/BC_EN1-Pad12)" class="Default">
+    <net code="261" name="unconnected-(IC1701-PRTPWR1/BC_EN1-Pad12)" class="Default">
       <node ref="IC1701" pin="12" pinfunction="PRTPWR1/BC_EN1_12" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="261" name="unconnected-(IC1701-PRTPWR3/BC_EN3-Pad18)" class="Default">
+    <net code="262" name="unconnected-(IC1701-PRTPWR3/BC_EN3-Pad18)" class="Default">
       <node ref="IC1701" pin="18" pinfunction="PRTPWR3/BC_EN3_18" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="262" name="unconnected-(IC1701-PRTPWR4/BC_EN4-Pad20)" class="Default">
+    <net code="263" name="unconnected-(IC1701-PRTPWR4/BC_EN4-Pad20)" class="Default">
       <node ref="IC1701" pin="20" pinfunction="PRTPWR4/BC_EN4_20" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="263" name="unconnected-(IC1701-TEST-Pad11)" class="Default">
+    <net code="264" name="unconnected-(IC1701-TEST-Pad11)" class="Default">
       <node ref="IC1701" pin="11" pinfunction="TEST_11" pintype="no_connect"/>
     </net>
-    <net code="264" name="unconnected-(IC1701-~{OCS1}-Pad13)" class="Default">
+    <net code="265" name="unconnected-(IC1701-~{OCS1}-Pad13)" class="Default">
       <node ref="IC1701" pin="13" pinfunction="~{OCS1}_13" pintype="input+no_connect"/>
     </net>
-    <net code="265" name="unconnected-(IC1701-~{OCS2}-Pad17)" class="Default">
+    <net code="266" name="unconnected-(IC1701-~{OCS2}-Pad17)" class="Default">
       <node ref="IC1701" pin="17" pinfunction="~{OCS2}_17" pintype="input+no_connect"/>
     </net>
-    <net code="266" name="unconnected-(IC1701-~{OCS3}-Pad19)" class="Default">
+    <net code="267" name="unconnected-(IC1701-~{OCS3}-Pad19)" class="Default">
       <node ref="IC1701" pin="19" pinfunction="~{OCS3}_19" pintype="input+no_connect"/>
     </net>
-    <net code="267" name="unconnected-(IC1701-~{OCS4}-Pad21)" class="Default">
+    <net code="268" name="unconnected-(IC1701-~{OCS4}-Pad21)" class="Default">
       <node ref="IC1701" pin="21" pinfunction="~{OCS4}_21" pintype="input+no_connect"/>
     </net>
-    <net code="268" name="unconnected-(M901A-+1V8-Pad88)" class="Default">
+    <net code="269" name="unconnected-(M901A-+1V8-Pad88)" class="Default">
       <node ref="M901" pin="88" pinfunction="+1V8_88" pintype="power_out+no_connect"/>
       <node ref="M901" pin="90" pinfunction="+1V8_90" pintype="power_out+no_connect"/>
     </net>
-    <net code="269" name="unconnected-(M901A-AnalogIP0-Pad96)" class="Default">
+    <net code="270" name="unconnected-(M901A-AnalogIP0-Pad96)" class="Default">
       <node ref="M901" pin="96" pinfunction="AnalogIP0_96" pintype="passive+no_connect"/>
     </net>
-    <net code="270" name="unconnected-(M901A-AnalogIP1-Pad94)" class="Default">
+    <net code="271" name="unconnected-(M901A-AnalogIP1-Pad94)" class="Default">
       <node ref="M901" pin="94" pinfunction="AnalogIP1_94" pintype="passive+no_connect"/>
     </net>
-    <net code="271" name="unconnected-(M901A-Camera-GPIO-Pad97)" class="Default">
+    <net code="272" name="unconnected-(M901A-Camera-GPIO-Pad97)" class="Default">
       <node ref="M901" pin="97" pinfunction="Camera-GPIO_97" pintype="passive+no_connect"/>
     </net>
-    <net code="272" name="unconnected-(M901A-Ethernet-SYNC-IN(1V8)-Pad16)" class="Default">
+    <net code="273" name="unconnected-(M901A-Ethernet-SYNC-IN(1V8)-Pad16)" class="Default">
       <node ref="M901" pin="16" pinfunction="Ethernet-SYNC-IN(1V8)_16" pintype="input+no_connect"/>
     </net>
-    <net code="273" name="unconnected-(M901A-Ethernet-SYNC-OUT(1V8)-Pad18)" class="Default">
+    <net code="274" name="unconnected-(M901A-Ethernet-SYNC-OUT(1V8)-Pad18)" class="Default">
       <node ref="M901" pin="18" pinfunction="Ethernet-SYNC-OUT(1V8)_18" pintype="input+no_connect"/>
     </net>
-    <net code="274" name="unconnected-(M901A-GPIO18-Pad49)" class="Default">
+    <net code="275" name="unconnected-(M901A-GPIO18-Pad49)" class="Default">
       <node ref="M901" pin="49" pinfunction="GPIO18_49" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="275" name="unconnected-(M901A-GPIO23-Pad47)" class="Default">
+    <net code="276" name="unconnected-(M901A-GPIO23-Pad47)" class="Default">
       <node ref="M901" pin="47" pinfunction="GPIO23_47" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="276" name="unconnected-(M901A-RUN-PG-Pad92)" class="Default">
-      <node ref="M901" pin="92" pinfunction="RUN-PG_92" pintype="passive+no_connect"/>
     </net>
     <net code="277" name="unconnected-(M901A-Reserved-Pad76)" class="Default">
       <node ref="M901" pin="76" pinfunction="Reserved_76" pintype="no_connect"/>
