@@ -1,5 +1,5 @@
 #!/bin/bash
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (c) 2026 Daniel Kampert
 #
 # Sets up a Raspberry Pi as flashing station for the CM4 of the IoT-Gateway

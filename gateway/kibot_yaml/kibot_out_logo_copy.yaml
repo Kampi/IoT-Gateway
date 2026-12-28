@@ -13,9 +13,10 @@ outputs:
     files:
       - source: @SOURCE@
         source_type: files
+        dest: Logos
 
 definitions:
   NAME: copy_logo
   COMMENT: Copy logo files
   OUTDIR: .
-  SOURCE: Logos/Logo.png
+  SOURCE: ../docs/logo/Logo.png

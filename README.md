@@ -4,7 +4,7 @@
 
 **Open-source smart home and IoT gateway based on the Raspberry Pi Compute Module 4**
 
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/license/mit/)
+[![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![PCB](https://github.com/Kampi/IoT-Gateway/actions/workflows/hw-pcb.yaml/badge.svg)](https://github.com/Kampi/IoT-Gateway/actions/workflows/hw-pcb.yaml)
 [![Documentation](https://img.shields.io/badge/Documentation-HTML-007ec6?longCache=true&style=flat&logo=asciidoctor&colorA=555555)](https://Kampi.github.io/IoT-Gateway/)
 
@@ -31,6 +31,7 @@
     - [ESP32 BLE - BLE test sensor](#esp32-ble---ble-test-sensor)
     - [ESP32 ESP-NOW - ESP-NOW test sensor](#esp32-esp-now---esp-now-test-sensor)
 - [Resources](#resources)
+- [License](#license)
 - [Maintainer](#maintainer)
 
 ## About
@@ -68,7 +69,7 @@ information about the project.
 | `.github` | GitHub Actions workflows and agent skills |
 | `3d-print` | Bambu Studio project of the enclosure |
 | `cad` | [Fusion project and STEP models](cad/README.md) of the enclosure |
-| `docs` | Block diagram, calculations and [pictures](docs/images) of the device and the PCB, content of the [website](https://kampi.github.io/IoT-Gateway/) (`pages.json`), [wiki](https://github.com/Kampi/IoT-Gateway/wiki) as git submodule (`wiki`) |
+| `docs` | Block diagram, calculations, [logo](docs/logo) and [pictures](docs/images) of the device and the PCB, content of the [website](https://kampi.github.io/IoT-Gateway/) (`pages.json`), [wiki](https://github.com/Kampi/IoT-Gateway/wiki) as git submodule (`wiki`) |
 | `firmware` | Firmware of the radio coprocessors and test devices |
 | `gateway` | KiCad project of the PCB and its changelog |
 | `os` | GatewayOS (Yocto layers and build system) |
@@ -289,6 +290,12 @@ for a test with `mosquitto_sub` and Home Assistant.
 
 - [KiBot Template](https://github.com/nguyen-v/KDT_Hierarchical_KiBot)
 - [KiCad Project Template](https://github.com/Kampi/Template-Project)
+
+## License
+
+The project is licensed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version
+(`GPL-3.0-or-later`). Third-party files and the submodules keep their own license, for example the files of the nRF
+Connect SDK in `firmware/device/nRF54L15_Matter`. The license notice in the file applies.
 
 ## Maintainer
 

@@ -1,5 +1,5 @@
 <p align="center" width="100%">
-  <img alt="Logo" width="33%" src="Logos/Logo.png">
+  <img alt="Logo" width="33%" src="../docs/logo/Logo.png">
 </p>
 
 <h1 align="center">IoT-Gateway</h1>
@@ -35,7 +35,6 @@
     │  ├─ scripts            # External scripts used with KiBot
     │  └─ templates          # Templates for KiBot generated reports
     ├─ kibot_yaml            # KiBot YAML config files
-    ├─ Logos                 # Logos
     ├─ meta                  # Project metadata
     ├─ templates             # Title block templates
     ├─ scripts               # Project scripts
@@ -45,7 +44,7 @@
     ├─ fp-lib-table          # Project footprint libraries
     ├─ *.xml                 # Netlist of the schematic (updated by the pipeline)
     ├─ CHANGELOG.md          # Changelog of the hardware
-    ├─ LICENSE               # Project license
+    ├─ LICENSE               # Project license (GPL-3.0-or-later)
     ├─ README.md             # Project README
     └─ kibot_launch.sh       # KiBot automation script
 

@@ -37,7 +37,6 @@
     │  ├─ scripts            # External scripts used with KiBot
     │  └─ templates          # Templates for KiBot generated reports
     ├─ kibot_yaml            # KiBot YAML config files
-    ├─ Logos                 # Logos
     ├─ meta                  # Project metadata
     ├─ templates             # Title block templates
     ├─ scripts               # Project scripts
