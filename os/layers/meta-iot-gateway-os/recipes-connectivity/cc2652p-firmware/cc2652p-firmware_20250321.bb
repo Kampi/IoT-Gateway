@@ -8,14 +8,24 @@ DIO15 active low, RF switch on DIO28/29, like the RF-BM-2652P2I on the mainboard
 ZBDongle-P). Flash on the gateway with 'flash-cc2652p' (cc2538-bsl over the \
 UART of the module, bootloader entered via zigbee-boot / zigbee-reset)."
 HOMEPAGE = "https://github.com/Koenkk/Z-Stack-firmware"
-LICENSE = "MIT"
-LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302"
+# MIT: flash-cc2652p and the changes of the Z-Stack-firmware project.
+# The firmware itself is built from the TI SimpleLink CC13xx/CC26xx SDK
+# 8.30.01.01: binaries may be passed on with this license text and for use
+# with TI devices only, parts of the SDK are BSD-3-Clause
+LICENSE = "MIT & TI-SimpleLink-SDK & BSD-3-Clause"
+NO_GENERIC_LICENSE[TI-SimpleLink-SDK] = "LICENSE.TI-SimpleLink-SDK"
+LIC_FILES_CHKSUM = " \
+    file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda2f7b4f302 \
+    file://${COMMON_LICENSE_DIR}/BSD-3-Clause;md5=550794465ba0ec5312d6919e203a55f9 \
+    file://LICENSE.TI-SimpleLink-SDK;md5=133c4f0a88d4b36cd5f45e4d5d3412fd \
+"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}/files:"
 
 SRC_URI = " \
     https://github.com/Koenkk/Z-Stack-firmware/releases/download/Z-Stack_3.x.0_coordinator_20250321/CC1352P2_CC2652P_launchpad_coordinator_20250321.zip;subdir=firmware \
     file://flash-cc2652p \
+    file://LICENSE.TI-SimpleLink-SDK;subdir=firmware \
 "
 SRC_URI[sha256sum] = "66f5d3d20c2ca5375133da6a47b959525e39d707736a4d1b01b44bd95b04273a"
 

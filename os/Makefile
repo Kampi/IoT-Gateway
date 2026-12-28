@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-.PHONY: clean repo setup dtb flash espnow-firmware
+.PHONY: clean repo setup dtb flash espnow-firmware release
 
 LAYERS_DIR := ${PWD}/layers/
 MACHINE ?= raspberrypi4-64
@@ -68,3 +68,8 @@ espnow-firmware:
 	$(PIO) run -d ${ESPNOW_FW_DIR} -e release && \
 	cp ${ESPNOW_FW_DIR}/.pio/build/release/espnow-bridge.bin \
 		$(CURDIR)/layers/meta-iot-gateway-os/recipes-connectivity/gateway-espnow/files/
+
+# Image and bundle for a GitHub release, without own keys and secrets:
+#   make release [KEYS=<folder of scripts/create-release-keys.sh>]
+release:
+	@./scripts/build-release.sh $(if $(KEYS),--keys "$(KEYS)")

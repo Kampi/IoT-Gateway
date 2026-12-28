@@ -131,6 +131,13 @@ def field(
     return f'<label for="{name}">{escape(label)}</label>{control}{note}'
 
 
+def textarea(name: str, label: str, value: str = "", hint: str = "", attrs: str = "") -> str:
+    note = f'<p class="hint" id="{name}-h">{escape(hint)}</p>' if hint else ""
+    # The first line break after the tag is not part of the value
+    control = f'<textarea id="{name}" name="{name}" aria-describedby="{name}-h" {attrs}>\n{escape(value)}</textarea>'
+    return f'<label for="{name}">{escape(label)}</label>{control}{note}'
+
+
 def page(title: str, body: str, subtitle: str = "", nav: str = "", narrow: bool = False, refresh: int = 0) -> bytes:
     """Whole page. title and subtitle are escaped, body and nav are HTML."""
     meta = f'<meta http-equiv="refresh" content="{refresh}">' if refresh else ""

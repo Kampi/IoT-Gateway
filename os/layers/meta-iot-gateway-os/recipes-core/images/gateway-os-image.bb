@@ -5,6 +5,8 @@ SUMMARY = "GatewayOS Production Image"
 LICENSE = "MIT"
 
 inherit core-image
+# Release build (scripts/build-release.sh): no secrets, debug keys or empty passwords
+inherit ${@'gateway-release' if d.getVar('GATEWAY_RELEASE') == '1' else ''}
 
 # ---------------------------------------------------------------------------
 # A/B updates with RAUC (see README "Updates (RAUC)")

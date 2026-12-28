@@ -297,7 +297,9 @@ The project is licensed under the [GNU General Public License](LICENSE), version
 (`GPL-3.0-or-later`). GatewayOS (`os`) is an exception, it is licensed under the
 [MIT license](os/layers/meta-iot-gateway-os/COPYING.MIT). Third-party files and the submodules keep their own license,
 for example the files of the nRF Connect SDK in `firmware/device/nRF54L15_Matter`. The license notice in the file
-applies.
+applies. The Zigbee firmware in the GatewayOS image is built from the TI SimpleLink SDK, its
+[license](os/layers/meta-iot-gateway-os/recipes-connectivity/cc2652p-firmware/files/LICENSE.TI-SimpleLink-SDK) only
+allows the use with TI devices.
 
 ## Maintainer
 

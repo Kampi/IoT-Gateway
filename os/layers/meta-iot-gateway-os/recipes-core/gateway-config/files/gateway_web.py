@@ -491,10 +491,31 @@ def view_security(session: dict, form: dict) -> str:
             + ui.field("repeat", "Repeat the new password", kind="password", attrs=NEW_PASSWORD),
             "Change password",
         )
+        + '</div><div class="card"><h2>SSH access</h2>'
+        '<p class="sub">Everybody with one of these keys has full access to the gateway (user root). '
+        "There is no login with a password.</p>"
+        + form_html(
+            session,
+            "/ssh",
+            ui.textarea(
+                "keys",
+                "Public keys",
+                form.get("keys", config.read_ssh_keys()),
+                hint="One key per line, e.g. the content of ~/.ssh/id_ed25519.pub. Empty = remove all keys of this list",
+                attrs=f'rows="4" {PLAIN_TEXT}',
+            ),
+            "Save keys",
+        )
         + '</div><div class="card"><h2>Log out</h2>'
         + form_html(session, "/logout", "", "Log out", plain=True)
         + "</div>"
     )
+
+
+def save_ssh(form: dict) -> tuple[str, str]:
+    keys = config.check_ssh_keys(form.get("keys", ""))
+    config.save_ssh_keys(keys)
+    return (f"Saved, {len(keys)} SSH key(s)." if keys else "The SSH keys of this page are removed."), "ok"
 
 
 def save_security(form: dict) -> tuple[str, str]:
@@ -527,6 +548,7 @@ ACTIONS = {
     "/backup/run": (run_backup, "/backup"),
     "/thread": (save_thread, "/thread"),
     "/security": (save_security, "/security"),
+    "/ssh": (save_ssh, "/security"),
 }
 # One change at a time
 ACTION_LOCK = threading.Lock()

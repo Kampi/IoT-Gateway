@@ -21,6 +21,8 @@ the units load it after their own file in /etc/default.
 """
 
 import argparse
+import base64
+import binascii
 import getpass
 import hashlib
 import hmac
@@ -39,6 +41,8 @@ MQTT_LOGIN = "/usr/libexec/gateway-os/mqtt-login"
 CONFIG_DIR = "/etc/gateway-config"
 ADMIN_FILE = CONFIG_DIR + "/admin"
 SETTINGS_FILE = CONFIG_DIR + "/settings.env"
+# Also read by sshd (AuthorizedKeysFile, ssh.conf)
+SSH_KEYS_FILE = CONFIG_DIR + "/authorized_keys"
 MACHINE = "@MACHINE@"
 
 # Settings of SETTINGS_FILE and the file with the default of the image
@@ -50,6 +54,16 @@ SETTINGS = {
     "GATEWAY_FIREWALL_OTBR_REST_HOSTS": "/etc/default/gateway-firewall",
 }
 ADMIN_MIN_LENGTH = 8
+SSH_KEY_TYPES = (
+    "ssh-ed25519",
+    "sk-ssh-ed25519@openssh.com",
+    "ecdsa-sha2-nistp256",
+    "ecdsa-sha2-nistp384",
+    "ecdsa-sha2-nistp521",
+    "sk-ecdsa-sha2-nistp256@openssh.com",
+    "ssh-rsa",
+)
+SSH_MAX_KEYS = 10
 
 # Characters systemd (EnvironmentFile=) and sh treat differently inside of
 # double quotes, same rule as in the gateway-mqtt recipe
@@ -183,6 +197,46 @@ def check_rest_hosts(hosts: str) -> str:
         single = network.prefixlen == network.max_prefixlen
         result.append(str(network.network_address) if single else str(network))
     return " ".join(dict.fromkeys(result))
+
+
+def check_ssh_keys(text: str) -> list[str]:
+    """Public keys, one per line: "<type> <base64> [comment]". No options
+    (command=, from=, ...), the comment only keeps harmless characters."""
+    if "PRIVATE KEY" in text or "PuTTY-User-Key-File" in text:
+        raise ConfigError("SSH key: this is a private key. Keep it secret and enter the public key (.pub).")
+    keys = {}
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        kind, _, rest = line.partition(" ")
+        encoded, _, comment = rest.strip().partition(" ")
+        try:
+            data = base64.b64decode(encoded, validate=True)
+        except (binascii.Error, ValueError):
+            data = b""
+        # The key starts with the length and the name of its type
+        name = kind.encode()
+        if kind not in SSH_KEY_TYPES or not data.startswith(len(name).to_bytes(4, "big") + name) or len(data) < 50:
+            raise ConfigError("SSH key: enter one public key per line, e.g. ssh-ed25519 AAAA... name")
+        comment = re.sub(r"[^A-Za-z0-9@._ -]", "", comment)[:64].strip()
+        keys[encoded] = f"{kind} {encoded} {comment}".strip()
+    if len(keys) > SSH_MAX_KEYS:
+        raise ConfigError(f"SSH key: at most {SSH_MAX_KEYS} keys.")
+    return list(keys.values())
+
+
+def read_ssh_keys() -> str:
+    try:
+        with open(SSH_KEYS_FILE) as f:
+            return f.read()
+    except OSError:
+        return ""
+
+
+def save_ssh_keys(keys: list[str]) -> None:
+    """Keys of check_ssh_keys(), sshd reads the file at every login."""
+    _write_private(SSH_KEYS_FILE, "".join(f"{key}\n" for key in keys))
 
 
 def check_host(host: str) -> str:
@@ -403,6 +457,7 @@ def main() -> int:
             print(f"Update URL:       {settings['UPDATE_URL'] or '(off)'}")
             print(f"Backup:           {settings['GATEWAY_BACKUP_REMOTE'] or '(off)'}")
             print(f"OTBR REST hosts:  {settings['GATEWAY_FIREWALL_OTBR_REST_HOSTS'] or '(every host)'}")
+            print(f"SSH keys (page):  {len(read_ssh_keys().splitlines())}")
             print(f"Admin password:   {'set' if admin_is_set() else 'not set'}")
         elif args.command == "set-mqtt":
             password = _read_password("MQTT password: ") if args.username else ""

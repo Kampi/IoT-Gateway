@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Daniel Kampert
+#
+# Configuration of the published image, written to build-release/conf by
+# scripts/build-release.sh before every build (own changes are lost). It does
+# not read the local.conf of the normal build, so no own address, login or key
+# gets into the image. README "Release image".
+
+MACHINE = "raspberrypi4-64"
+DISTRO = "gateway-os"
+GATEWAY_BOARD = "mainboard"
+
+DL_DIR = "${TOPDIR}/../downloads"
+SSTATE_DIR = "${TOPDIR}/../sstate-cache"
+DEPLOY_DIR = "${TOPDIR}/deploy"
+PACKAGE_CLASSES = "package_ipk"
+PATCHRESOLVE = "noop"
+CONF_VERSION = "2"
+INHERIT += "rm_work"
+
+# Stops the build if the image contains a login, a key or an own address
+# (classes/gateway-release.bbclass)
+GATEWAY_RELEASE = "1"
+
+# No debug-tweaks: no login on the serial console, root has no password
+EXTRA_IMAGE_FEATURES = ""
+
+# The user sets the MQTT broker, the update server and the SSH key on the web
+# page of the gateway. The folder does not exist on purpose
+GATEWAY_SECRETS_DIR = "${TOPDIR}/no-secrets"
+GATEWAY_SSH_AUTHORIZED_KEYS = ""
+
+# RAUC: private release key and the CA it was issued by
+# (scripts/create-release-keys.sh), the folder is set by build-release.sh
+RAUC_KEYRING_FILE_PATH = "${GATEWAY_RELEASE_KEYS_DIR}/ca.cert.pem"
+RAUC_KEY_FILE = "${GATEWAY_RELEASE_KEYS_DIR}/release-1.key.pem"
+RAUC_CERT_FILE = "${GATEWAY_RELEASE_KEYS_DIR}/release-1.cert.pem"
+
+# nRF5340: the public debug key on purpose, so everybody can build and flash
+# an own Thread firmware. Flashing needs root on the gateway or SWD
+NRF5340_DFU_KEY = "${TOPDIR}/../keys/nrf5340/dfu_signing_key.pem"
+
+# License texts in the image and the sources of the copyleft packages next to
+# it (GPL / LGPL / MPL require them)
+COPY_LIC_MANIFEST = "1"
+COPY_LIC_DIRS = "1"
+INHERIT += "archiver gateway-release-sources"
+ARCHIVER_MODE[src] = "original"
+COPYLEFT_LICENSE_INCLUDE = "GPL* LGPL* AGPL* MPL* EPL*"
+COPYLEFT_LICENSE_EXCLUDE = "CLOSED Proprietary"
+COPYLEFT_RECIPE_TYPES = "target"
+
+BB_DISKMON_DIRS = "\
+    STOPTASKS,${TMPDIR},1G,100K \
+    STOPTASKS,${DL_DIR},1G,100K \
+    STOPTASKS,${SSTATE_DIR},1G,100K \
+    HALT,${TMPDIR},100M,1K"

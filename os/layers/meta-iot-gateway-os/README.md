@@ -180,7 +180,7 @@ A broker with a login: `os/secrets/mqtt.conf` (see [MQTT login](#mqtt-login)).
 | `LORA_USB_PATH` | `${GATEWAY_USB_HUB}.3` | USB port (sysfs name) of the RAK5146 for /dev/lora (empty = any port, CM4 IO Board) | `lora-packet-forwarder_2.1.0.bb` |
 | `NRF5340_FW_SRC` | `${TOPDIR}/../../firmware/nRF5340` | nRF5340 firmware sources (west manifest app/west.yml, configs, overlays) | `nrf5340-rcp-firmware_2.7.0.bb` |
 | `NRF5340_DFU_KEY` | `${GATEWAY_KEYS_DIR}/nrf5340/dfu_signing_key.pem` | MCUboot signing key of the nRF5340 (Ed25519, see os/keys/README.md) | `nrf5340-rcp-firmware_2.7.0.bb` |
-| `GATEWAY_SSH_AUTHORIZED_KEYS` | `${GATEWAY_KEYS_DIR}/gateway_ed25519.pub` | Public SSH key(s) allowed to log in as root (authorized_keys format) | `openssh_%.bbappend` |
+| `GATEWAY_SSH_AUTHORIZED_KEYS` | `${GATEWAY_KEYS_DIR}/gateway_ed25519.pub` | Public SSH key(s) allowed to log in as root (authorized_keys format). Empty = no key in the image, the user adds one on the web page | `openssh_%.bbappend` |
 | `OTBR_INFRA_IFACE` | `${GATEWAY_WIFI_IFACE}` | Network interface connected to the backbone (IP) network with IPv6 | `ot-br-posix_%.bbappend` |
 | `OTBR_INFRA_IPV6_ADDRESS` | `fd8f:e72d:8065:0:3f1e:f55:3464:19db/64` | Fixed IPv6 address/prefix length of the gateway on OTBR_INFRA_IFACE, next hop of the LAN router's route to OTBR_OMR_PREFIX (empty = none) | `ot-br-posix_%.bbappend` |
 | `OTBR_RCP_DEVICE` | `/dev/thread` | Thread RCP device path (nRF5340 flashed with OpenThread RCP firmware, connected via UART2 of the CM4) | `ot-br-posix_%.bbappend` |
@@ -970,6 +970,7 @@ until then everybody in the LAN can. All steps of the setup with pictures:
 | Thread | hosts that may use the REST API (8081/tcp) | `settings.env`: `GATEWAY_FIREWALL_OTBR_REST_HOSTS` |
 | Logs | messages of the services, the kernel and the updates from the journal, read only | – |
 | Security | admin password (salted hash) | `admin` |
+| Security | public SSH keys for the login as root, in addition to the key of the image | `authorized_keys` |
 
 - `/etc/gateway-config/settings.env` only contains what was changed on the
   page. The units load it last, so it wins over `/etc/default/*`, and new
@@ -979,7 +980,7 @@ until then everybody in the LAN can. All steps of the setup with pictures:
   first start, browsers warn about it. Fingerprint to compare:
   `openssl x509 -in /etc/gateway-config/tls.crt -noout -fingerprint -sha256`
 - **Forgotten password:** `gateway-config reset-admin` over SSH or the serial
-  console, then set a new one on the page or with `gateway-config
+  console (login only with `debug-tweaks`), then set a new one on the page or with `gateway-config
   admin-password`.
 - `gateway-config show` prints the settings in effect without passwords.
 - Radio modules and their interfaces are not part of the page.
@@ -994,14 +995,18 @@ until then everybody in the LAN can. All steps of the setup with pictures:
   debug keys**: anybody with the repository can log in as root on a gateway
   built with them and sign updates it accepts. Gateways in the field need own
   keys outside git (`GATEWAY_KEYS_DIR` in `local.conf`)
-- **SSH:** public key only (`/etc/ssh/sshd_config.d/00-gateway-hardening.conf`,
+- **SSH:** public key only (`/etc/ssh/sshd_config.d/ssh.conf`,
   password and keyboard-interactive login disabled), key from
-  `GATEWAY_SSH_AUTHORIZED_KEYS` (default `os/keys/gateway_ed25519.pub`)
+  `GATEWAY_SSH_AUTHORIZED_KEYS` (default `os/keys/gateway_ed25519.pub`, empty
+  = none) and the keys added on the page *Security*
+  (`/etc/gateway-config/authorized_keys`)
 - **Secure element:** ATECC608B at `0x60` on `/dev/i2c-0`, used from
   userspace via `cryptoauthlib` 3.7.4
 - **Root password:** the default `local.conf` sets `debug-tweaks` (empty
   root password on the serial console). SSH stays key-only. Remove
   `debug-tweaks` from `EXTRA_IMAGE_FEATURES` for gateways in the field
+- **Published image:** built with `make release` without own keys, logins and
+  addresses, see [docs/release-image.md](docs/release-image.md)
 
 ### Firewall
 

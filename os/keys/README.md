@@ -20,6 +20,12 @@ All keys of the GatewayOS build in one place (`GATEWAY_KEYS_DIR`, default
 | `nrf5340/dfu_signing_key.pem` | Ed25519 key of MCUboot on the nRF5340 Thread RCP: MCUboot only boots images signed with it (`nrf5340-rcp-firmware`, `NRF5340_DFU_KEY`) | yes (debug) |
 | `nrf5340/dfu_signing_key.pub.pem` | public part (reference only, MCUboot embeds it at build time) | yes |
 
+## Published image
+
+`make release` does not use this folder, except for the nRF5340 key. Its RAUC
+keys come from `scripts/create-release-keys.sh`, see
+[release-image.md](../layers/meta-iot-gateway-os/docs/release-image.md).
+
 ## Own keys (production)
 
 Keep them outside git and point the build to them in `local.conf`:
