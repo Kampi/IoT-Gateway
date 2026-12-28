@@ -19,6 +19,9 @@ set -e
 
 CONF=/etc/default/gateway-backup
 [ -r "${CONF}" ] && . "${CONF}"
+# Set on the gateway (gateway-config), wins
+SETTINGS=/etc/gateway-config/settings.env
+[ -r "${SETTINGS}" ] && . "${SETTINGS}"
 
 # No destination configured: nothing to do. Not an error, otherwise the unit
 # shows up as failed every day.

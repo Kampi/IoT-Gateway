@@ -108,8 +108,8 @@ def write_state(source):
 
 def mqtt_settings():
     """Broker settings of gateway-telemetry (shell style KEY="value" file).
-    The login comes from /etc/default/gateway-mqtt (environment of the unit),
-    a non-empty MQTT_USERNAME in the file of gateway-telemetry overrides it."""
+    GATEWAY_MQTT_HOST and the login come from /etc/default/gateway-mqtt
+    (environment of the unit), a non-empty MQTT_USERNAME in the file of gateway-telemetry overrides it."""
     conf = {
         "MQTT_USERNAME": os.environ.get("GATEWAY_MQTT_USERNAME", ""),
         "MQTT_PASSWORD": os.environ.get("GATEWAY_MQTT_PASSWORD", ""),
@@ -128,6 +128,9 @@ def mqtt_settings():
     if not conf.get("MQTT_USERNAME"):
         # Empty MQTT_USERNAME in the file of gateway-telemetry (older image)
         conf.update(login)
+    if os.environ.get("GATEWAY_MQTT_HOST"):
+        conf["MQTT_HOST"] = os.environ["GATEWAY_MQTT_HOST"]
+        conf["MQTT_PORT"] = os.environ.get("GATEWAY_MQTT_PORT", "")
     return conf
 
 

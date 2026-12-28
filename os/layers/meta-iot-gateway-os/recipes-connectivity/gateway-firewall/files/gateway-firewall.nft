@@ -9,7 +9,7 @@
 # (/etc/default/gateway-firewall) to the sets otbr_rest_v4 / otbr_rest_v6.
 #
 # Incoming: everything is dropped except
-#   - all interfaces but uap0: SSH, mDNS, OpenThread border router
+#   - all interfaces but uap0: SSH, HTTPS (gateway-web), mDNS, OpenThread border router
 #     (Border Agent, TREL; REST API only from the hosts of
 #     GATEWAY_FIREWALL_OTBR_REST_HOSTS), DHCP/DHCPv6 client, ICMP
 #   - uap0 (open captive portal access point): DHCP, DNS, HTTP of the
@@ -81,6 +81,9 @@ table inet gateway_firewall {
     chain lan {
         # SSH (public key only, see README "Security")
         tcp dport 22 accept
+
+        # Device settings (gateway-web, login with the admin password)
+        tcp dport 443 accept
 
         # mDNS: queries/announcements and unicast answers (dns-sd, avahi)
         udp dport 5353 accept

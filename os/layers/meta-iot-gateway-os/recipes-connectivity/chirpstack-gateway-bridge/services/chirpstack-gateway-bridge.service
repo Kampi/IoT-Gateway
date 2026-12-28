@@ -8,7 +8,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-# Broker login (README "MQTT"), passed as INTEGRATION__MQTT__AUTH__GENERIC__USERNAME/_PASSWORD
+# Broker (README "MQTT"), passed as INTEGRATION__MQTT__AUTH__GENERIC__SERVERS/_USERNAME/_PASSWORD
 EnvironmentFile=-/etc/default/gateway-mqtt
 ExecStart=/usr/libexec/gateway-os/mqtt-login chirpstack /usr/bin/chirpstack-gateway-bridge --config /etc/chirpstack-gateway-bridge/chirpstack-gateway-bridge.toml
 Restart=on-failure

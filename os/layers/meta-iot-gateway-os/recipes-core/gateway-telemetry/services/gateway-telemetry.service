@@ -12,6 +12,8 @@ Type=simple
 # /etc/default/gateway-telemetry still override it
 EnvironmentFile=-/etc/default/gateway-mqtt
 EnvironmentFile=-/etc/default/gateway-telemetry
+# Settings of gateway-config, win over the defaults above
+EnvironmentFile=-/etc/gateway-config/settings.env
 ExecStart=/usr/bin/python3 /usr/libexec/gateway-os/gateway-telemetry.py
 Restart=on-failure
 RestartSec=5

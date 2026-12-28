@@ -2,23 +2,30 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Daniel Kampert
 
-# Hands the common MQTT login (/etc/default/gateway-mqtt, README "MQTT") to
-# services that can't read it themselves. The login comes from the
-# environment: the units load the file with EnvironmentFile=, so it never
-# shows up on a command line (process list) or in the journal.
+# Hands the common MQTT broker (address and login, README "MQTT",
+# /etc/default/gateway-mqtt) to services that can't read it themselves. The
+# settings come from the environment: the units load the file with
+# EnvironmentFile=, so the password never shows up on a command line (process
+# list) or in the journal.
 #
 #   mqtt-login zigbee2mqtt <command...>  exec <command> with
-#                                        ZIGBEE2MQTT_CONFIG_MQTT_USER/_PASSWORD
+#                                        ZIGBEE2MQTT_CONFIG_MQTT_SERVER/_USER/_PASSWORD
 #   mqtt-login chirpstack <command...>   exec <command> with
-#                                        INTEGRATION__MQTT__AUTH__GENERIC__USERNAME/_PASSWORD
+#                                        INTEGRATION__MQTT__AUTH__GENERIC__SERVERS/_USERNAME/_PASSWORD
 #   mqtt-login mosquitto <dir>           write <dir>/mosquitto_pub and mosquitto_sub
 #                                        (options file of the mosquitto clients,
-#                                        used with XDG_CONFIG_HOME=<dir>)
-#   mqtt-login theengs <config>          set "user" and "pass" in the JSON
+#                                        used with XDG_CONFIG_HOME=<dir>).
+#                                        MQTT_DEFAULT_SERVER (host or host:port)
+#                                        = broker without GATEWAY_MQTT_HOST
+#   mqtt-login theengs <config>          set host, port and login in the JSON
 #                                        configuration of Theengs Gateway
-#   mqtt-login restart                   restart all running services that
-#                                        use the broker (after a change)
+#   mqtt-login restart [--no-block]      restart all running (or failed)
+#                                        services that use the broker (after
+#                                        a change)
 #
+# GATEWAY_HA_DISCOVERY_PREFIX (optional, /etc/gateway-config/settings.env) sets
+# the Home Assistant discovery prefix of Zigbee2MQTT and Theengs Gateway.
+# Empty GATEWAY_MQTT_HOST = every service keeps its own broker address.
 # Empty GATEWAY_MQTT_USERNAME = anonymous connection.
 
 set -eu
@@ -29,9 +36,17 @@ chirpstack-gateway-bridge theengs-gateway wmbusmeters"
 
 user=${GATEWAY_MQTT_USERNAME:-}
 pass=${GATEWAY_MQTT_PASSWORD:-}
+host=${GATEWAY_MQTT_HOST:-}
+port=${GATEWAY_MQTT_PORT:-1883}
+
+# IPv6 addresses need brackets in an URL
+case "${host}" in
+*:*) url_host="[${host}]" ;;
+*) url_host=${host} ;;
+esac
 
 usage() {
-    echo "Usage: $0 zigbee2mqtt|chirpstack <command...> | mosquitto <dir> | theengs <config> | restart" >&2
+    echo "Usage: $0 zigbee2mqtt|chirpstack <command...> | mosquitto <dir> | theengs <config> | restart [--no-block]" >&2
     exit 2
 }
 
@@ -42,6 +57,12 @@ shift
 case "${mode}" in
 zigbee2mqtt)
     [ $# -ge 1 ] || usage
+    if [ -n "${host}" ]; then
+        export ZIGBEE2MQTT_CONFIG_MQTT_SERVER="mqtt://${url_host}:${port}"
+    fi
+    if [ -n "${GATEWAY_HA_DISCOVERY_PREFIX:-}" ]; then
+        export ZIGBEE2MQTT_CONFIG_HOMEASSISTANT_DISCOVERY_TOPIC="${GATEWAY_HA_DISCOVERY_PREFIX}"
+    fi
     if [ -n "${user}" ]; then
         export ZIGBEE2MQTT_CONFIG_MQTT_USER="${user}"
         export ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD="${pass}"
@@ -51,6 +72,9 @@ zigbee2mqtt)
     ;;
 chirpstack)
     [ $# -ge 1 ] || usage
+    if [ -n "${host}" ]; then
+        export INTEGRATION__MQTT__AUTH__GENERIC__SERVERS="tcp://${url_host}:${port}"
+    fi
     if [ -n "${user}" ]; then
         export INTEGRATION__MQTT__AUTH__GENERIC__USERNAME="${user}"
         export INTEGRATION__MQTT__AUTH__GENERIC__PASSWORD="${pass}"
@@ -61,15 +85,25 @@ chirpstack)
 mosquitto)
     [ $# -eq 1 ] || usage
     dir=$1
+    if [ -z "${host}" ] && [ -n "${MQTT_DEFAULT_SERVER:-}" ]; then
+        host=${MQTT_DEFAULT_SERVER%%:*}
+        port=1883
+        case "${MQTT_DEFAULT_SERVER}" in
+        *:*) port=${MQTT_DEFAULT_SERVER##*:} ;;
+        esac
+    fi
     umask 077
     mkdir -p "${dir}"
     chmod 0700 "${dir}"
     for client in mosquitto_pub mosquitto_sub; do
         tmp="${dir}/.${client}.tmp"
         : > "${tmp}"
+        # One option per line, the value is the rest of the line
+        if [ -n "${host}" ]; then
+            printf -- '-h %s\n-p %s\n' "${host}" "${port}" >> "${tmp}"
+        fi
         if [ -n "${user}" ]; then
-            # One option per line, the value is the rest of the line
-            printf -- '-u %s\n-P %s\n' "${user}" "${pass}" > "${tmp}"
+            printf -- '-u %s\n-P %s\n' "${user}" "${pass}" >> "${tmp}"
         fi
         mv -f "${tmp}" "${dir}/${client}"
     done
@@ -78,7 +112,8 @@ theengs)
     [ $# -eq 1 ] || usage
     [ -f "$1" ] || exit 0
     chmod 0600 "$1"
-    THEENGS_CONFIG="$1" GATEWAY_MQTT_USERNAME="${user}" GATEWAY_MQTT_PASSWORD="${pass}" python3 - <<'EOF'
+    THEENGS_CONFIG="$1" GATEWAY_MQTT_USERNAME="${user}" GATEWAY_MQTT_PASSWORD="${pass}" \
+        GATEWAY_MQTT_HOST="${host}" GATEWAY_MQTT_PORT="${port}" python3 - <<'EOF'
 import json
 import os
 
@@ -87,22 +122,35 @@ with open(path) as f:
     config = json.load(f)
 user = os.environ["GATEWAY_MQTT_USERNAME"]
 password = os.environ["GATEWAY_MQTT_PASSWORD"] if user else ""
-if config.get("user") != user or config.get("pass") != password:
-    config["user"] = user
-    config["pass"] = password
+settings = {"user": user, "pass": password}
+if os.environ["GATEWAY_MQTT_HOST"]:
+    settings["host"] = os.environ["GATEWAY_MQTT_HOST"]
+    settings["port"] = int(os.environ["GATEWAY_MQTT_PORT"])
+if os.environ.get("GATEWAY_HA_DISCOVERY_PREFIX"):
+    settings["discovery_topic"] = os.environ["GATEWAY_HA_DISCOVERY_PREFIX"]
+if any(config.get(key) != value for key, value in settings.items()):
+    config.update(settings)
     tmp = path + ".tmp"
     with open(os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
         json.dump(config, f, sort_keys=True, indent=4)
     os.replace(tmp, path)
-    print("MQTT login " + ("set" if user else "removed") + " in " + path)
+    print("MQTT broker settings updated in " + path)
 EOF
     ;;
 restart)
+    no_block=
+    case "${1:-}" in
+    "") ;;
+    --no-block) no_block=--no-block ;;
+    *) usage ;;
+    esac
     [ -r "${CONF}" ] || { echo "${CONF} not readable (run as root)" >&2; exit 1; }
     for service in ${SERVICES}; do
-        if systemctl -q is-active "${service}.service"; then
+        if systemctl -q is-active "${service}.service" || systemctl -q is-failed "${service}.service"; then
             echo "Restarting ${service}"
-            systemctl restart "${service}.service" || true
+            # A failed unit may have hit its start limit
+            systemctl reset-failed "${service}.service" 2>/dev/null || true
+            systemctl ${no_block} restart "${service}.service" || true
         fi
     done
     ;;

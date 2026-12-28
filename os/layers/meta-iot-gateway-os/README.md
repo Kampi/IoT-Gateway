@@ -733,6 +733,8 @@ gateways in one LAN, give each its own OMR prefix and address. Check:
 
 No broker on the gateway: all services are clients of an external broker
 (`*_MQTT_SERVER` / `*_MQTT_HOST`, see [Configuration Variables](#configuration-variables)).
+These are only the defaults of the image: the broker is set for all services
+at once on the gateway, see [Broker on the gateway](#broker-on-the-gateway).
 `mosquitto-clients` (`mosquitto_pub`) is installed for wmbusmeters and tests.
 `gateway-telemetry` publishes gateway status, service states and restart
 buttons to Home Assistant via MQTT discovery. Without a network (Wi-Fi not
@@ -753,6 +755,31 @@ set up yet) it keeps retrying the broker (5 to 60 s) instead of exiting:
 | Power Source | `DC` / `PoE` / `Battery` from the two TPS2121 power muxes (mainboard) |
 | Mains Power, Power Event | power source and events of `gateway-power-monitor` (mainboard) |
 | GatewayOS (update) | installed / latest version, install button (`GATEWAY_UPDATE_SERVER`, see Updates) |
+
+#### Broker on the gateway
+
+`GATEWAY_MQTT_HOST` / `GATEWAY_MQTT_PORT` in `/etc/default/gateway-mqtt`
+replace the broker of every service, no new image needed. Set them on the
+[web page](#web-page) or on the command line:
+
+```bash
+gateway-config set-mqtt 192.168.1.10 --username gateway   # asks for the password
+gateway-config show
+```
+
+`gateway-config` checks the values, replaces the whole file (without
+`--username`: anonymous connection) and restarts the services. Empty
+`GATEWAY_MQTT_HOST` (default) = every service uses its build setting.
+
+- An explicit `IO_MQTT_HOST` (`/etc/default/gateway-io`) or `ESPNOW_MQTT_HOST`
+  (`/etc/default/espnow2mqtt`) still wins, `MQTT_HOST` in
+  `/etc/default/gateway-telemetry` does not.
+- `/etc/wmbusmeters.conf` that was changed on the gateway with an older image
+  still has the broker in `shell=` (`mosquitto_pub -L mqtt://...`), which
+  wins. Replace `-L "mqtt://<broker>/wmbusmeters/$METER_NAME"` by
+  `-t "wmbusmeters/$METER_NAME"` once.
+- Zigbee2MQTT and Theengs Gateway save the address in their own
+  configuration. After emptying `GATEWAY_MQTT_HOST` again, set it there too.
 
 #### MQTT login
 
@@ -781,12 +808,12 @@ Values in double quotes, without `"`, `\`, `$` and `` ` ``.
   updates, and a changed file stays even if a new image brings another one.
   It is part of the [backup](#backup) when it was changed on the gateway.
 
-| Service | How it gets the login |
+| Service | How it gets the broker and the login |
 | --- | --- |
 | `gateway-telemetry`, `gateway-io`, `espnow2mqtt`, `gateway-power-monitor` | environment (`EnvironmentFile=`). A non-empty `MQTT_USERNAME` / `MQTT_PASSWORD` in `/etc/default/gateway-telemetry` (`IO_MQTT_*` in `/etc/default/gateway-io`) still overrides it |
-| `zigbee2mqtt` | `ZIGBEE2MQTT_CONFIG_MQTT_USER` / `_PASSWORD` (`mqtt-login zigbee2mqtt`). Zigbee2MQTT writes them into `configuration.yaml` the next time it saves its settings: after removing the login, delete `user` / `password` under `mqtt:` there too |
-| `chirpstack-gateway-bridge` | `INTEGRATION__MQTT__AUTH__GENERIC__USERNAME` / `_PASSWORD` (`mqtt-login chirpstack`) |
-| `theengs-gateway` | `user` / `pass` in `/var/lib/theengs-gateway/theengsgw.conf` (mode 0600), set before every start, also in a configuration of an older image (`mqtt-login theengs`) |
+| `zigbee2mqtt` | `ZIGBEE2MQTT_CONFIG_MQTT_SERVER` / `_USER` / `_PASSWORD` (`mqtt-login zigbee2mqtt`). Zigbee2MQTT writes them into `configuration.yaml` the next time it saves its settings: after removing the login, delete `user` / `password` under `mqtt:` there too |
+| `chirpstack-gateway-bridge` | `INTEGRATION__MQTT__AUTH__GENERIC__SERVERS` / `_USERNAME` / `_PASSWORD` (`mqtt-login chirpstack`) |
+| `theengs-gateway` | `host` / `port` / `user` / `pass` in `/var/lib/theengs-gateway/theengsgw.conf` (mode 0600), set before every start, also in a configuration of an older image (`mqtt-login theengs`) |
 | `wmbusmeters`, `gateway-power-monitor` (`mosquitto_pub`) | options file `mosquitto_pub` in a private directory (`XDG_CONFIG_HOME`, `/run/wmbusmeters/mqtt`, `/run/gateway-power/mqtt`), not on the command line |
 
 The password is never on a command line (process list) or in the journal.
@@ -897,13 +924,23 @@ from the OTP of the CM4 (U-Boot).
 
 **Wi-Fi setup:** without stored credentials, or if the connection fails,
 `wifi-captive-portal` opens the access point `Gateway-Setup` with a captive
-portal to choose a network. The CYW43455 has no AP interface of its own:
+portal to choose a network. The gateway tests the connection while
+the access point stays up, shows an error or the address of the
+[web page](#web-page) for everything else, and closes the access point one
+minute later. The CYW43455 has no AP interface of its own:
 `wifi-setup` adds `uap0` to `wlan0` (`iw dev wlan0 interface add uap0 type
 __ap`, locally administered MAC) and removes it again afterwards. The
 portal's DNS answers every name with `192.168.4.1`, so once connected
 `wifi-setup` restarts `systemd-timesyncd` if the clock is not synchronized
 (it may have resolved its NTP servers while the portal ran). **Direct Ethernet:** give the PC an address in
 `192.168.0.0/24` and connect to `192.168.0.2`.
+
+The access point is open and the portal is plain HTTP: the Wi-Fi password is
+readable in radio range while it is sent. The access point comes back when
+the Wi-Fi fails, so once the admin password of the web page is set, a change
+of the Wi-Fi needs it too. **Wired gateway:** once the admin password is set,
+the access point stays off while `eth0` has a default route; unplug the cable
+to get the portal back.
 
 **Wi-Fi power save** is off for all connections (`wifi.powersave=2` in
 `/etc/NetworkManager/conf.d/gateway.conf`): rev 1.x lost its Wi-Fi chip
@@ -912,6 +949,40 @@ with power save on, `brcmfmac` drops connections and adds latency with it.
 journal (`journal-sync`) and reboots after 10 min, the only way to
 power-cycle the chip. Without the uplink `otbr-agent` cannot start (exit
 status 5) and all MQTT clients lose the broker.
+
+### Web page
+
+`gateway-web` (package `gateway-config`): settings of the gateway in the LAN,
+`https://<gateway ID>.local` or its IP address (no internet needed).
+The first visit sets the admin password: do it right after the Wi-Fi setup,
+until then everybody in the LAN can. All steps of the setup with pictures:
+[Getting Started](https://github.com/Kampi/IoT-Gateway/wiki/Getting-Started#4-first-start).
+
+![Overview page with the broker connection and the services](../../../docs/images/setup/5-overview.png)
+
+| Page | Setting | Stored in |
+| --- | --- | --- |
+| Overview | version, addresses, broker connection, services | – |
+| MQTT | broker and login of all services, tested when saved | `/etc/default/gateway-mqtt` |
+| Home Assistant | device name, discovery prefix of all services | `settings.env`: `GATEWAY_NAME`, `GATEWAY_HA_DISCOVERY_PREFIX` |
+| Updates | update server | `settings.env`: `UPDATE_URL` |
+| Backup | destination, public key, start a backup | `settings.env`: `GATEWAY_BACKUP_REMOTE` |
+| Thread | hosts that may use the REST API (8081/tcp) | `settings.env`: `GATEWAY_FIREWALL_OTBR_REST_HOSTS` |
+| Logs | messages of the services, the kernel and the updates from the journal, read only | – |
+| Security | admin password (salted hash) | `admin` |
+
+- `/etc/gateway-config/settings.env` only contains what was changed on the
+  page. The units load it last, so it wins over `/etc/default/*`, and new
+  defaults of a later image still arrive. Back to the default: remove the
+  line and restart the service.
+- **Certificate:** self-signed (`/etc/gateway-config/tls.crt`), created at the
+  first start, browsers warn about it. Fingerprint to compare:
+  `openssl x509 -in /etc/gateway-config/tls.crt -noout -fingerprint -sha256`
+- **Forgotten password:** `gateway-config reset-admin` over SSH or the serial
+  console, then set a new one on the page or with `gateway-config
+  admin-password`.
+- `gateway-config show` prints the settings in effect without passwords.
+- Radio modules and their interfaces are not part of the page.
 
 ---
 
@@ -940,7 +1011,7 @@ are not touched.
 
 | Direction / interface | Allowed |
 | --- | --- |
-| incoming, all interfaces but `uap0` | SSH (22/tcp), mDNS (5353/udp), OTBR REST API (8081/tcp, Home Assistant OTBR integration, only from `GATEWAY_FIREWALL_OTBR_REST_HOSTS`), Thread Border Agent (`OTBR_BORDER_AGENT_PORT`, 31191/udp), TREL (`OTBR_TREL_PORT`, 31192/udp), DHCP/DHCPv6 client, ICMP/ICMPv6, `GATEWAY_FIREWALL_TCP_PORTS` / `_UDP_PORTS` |
+| incoming, all interfaces but `uap0` | SSH (22/tcp), web page (443/tcp, login), mDNS (5353/udp), OTBR REST API (8081/tcp, Home Assistant OTBR integration, only from `GATEWAY_FIREWALL_OTBR_REST_HOSTS`), Thread Border Agent (`OTBR_BORDER_AGENT_PORT`, 31191/udp), TREL (`OTBR_TREL_PORT`, 31192/udp), DHCP/DHCPv6 client, ICMP/ICMPv6, `GATEWAY_FIREWALL_TCP_PORTS` / `_UDP_PORTS` |
 | incoming, `uap0` (open captive portal AP) | DHCP, DNS and HTTP of the portal, ICMP. **No SSH** |
 | incoming, `wpan0` (Thread) | everything (SRP, DNS, ... of `otbr-agent`) |
 | answers to connections of the gateway | everything (MQTT, NTP, updates, backup, ...) |
@@ -1141,7 +1212,8 @@ or PID 1 hang for 15 s, the SoC resets. Check:
 (`/data/overlay-<dir>/upper`): Wi-Fi and network settings, SSH host keys,
 `machine-id` (identifies the gateway in Home Assistant), hostname,
 Zigbee2MQTT (coordinator DB and network backup), Thread dataset and the
-backup key. Also the MQTT login (`/etc/default/gateway-mqtt`, if changed on
+backup key. Also the settings, admin password hash and TLS key of the
+[web page](#web-page) (`/etc/gateway-config`) and the MQTT login (`/etc/default/gateway-mqtt`, if changed on
 the gateway; Zigbee2MQTT and Theengs Gateway keep a copy in their
 configuration on `/var/lib`): keep the archives on a host only you can
 read. Not included: the journal archive. The archive

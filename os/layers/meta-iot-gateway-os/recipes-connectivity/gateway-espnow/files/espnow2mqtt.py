@@ -604,6 +604,9 @@ class Bridge:
 def load_config():
     with open("/etc/machine-id") as f:
         machine_id = f.read().strip()
+    # Broker: the common one of /etc/default/gateway-mqtt, else MQTT_* of
+    # gateway-telemetry
+    broker = "GATEWAY_MQTT" if env("GATEWAY_MQTT_HOST") else "MQTT"
     login = "MQTT" if env("MQTT_USERNAME") else "GATEWAY_MQTT"
     return {
         "device": env("ESPNOW_DEVICE", "/dev/espnow"),
@@ -611,8 +614,8 @@ def load_config():
         "channel": parse_channel(env("ESPNOW_CHANNEL", "1")),
         "peers": [parse_mac(mac) for mac in env("ESPNOW_PEERS").split()],
         "client_id": f"espnow2mqtt-{machine_id}",
-        "mqtt_host": env("ESPNOW_MQTT_HOST") or env("MQTT_HOST", "localhost"),
-        "mqtt_port": int(env("MQTT_PORT") or 1883),
+        "mqtt_host": env("ESPNOW_MQTT_HOST") or env(f"{broker}_HOST", "localhost"),
+        "mqtt_port": int(env(f"{broker}_PORT") or 1883),
         # Login: MQTT_* of gateway-telemetry, else the common login of
         # /etc/default/gateway-mqtt (README "MQTT")
         "mqtt_username": env(f"{login}_USERNAME"),
@@ -620,7 +623,7 @@ def load_config():
         # Identifier of the gateway device in Home Assistant (gateway-telemetry)
         "device_id": machine_id,
         "ha_discovery": env("ESPNOW_HA_DISCOVERY", "1") == "1",
-        "discovery_prefix": env("HA_DISCOVERY_PREFIX", "homeassistant"),
+        "discovery_prefix": env("GATEWAY_HA_DISCOVERY_PREFIX") or env("HA_DISCOVERY_PREFIX", "homeassistant"),
         "device_name": env("ESPNOW_DEVICE_NAME", "IoT-Gateway (ESP-NOW)"),
     }
 

@@ -56,13 +56,14 @@ do_install() {
     install -d ${D}${sysconfdir}/wmbusmeters.d
     install -d ${D}${sysconfdir}/wmbusmeters.drivers.d
     install -m 0644 ${WORKDIR}/wmbusmeters.conf ${D}${sysconfdir}/wmbusmeters.conf
-    sed -i -e 's|@WMBUSMETERS_MQTT_SERVER@|${WMBUSMETERS_MQTT_SERVER}|g' \
-        -e 's|@WMBUSMETERS_DEVICE@|${WMBUSMETERS_DEVICE}|g' \
+    sed -i -e 's|@WMBUSMETERS_DEVICE@|${WMBUSMETERS_DEVICE}|g' \
         ${D}${sysconfdir}/wmbusmeters.conf
 
     # systemd service
     install -d ${D}${systemd_system_unitdir}
     install -m 0644 ${WORKDIR}/services/wmbusmeters.service ${D}${systemd_system_unitdir}/wmbusmeters.service
+    sed -i -e 's|@WMBUSMETERS_MQTT_SERVER@|${WMBUSMETERS_MQTT_SERVER}|g' \
+        ${D}${systemd_system_unitdir}/wmbusmeters.service
 
     # udev rule: /dev/wmbus symlink
     install -d ${D}${sysconfdir}/udev/rules.d

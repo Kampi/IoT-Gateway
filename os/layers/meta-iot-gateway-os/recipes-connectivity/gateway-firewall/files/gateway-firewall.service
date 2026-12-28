@@ -14,6 +14,8 @@ Type=oneshot
 RemainAfterExit=yes
 # GATEWAY_FIREWALL_OTBR_REST_HOSTS (README "Firewall")
 EnvironmentFile=-/etc/default/gateway-firewall
+# Settings of gateway-config, win over the defaults above
+EnvironmentFile=-/etc/gateway-config/settings.env
 ExecStart=/usr/libexec/gateway-os/gateway-firewall
 ExecReload=/usr/libexec/gateway-os/gateway-firewall
 ExecStop=/usr/sbin/nft delete table inet gateway_firewall

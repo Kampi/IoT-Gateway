@@ -11,12 +11,15 @@
 set -euo pipefail
 
 STA_IFACE="@GATEWAY_WIFI_IFACE@"
+ETH_IFACE="@GATEWAY_ETH_IFACE@"
 AP_IFACE="uap0"
 AP_IP="192.168.4.1"
 SCAN_CACHE="/run/wifi-scan-cache.json"
 DNSMASQ_PID="/run/dnsmasq-captive.pid"
 PORTAL_PID="/run/captive-portal.pid"
 CONNECT_TIMEOUT=45
+# Written by gateway-web at the first visit in the LAN
+ADMIN_FILE="/etc/gateway-config/admin"
 # The STA interface existed in this boot (in /run, so cleared by a reboot)
 STA_SEEN="/run/wifi-setup.sta-seen"
 # Time (epoch s) since which the STA interface is missing
@@ -82,9 +85,14 @@ create_ap_iface() {
 
 scan_networks() {
     log "Scanning for WiFi networks on $STA_IFACE..."
-    nmcli dev wifi rescan ifname "$STA_IFACE" 2>/dev/null || true
-    sleep 2
-    nmcli -t -f SSID dev wifi list ifname "$STA_IFACE" 2>/dev/null \
+    # The first scan after the boot often comes back empty
+    local try
+    for try in 1 2 3; do
+        nmcli dev wifi rescan ifname "$STA_IFACE" 2>/dev/null || true
+        sleep 2
+        nmcli -t -f SSID dev wifi list ifname "$STA_IFACE" 2>/dev/null | grep -q . && break
+    done
+    nmcli -t -e no -f SSID dev wifi list ifname "$STA_IFACE" 2>/dev/null \
         | grep -v '^--$' | grep -v '^$' | sort -u \
         | python3 -c "
 import sys, json
@@ -111,7 +119,7 @@ start_ap_mode() {
     log "Captive portal at http://${AP_IP}/"
 
     wait "$(cat "$PORTAL_PID")" 2>/dev/null || true
-    log "Captive portal exited — credentials saved."
+    log "Captive portal exited."
 }
 
 # timesyncd may have resolved its NTP servers while the captive portal's
@@ -122,7 +130,24 @@ resync_time() {
     systemctl try-restart systemd-timesyncd.service 2>/dev/null || true
 }
 
+# Wired gateway: with a default route over Ethernet and a finished setup (admin
+# password set) the open access point is not needed. NetworkManager keeps
+# trying a saved WiFi profile by itself.
+wait_while_wired() {
+    [ -e "$ADMIN_FILE" ] || return 0
+    [ -n "$(ip route show default dev "$ETH_IFACE" 2>/dev/null)" ] || return 0
+    log "Connected over $ETH_IFACE and already set up, no access point."
+    while [ -n "$(ip route show default dev "$ETH_IFACE" 2>/dev/null)" ]; do
+        nmcli -t -f GENERAL.STATE dev show "$STA_IFACE" 2>/dev/null | grep -q "100 (connected)" && break
+        sleep 15
+    done
+    exit 1
+}
+
 check_sta_iface
+
+# Left over if the portal was stopped while it tested a connection
+nmcli con delete wifi-client-test >/dev/null 2>&1 || true
 
 # Scan first, before the AP interface exists
 scan_networks
@@ -159,5 +184,7 @@ if [ -n "$saved_con" ]; then
     log "Failed to connect — falling back to captive portal."
 fi
 
-log "No WiFi credentials — starting captive portal."
+wait_while_wired
+
+log "No WiFi connection — starting captive portal."
 start_ap_mode

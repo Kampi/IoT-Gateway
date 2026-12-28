@@ -24,8 +24,10 @@ Environment=NODE_OPTIONS=--max-old-space-size=@ZIGBEE2MQTT_NODE_HEAP@
 # Gateway ID (e.g. iot-gateway-a1b2c3d4) for the default base topic
 # "@GATEWAY_ID@/zigbee", filled in once at the first start.
 EnvironmentFile=/run/gateway-id.env
-# Broker login (README "MQTT"), passed as ZIGBEE2MQTT_CONFIG_MQTT_USER/_PASSWORD
+# Broker (README "MQTT"), passed as ZIGBEE2MQTT_CONFIG_MQTT_SERVER/_USER/_PASSWORD
 EnvironmentFile=-/etc/default/gateway-mqtt
+# GATEWAY_HA_DISCOVERY_PREFIX (gateway-config)
+EnvironmentFile=-/etc/gateway-config/settings.env
 ExecStartPre=/bin/sed -i "s|@GATEWAY_ID@|${GATEWAY_ID}|g" /var/lib/zigbee2mqtt/configuration.yaml
 # Default channel (ZIGBEE2MQTT_CHANNEL) for a new network, written once into
 # configuration.yaml. An existing network keeps its channel.

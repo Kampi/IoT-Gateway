@@ -10,4 +10,6 @@ Requires=gateway-backup-keygen.service
 [Service]
 Type=oneshot
 EnvironmentFile=-/etc/default/gateway-backup
+# Settings of gateway-config, win over the defaults above
+EnvironmentFile=-/etc/gateway-config/settings.env
 ExecStart=/usr/libexec/gateway-os/gateway-backup.sh

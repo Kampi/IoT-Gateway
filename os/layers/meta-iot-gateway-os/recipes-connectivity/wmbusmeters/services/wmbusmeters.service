@@ -15,10 +15,12 @@ Type=forking
 # Give the iM891A-XL time to start after the reset.
 ExecStartPre=/bin/sleep 1
 ExecStartPre=-/bin/mkdir -p /run/wmbusmeters
-# Broker login (README "MQTT") for mosquitto_pub of shell= in
+# Broker address and login (README "MQTT") for mosquitto_pub of shell= in
 # /etc/wmbusmeters.conf: options file in a private directory, not on the
 # command line (process list)
 EnvironmentFile=-/etc/default/gateway-mqtt
+# Broker without GATEWAY_MQTT_HOST in that file
+Environment=MQTT_DEFAULT_SERVER=@WMBUSMETERS_MQTT_SERVER@
 Environment=XDG_CONFIG_HOME=/run/wmbusmeters/mqtt
 ExecStartPre=/usr/libexec/gateway-os/mqtt-login mosquitto /run/wmbusmeters/mqtt
 # Log directory of logfile= in /etc/wmbusmeters.conf, wmbusmeters does not create it.

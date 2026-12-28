@@ -2,7 +2,7 @@
 # Copyright (c) 2026 Daniel Kampert
 
 SUMMARY = "nftables firewall of the IoT Gateway"
-DESCRIPTION = "Drops all incoming traffic except SSH, mDNS, the OpenThread \
+DESCRIPTION = "Drops all incoming traffic except SSH, HTTPS, mDNS, the OpenThread \
 border router (Border Agent, TREL, REST API only from the hosts of \
 GATEWAY_FIREWALL_OTBR_REST_HOSTS) and the DHCP/DHCPv6 client; on the captive \
 portal access point uap0 only DHCP, DNS and HTTP. Forwards only between the \

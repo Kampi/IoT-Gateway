@@ -248,7 +248,9 @@ def read_zigbee2mqtt_settings(path=ZIGBEE2MQTT_CONFIG):
         base = base.replace("@GATEWAY_ID@", gateway_id)
     # "homeassistant: true" (1.x) or "homeassistant:\n  enabled: true"
     enabled = values.get(("homeassistant", "enabled"), values.get(("homeassistant", None), "false"))
-    prefix = values.get(("homeassistant", "discovery_topic"), "homeassistant")
+    prefix = os.environ.get("GATEWAY_HA_DISCOVERY_PREFIX") or values.get(
+        ("homeassistant", "discovery_topic"), "homeassistant"
+    )
     return base, enabled.lower() == "true", prefix
 
 
@@ -468,7 +470,8 @@ def read_wifi_signal_dbm():
 
 
 # gateway-backup: configuration and the result of the last runs
-BACKUP_CONF = "/etc/default/gateway-backup"
+# (the second file is written by gateway-config and wins)
+BACKUP_CONFS = ("/etc/default/gateway-backup", "/etc/gateway-config/settings.env")
 BACKUP_STATE_DIR = "/var/lib/gateway-backup"
 # The backup runs daily, older than this = at least one run was missed
 BACKUP_MAX_AGE_S = 48 * 3600
@@ -476,15 +479,17 @@ BACKUP_MAX_AGE_S = 48 * 3600
 
 def backup_configured():
     """A destination is set (GATEWAY_BACKUP_REMOTE), otherwise every run is skipped."""
-    try:
-        with open(BACKUP_CONF) as f:
-            for line in f:
-                key, _, value = line.strip().partition("=")
-                if key == "GATEWAY_BACKUP_REMOTE":
-                    return bool(value.strip("\"' "))
-    except OSError:
-        pass
-    return False
+    remote = ""
+    for path in BACKUP_CONFS:
+        try:
+            with open(path) as f:
+                for line in f:
+                    key, _, value = line.strip().partition("=")
+                    if key == "GATEWAY_BACKUP_REMOTE":
+                        remote = value.strip("\"' ")
+        except OSError:
+            continue
+    return bool(remote)
 
 
 def read_backup_state():
@@ -1292,8 +1297,13 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stdout)
 
     parser = argparse.ArgumentParser(description="Publish gateway telemetry to Home Assistant via MQTT discovery")
-    parser.add_argument("--host", default=os.environ.get("MQTT_HOST", "localhost"), help="MQTT broker host")
-    parser.add_argument("--port", type=int, default=int(os.environ.get("MQTT_PORT", "1883")), help="MQTT broker port")
+    # Broker: the common one of /etc/default/gateway-mqtt, else MQTT_HOST /
+    # MQTT_PORT of /etc/default/gateway-telemetry (README "MQTT")
+    broker = "GATEWAY_MQTT" if os.environ.get("GATEWAY_MQTT_HOST") else "MQTT"
+    parser.add_argument("--host", default=os.environ.get(f"{broker}_HOST", "localhost"), help="MQTT broker host")
+    parser.add_argument(
+        "--port", type=int, default=int(os.environ.get(f"{broker}_PORT") or "1883"), help="MQTT broker port"
+    )
     # Login: MQTT_USERNAME / MQTT_PASSWORD of /etc/default/gateway-telemetry,
     # else the common login of /etc/default/gateway-mqtt (README "MQTT")
     login = "MQTT" if os.environ.get("MQTT_USERNAME") else "GATEWAY_MQTT"
@@ -1308,7 +1318,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--discovery-prefix",
-        default=os.environ.get("HA_DISCOVERY_PREFIX", "homeassistant"),
+        default=os.environ.get("GATEWAY_HA_DISCOVERY_PREFIX") or os.environ.get("HA_DISCOVERY_PREFIX", "homeassistant"),
         help="Home Assistant MQTT discovery prefix",
     )
     parser.add_argument(

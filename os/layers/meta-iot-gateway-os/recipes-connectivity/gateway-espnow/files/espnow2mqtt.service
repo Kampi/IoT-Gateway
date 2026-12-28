@@ -16,6 +16,8 @@ EnvironmentFile=-/run/gateway-id.env
 EnvironmentFile=-/etc/default/gateway-mqtt
 EnvironmentFile=-/etc/default/gateway-telemetry
 EnvironmentFile=/etc/default/espnow2mqtt
+# Settings of gateway-config, win over the defaults above
+EnvironmentFile=-/etc/gateway-config/settings.env
 ExecStart=/usr/bin/python3 /usr/libexec/gateway-os/espnow2mqtt.py
 Restart=on-failure
 RestartSec=5
