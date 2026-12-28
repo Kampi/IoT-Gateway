@@ -29,6 +29,11 @@ Increase `version.txt` first, the gateway publishes it on `espnow/bridge/info`.
 
 The log goes to UART0 (header X1801, 115200 baud), never to USB.
 
+The workflow `.github/workflows/esp32-c3-firmware.yaml` builds the firmware
+after every change and keeps the outputs as artifact. A tag
+`esp32-c3-v<version.txt>` publishes them as GitHub release. The image of
+GatewayOS is still the one from `make espnow-firmware`.
+
 ## Protocol
 
 USB Serial/JTAG port (`303a:1001`, the baud rate has no meaning). Frames are
