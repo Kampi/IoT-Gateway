@@ -12,6 +12,7 @@
 
 - Change the solder mask to green and the silkscreen to white (#45)
 - Set the origin of the STEP file to the center of the board (#45)
+- Replace R719 with RC0805FR-0718K7L and Y1401 with ABS07-32.768KHZ-7-T (7 pF), the previous parts are out of stock at PCBWay (#45)
 
 **Fixed:**
 
