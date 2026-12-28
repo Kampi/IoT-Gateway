@@ -4,31 +4,6 @@
 
 **Added:**
 
-- Add the dimensions of the PCB (204 mm x 150 mm) to the layout on User.6 (#45)
-- Add the 3D print project of the enclosure and the STEP models of its four parts: bottom, lid, front panel and rear panel (#45)
-- Add the reset button SW902 (C&K KMR221GLFS, not assembled) from RUN_PG (pin 92) of the CM4 M901 to GND, left of the CM4: resets only the processor, the supplies stay on (#44)
-
-**Changed:**
-
-- Change the solder mask to green and the silkscreen to white (#45)
-- Set the origin of the STEP file to the center of the board (#45)
-- Replace R719 with RC0805FR-0718K7L and Y1401 with ABS07-32.768KHZ-7-T (7 pF), the previous parts are out of stock at PCBWay (#45)
-
-**Fixed:**
-
-- Replace the headers X1401 (I2C) and X1403 (RS485) with the Phoenix Contact MSTBA 2,5/4-G-5,08 (1757268) without screw flange (#45)
-- Move the via of the D1501 cathode net and refill the zones (#45)
-- Add the missing Mouser number of the crystal Y1401 (#45)
-
-**Removed:**
-
-- Remove the unused simulation fields Sim.Pins and Sim.Type from the symbols (#45)
-- Remove the single page PDFs from the generated outputs (#45)
-
-## [2.0.0] - 2026-12-22
-
-**Added:**
-
 - Add the USB-A port X1701 on port 2 of the hub IC1701: 0.5 A power switch with ESD protection IC1702 (TPD3S014), switched by PRTPWR2 of the hub, C1713 (150 uF) on VBUS, R1706 and R1707 (0R) in the data lines (#41)
 - Add the UART header X1801 (not assembled) for the ESP32-C3 M1801 (#41)
 - Add LED drivers Q1001, Q1101, Q1201, Q1301 and Q1801 (BSS138) for the status LEDs of the radio modules and the ESP32-C3: the LEDs no longer load the reset and enable lines (#41)
@@ -40,6 +15,9 @@
 - Add the reverse polarity protection Q601 (P-channel MOSFET DMP4015SK3Q-13) with the gate resistor R612 (10k) between the DC jack X601 and IC601: with a reversed adapter the TVS diode IC601 shorted the input (#41)
 - Add the global 3.3 V buck converter IC704 (SY21113IADC, 3 A, synchronous) on the Power sheet for the radio modules and the USB hub: inductor L703 (4.7 uH, SRP5030T-4R7M like L701), feedback divider R721/R722 (100k/22k1) with the feedforward capacitor C726 (100 pF) for 3.31 V (#41)
 - Add the second PoE bridge rectifier D1605 to D1608 for the second pair set and the TVS diode D1609 (SMAJ58A) on the input of the PoE module M1601, bridge rectifiers with 100 V diodes B2100A-13-F instead of SS36 (#41)
+- Add the dimensions of the PCB (204 mm x 150 mm) to the layout on User.6 (#45)
+- Add the 3D print project of the enclosure and the STEP models of its four parts: bottom, lid, front panel and rear panel (#45)
+- Add the reset button SW902 (C&K KMR221GLFS, not assembled) from RUN_PG (pin 92) of the CM4 M901 to GND, left of the CM4: resets only the processor, the supplies stay on (#44)
 
 **Changed:**
 
@@ -85,6 +63,9 @@
 - Replace R705, R806, R1002, R1104, R1202 and R1302 with the ELF variants (#21)
 - Replace R803 and R902 with 1 % resistors (#22)
 - Replace R807 with AC0805FR-0722K6L (#23)
+- Change the solder mask to green and the silkscreen to white (#45)
+- Set the origin of the STEP file to the center of the board (#45)
+- Replace R719 with RC0805FR-0718K7L and Y1401 with ABS07-32.768KHZ-7-T (7 pF), the previous parts are out of stock at PCBWay (#45)
 
 **Fixed:**
 
@@ -132,6 +113,9 @@
 - CAN controller doesn't start without an external module: on-board CAN transceiver IC1405 (TCAN1044V, VIO 1.8 V, STB tied to GND) instead of the level shifter TXB0102, ESD protection D1401 (ESD2CAN24), common-mode choke FL1401 (ACT45B), 120R termination through the solder jumper JP1401 and X1404 with CAN_H, CAN_L and GND only (#35)
 - Too much solder paste on the pads: global solder paste ratio of -10 %, exposed pad of IC702 split into 2 x 2 paste windows and explicit paste margins of 0 removed from M1201 (#37)
 - USB-C port doesn't work: D+ and D- swapped at the USB-C receptacle X1701 (#40)
+- Replace the headers X1401 (I2C) and X1403 (RS485) with the Phoenix Contact MSTBA 2,5/4-G-5,08 (1757268) without screw flange (#45)
+- Move the via of the D1501 cathode net and refill the zones (#45)
+- Add the missing Mouser number of the crystal Y1401 (#45)
 
 **Removed:**
 
@@ -142,6 +126,8 @@
 - Remove the CAN bus: transceiver IC1405, connector X1404, termination JP1401, common-mode choke FL1401, ESD protection D1401, R1410, C1406 and C1409 (#41)
 - Remove the level shifter IC1502 (74LVC1G07) of ~{PERST} and the connection of ~{CTRL_WAKE1_MICO} to the SSD (#41)
 - Remove the second I2C port, its connector X1405 is used for RS485 (#9)
+- Remove the unused simulation fields Sim.Pins and Sim.Type from the symbols (#45)
+- Remove the single page PDFs from the generated outputs (#45)
 
 ## [1.0.0] - 2026-10-30
 
@@ -149,9 +135,5 @@
 
 - Initial release
 
-[unreleased]: https://github.com/Kampi/IoT-Gateway/compare/2.0.0...HEAD
-[2.0.0]: https://github.com/Kampi/IoT-Gateway/compare/1.0.0...2.0.0
-[1.0.0]: https://github.com/Kampi/IoT-Gateway/compare/2c87805c7de60d0e1c24a89913d6d8fa62eba933...1.0.0
-
-**Full Changelog**:
-https://github.com/Kampi/IoT-Gateway/compare/1.0.0...2.0.0
+[unreleased]: https://github.com/Kampi/IoT-Gateway/compare/b36e82bef816c275af5a05d7221b4feb519f9760...HEAD
+[1.0.0]: https://github.com/Kampi/IoT-Gateway/compare/2c87805c7de60d0e1c24a89913d6d8fa62eba933...b36e82bef816c275af5a05d7221b4feb519f9760
