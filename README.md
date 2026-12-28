@@ -294,8 +294,10 @@ for a test with `mosquitto_sub` and Home Assistant.
 ## License
 
 The project is licensed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version
-(`GPL-3.0-or-later`). Third-party files and the submodules keep their own license, for example the files of the nRF
-Connect SDK in `firmware/device/nRF54L15_Matter`. The license notice in the file applies.
+(`GPL-3.0-or-later`). GatewayOS (`os`) is an exception, it is licensed under the
+[MIT license](os/layers/meta-iot-gateway-os/COPYING.MIT). Third-party files and the submodules keep their own license,
+for example the files of the nRF Connect SDK in `firmware/device/nRF54L15_Matter`. The license notice in the file
+applies.
 
 ## Maintainer
 
