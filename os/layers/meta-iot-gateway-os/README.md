@@ -8,7 +8,7 @@ Yocto/OpenEmbedded layer for the IoT Gateway OS (GatewayOS 2.x) on the
 multi-protocol IoT gateway (LoRaWAN, Zigbee, Wireless M-Bus, Bluetooth LE,
 Thread/Matter) that publishes everything via MQTT to Home Assistant.
 
-Rev 1.x boards stay on GatewayOS 1.x (branch `OS_1.0.0`).
+Rev 1.x boards stay on GatewayOS 1.x (commit [`594efd9`](https://github.com/Kampi/IoT-Gateway/tree/594efd97e76101825b3e76dcf424cb340f616180)).
 
 [cm4]: https://www.raspberrypi.com/products/compute-module-4/
 
