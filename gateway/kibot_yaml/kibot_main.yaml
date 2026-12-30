@@ -153,6 +153,11 @@ import:
       NAME: @FILT_TP_EXCLUDE@
       COMMENT: Exclude only testpoints
 
+  - file: kibot_filt_exclude_all.yaml
+    definitions:
+      NAME: @FILT_ALL_EXCLUDE@
+      COMMENT: Exclude all components
+
   - file: kibot_filt_testpoints.yaml
     definitions:
       NAME: @FILT_TP_TOP_ONLY@
@@ -424,6 +429,7 @@ import:
       ROTATE_Y: @3D_VIEWER_ROT_Y@
       ROTATE_Z: @3D_VIEWER_ROT_Z@
       ZOOM: @3D_VIEWER_ZOOM@
+      WIDTH: @3D_VIEWER_WIDTH@
       KEY_COLOR: '@KEY_COLOR@'
 
   - file: kibot_out_png_3d_viewer.yaml
@@ -437,6 +443,7 @@ import:
       ROTATE_Y: @3D_VIEWER_ROT_Y@
       ROTATE_Z: -@3D_VIEWER_ROT_Z@
       ZOOM: @3D_VIEWER_ZOOM@
+      WIDTH: @3D_VIEWER_WIDTH@
       KEY_COLOR: '@KEY_COLOR@'
 
   # STEP file
@@ -494,6 +501,7 @@ import:
       SHEET_WKS: @SHEET_WKS@
       SCALING: @ASSEMBLY_SCALING@
       FAB_EXCLUDE_FILTER: @FILT_TP_EXCLUDE@
+      TITLE_PAGE_EXCLUDE_FILTER: @FILT_ALL_EXCLUDE@
       LAYER_TITLE_PAGE: @LAYER_TITLE_PAGE@
       LAYER_ASSEMBLY_TEXT_TOP: @LAYER_ASSEMBLY_TEXT_TOP@
       LAYER_ASSEMBLY_TEXT_BOTTOM: @LAYER_ASSEMBLY_TEXT_BOTTOM@
@@ -618,6 +626,7 @@ definitions:
   3D_VIEWER_ROT_Y: -1
   3D_VIEWER_ROT_Z: 1
   3D_VIEWER_ZOOM: -1
+  3D_VIEWER_WIDTH: 2600 # Wider than high (2000), otherwise the rotated board is cut off. The zoom has no effect in the orthographic view
   KEY_COLOR: '#00FF00' # Background color to remove. Use a color different from your PCB
 
   # Output directories =========================================================
@@ -663,6 +672,7 @@ definitions:
   FILT_FIELD_RENAME: field_rename
   FILT_TP_ONLY: only_testpoints
   FILT_TP_EXCLUDE: exclude_testpoints
+  FILT_ALL_EXCLUDE: exclude_all_components
   FILT_MOUSER_ONLY: only_mouser
   FILT_TP_TOP_ONLY: only_testpoints_top
   FILT_TP_BOTTOM_ONLY: only_testpoints_bottom

@@ -1,0 +1,19 @@
+# KiBot Filter for excluding all components
+# Used for the title page: some footprints have graphics on the layer Dwgs.User,
+# which is the layer of the title page (e.g. the spacer marks of the Mini PCIe socket)
+
+kibot:
+  version: 1
+
+filters:
+  - name: '@NAME@'
+    comment: '@COMMENT@'
+    type: generic
+    exclude_any:
+      - column: Reference
+        regex: ".*"
+
+...
+definitions:
+  COMMENT: Exclude all components
+  NAME: exclude_all_components

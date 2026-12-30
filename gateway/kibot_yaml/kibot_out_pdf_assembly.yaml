@@ -42,6 +42,7 @@ outputs:
         sheet_reference_color: '#000000'
         layers:
           - layer: '@LAYER_TITLE_PAGE@'
+            exclude_filter: '@TITLE_PAGE_EXCLUDE_FILTER@'
             color: '#000000'
 
       - scaling: @SCALING@
@@ -108,6 +109,7 @@ definitions:
   SHEET_WKS: ${KIPRJMOD}/templates/KDT_Template_PCB_GIT_A4.kicad_wks
   SCALING: 1.0
   FAB_EXCLUDE_FILTER: exclude_testpoints
+  TITLE_PAGE_EXCLUDE_FILTER: exclude_all_components
   LAYER_TITLE_PAGE: TitlePage
   LAYER_ASSEMBLY_TEXT_TOP: F.AssemblyText
   LAYER_ASSEMBLY_TEXT_BOTTOM: B.AssemblyText

@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+**Fixed:**
+
+- Title page of the assembly document: the views of the board are no longer cut off and the spacer marks of X1001 are hidden (#45)
+
 ## [2.0.0] - 2026-12-28
 
 **Added:**
