@@ -125,8 +125,8 @@ See [Getting Started](https://github.com/Kampi/IoT-Gateway/wiki/Getting-Started#
 
 The gateway OS (GatewayOS 2.x for the Raspberry Pi CM4, IoT-Gateway rev
 2.0.0) is built with Yocto/OpenEmbedded from the `os` directory using the
-provided `Makefile`. Rev 1.x boards use GatewayOS 1.x on the branch
-`OS_1.0.0`.
+provided `Makefile`. Rev 1.x boards use GatewayOS 1.x from the commit
+[`594efd9`](https://github.com/Kampi/IoT-Gateway/tree/594efd97e76101825b3e76dcf424cb340f616180).
 
 ```bash
 cd os
