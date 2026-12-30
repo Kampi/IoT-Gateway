@@ -4,6 +4,9 @@
 
 **Open-source smart home and IoT gateway based on the Raspberry Pi Compute Module 4**
 
+This project takes part in the 9th PCBWay Project Design Contest.<br>
+**[Like it? Take a look and vote for it on PCBWay](https://www.pcbway.com/project/shareproject/IoT_Gateway_The_Open_Source_Smart_Home_Hub_Based_on_the_Raspberry_Pi_CM4_bdc1ebe6.html)**
+
 [![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![PCB](https://github.com/Kampi/IoT-Gateway/actions/workflows/hw-pcb.yaml/badge.svg)](https://github.com/Kampi/IoT-Gateway/actions/workflows/hw-pcb.yaml)
 [![Documentation](https://img.shields.io/badge/Documentation-HTML-007ec6?longCache=true&style=flat&logo=asciidoctor&colorA=555555)](https://Kampi.github.io/IoT-Gateway/)
@@ -20,6 +23,7 @@
 - [Hardware](#hardware)
   - [Antennas](#antennas)
 - [Software](#software)
+  - [First Start](#first-start)
   - [Building the OS](#building-the-os)
   - [Wi-Fi Configuration (nmcli)](#wi-fi-configuration-nmcli)
   - [Flashing Station (Raspberry Pi)](#flashing-station-raspberry-pi)
@@ -108,6 +112,14 @@ panel connectors of the enclosure and connected to the modules with pigtails (U.
 - The cable of `ANT020` is 100 mm long, the pigtail `CAB.01038` 150 mm. Check the lengths against the enclosure
 
 ## Software
+
+### First Start
+
+The gateway is set up in the browser. On the first start it opens the access point `Gateway-Setup` to choose the Wi-Fi
+network. Everything else is set on its web page in the LAN, for example the MQTT broker, Home Assistant and the updates.
+See [Getting Started](https://github.com/Kampi/IoT-Gateway/wiki/Getting-Started#4-first-start) for all steps.
+
+![Setup of the gateway in the browser in six steps](docs/images/Setup.png)
 
 ### Building the OS
 
