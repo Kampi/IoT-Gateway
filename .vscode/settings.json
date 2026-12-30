@@ -7,10 +7,13 @@
         "**/os/.repo/**": true,
         "**/os/legacy-1.x/**": true,
         "**/os/build/**": true,
+        "**/os/build-release/**": true,
         "**/os/downloads/**": true,
         "**/os/sstate-cache/**": true,
         "**/os/layers/{openembedded-core,meta-openembedded,meta-raspberrypi,meta-rauc,meta-yocto}/**": true,
         "**/firmware/nRF5340/{.west,zephyr,nrf,modules,bootloader,nrfxlib,test,tools,mbedtls,bsim,build,build_appcore,.venv}/**": true,
+        "**/firmware/device/BeeLight/firmware/{.west,zephyr,nrf,modules,bootloader,nrfxlib,test,tools,ncs-zigbee,bsec2}/**": true,
+        "**/firmware/device/nRF54L15_Matter/build/**": true,
         "**/firmware/{ESP32-C3,device/ESP32_*}/.pio/**": true
     },
 
@@ -18,10 +21,13 @@
         "os/.repo": true,
         "os/legacy-1.x": true,
         "os/build": true,
+        "os/build-release": true,
         "os/downloads": true,
         "os/sstate-cache": true,
         "os/layers/{openembedded-core,meta-openembedded,meta-raspberrypi,meta-rauc,meta-yocto}": true,
         "firmware/nRF5340/{.west,zephyr,nrf,modules,bootloader,nrfxlib,test,tools,mbedtls,bsim,build,build_appcore,.venv}": true,
+        "firmware/device/BeeLight/firmware/{.west,zephyr,nrf,modules,bootloader,nrfxlib,test,tools,ncs-zigbee,bsec2}": true,
+        "firmware/device/nRF54L15_Matter/build": true,
         "firmware/{ESP32-C3,device/ESP32_*}/.pio": true,
         "**/npm-shrinkwrap.json": true
     },
