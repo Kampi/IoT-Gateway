@@ -538,6 +538,8 @@ them per board: see [Board variants](#board-variants).
   `gateway-telemetry` restarts the forwarder if the bridge stops publishing
   stats (`LORA_WATCHDOG_TIMEOUT`)
 
+![Device page of the LoRa gateway in Home Assistant](../../../docs/images/home-assistant/lora.png)
+
 ### Zigbee
 
 - **Device:** `/dev/zigbee`, adapter `zstack` (EFR32 sticks such as the
@@ -602,6 +604,8 @@ at the next start, the devices stay paired (back up `/var/lib/zigbee2mqtt`
 first). A new image must keep the bootloader backdoor on DIO15 in its CCFG,
 otherwise the next update needs JTAG.
 
+![Device page of the Zigbee bridge in Home Assistant](../../../docs/images/home-assistant/zigbee.png)
+
 ### Wireless M-Bus
 
 - **Device:** `/dev/wmbus` (iM891A-XL, mainboard only), `iu891a:t1` at 115200 baud (`WMBUSMETERS_DEVICE`)
@@ -624,6 +628,8 @@ otherwise the next update needs JTAG.
   `_MEMORY_MAX`)
 - Python dependencies missing in scarthgap: `recipes-devtools/python/`
 - Test firmware: `firmware/device/ESP32_BLE` (BTHome v2)
+
+![Device page of the Bluetooth gateway in Home Assistant, without the received sensors](../../../docs/images/home-assistant/bluetooth.png)
 
 ### ESP-NOW
 
@@ -662,6 +668,8 @@ ESP32-C3 appears. `<mac>` = 12 lower case hex digits:
   and starts the service again. **A new ESP32-C3 is empty: run it once.** If a
   broken firmware disabled the USB port, close JP1801 and run `systemctl
   restart module-reset@esp` first. Source and protocol: `firmware/ESP32-C3`.
+
+![Device page of the ESP-NOW bridge in Home Assistant](../../../docs/images/home-assistant/espnow.png)
 
 ### Thread
 
@@ -755,6 +763,8 @@ set up yet) it keeps retrying the broker (5 to 60 s) instead of exiting:
 | Power Source | `DC` / `PoE` / `Battery` from the two TPS2121 power muxes (mainboard) |
 | Mains Power, Power Event | power source and events of `gateway-power-monitor` (mainboard) |
 | GatewayOS (update) | installed / latest version, install button (`GATEWAY_UPDATE_SERVER`, see Updates) |
+
+![Sensors, restart buttons and radio services of the gateway in Home Assistant](../../../docs/images/home-assistant/overview.png)
 
 #### Broker on the gateway
 
