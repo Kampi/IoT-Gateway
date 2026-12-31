@@ -13,6 +13,7 @@
 | `Top.step` | Lid |
 | `Frontplate.step` | Front panel |
 | `Backplate.step` | Rear panel |
+| `PCB.step` | Board with components, origin in the center of the board |
 
 The print project for Bambu Studio is in [3d-print](../3d-print).
 
