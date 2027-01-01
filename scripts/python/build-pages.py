@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Build the website of the project for GitHub Pages.
 
-The website contains the hardware outputs of a release (KiBot) and the software documentation:
+The website contains the description of the project, the hardware outputs of a release (KiBot) and the software
+documentation:
 
     index.html    Start page with the links to all parts
+    project/      Description of the whole project (AsciiDoc or Markdown, same formats as software/)
     hardware/     Hardware outputs of a release
     software/     Software documentation (AsciiDoc as HTML and PDF, Markdown as HTML)
 
@@ -12,11 +14,12 @@ The project is described in 'docs/pages.json':
     {
         "name": "Name of the project",
         "description": "Short description for the start page",
+        "project": ["README.md"],
         "documents": ["docs/firmware/index.adoc", "docs/firmware/*.adoc", "firmware/README.md"]
     }
 
-The documents are listed on the start page in the order of 'documents' (paths or glob patterns, every file is used
-once). The title is the first heading of a document. The description is the attribute ':description:' (AsciiDoc) or
+'project' (optional) contains the documents about the whole project, 'documents' the software documentation. They are
+listed on the start page in the given order (paths or glob patterns, every file is used once). The title is the first heading of a document. The description is the attribute ':description:' (AsciiDoc) or
 the first paragraph (Markdown).
 
 AsciiDoc needs 'asciidoctor' and 'asciidoctor-pdf', Markdown needs the Python packages 'markdown-it-py' and
@@ -142,7 +145,8 @@ def resolve_link(link, path, root, names, repo_url, ref, image=False):
 
     for candidate in (absolute, absolute / "README.md"):
         if candidate in names and not image:
-            return quote(f"{names[candidate]}.html") + anchor
+            section, name = names[candidate]
+            return quote(f"../{section}/{name}.html") + anchor
 
     try:
         relative = PurePosixPath(absolute.relative_to(root)).as_posix()
@@ -225,10 +229,11 @@ def main():
                                   os.environ["GITHUB_REPOSITORY"])
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
-    documents = find_documents(root, config.get("documents", []))
+    project = find_documents(root, config.get("project", []))
+    documents = [path for path in find_documents(root, config.get("documents", [])) if path not in project]
     if args.hardware and not (args.hardware / "index.html").is_file():
         sys.exit(f"Error: No index.html found in '{args.hardware}'")
-    if not args.hardware and not documents:
+    if not args.hardware and not project and not documents:
         sys.exit("Error: Neither hardware outputs nor documents available")
 
     args.output.mkdir(parents=True)
@@ -236,28 +241,38 @@ def main():
     body = [f"<h1>{html.escape(name)}</h1>", f"<p>{html.escape(config.get('description', ''))}</p>",
             f'<p><a href="{html.escape(repo_url)}">Repository on GitHub</a></p>']
 
+    names = {path: ("project" if path in project else "software", page_name)
+             for path, page_name in page_names(root, project + documents).items()}
+
+    def add_documents(heading, section, paths):
+        """Build the documents of a section and add them to the start page."""
+        if not paths:
+            return
+        output_dir = args.output / section
+        output_dir.mkdir()
+        body.append(f"<h2>{heading}</h2>")
+        for path in paths:
+            print(f"Building {path.relative_to(root).as_posix()}", flush=True)
+            page_name = names[path][1]
+            links = [("HTML", f"{section}/{page_name}.html")]
+            if path.suffix.lower() == ".adoc":
+                title, description = read_adoc_header(path)
+                build_adoc(path, page_name, output_dir)
+                links.append(("PDF", f"{section}/pdf/{page_name}.pdf"))
+            else:
+                title, description = build_markdown(path, page_name, output_dir,
+                                                    (path, root, names, repo_url, args.ref))
+            body.append(card(title, description, links))
+
+    add_documents("Project", "project", project)
+
     if args.hardware:
         shutil.copytree(args.hardware, args.output / "hardware")
         body += ["<h2>Hardware</h2>", card("Hardware documentation",
                                           "Schematic, layout, BoM, 3D views and production data of the latest release.",
                                           [("Open", "hardware/index.html")])]
 
-    if documents:
-        output_dir = args.output / "software"
-        output_dir.mkdir()
-        names = page_names(root, documents)
-        body.append("<h2>Software</h2>")
-        for path in documents:
-            print(f"Building {path.relative_to(root).as_posix()}", flush=True)
-            links = [("HTML", f"software/{names[path]}.html")]
-            if path.suffix.lower() == ".adoc":
-                title, description = read_adoc_header(path)
-                build_adoc(path, names[path], output_dir)
-                links.append(("PDF", f"software/pdf/{names[path]}.pdf"))
-            else:
-                title, description = build_markdown(path, names[path], output_dir,
-                                                    (path, root, names, repo_url, args.ref))
-            body.append(card(title, description, links))
+    add_documents("Software", "software", documents)
 
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     body.append(f'<div class="footer">Generated: {generated}</div>')
