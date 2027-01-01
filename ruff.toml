@@ -2,7 +2,7 @@
 line-length = 120
 target-version = "py312"
 # Submodules and the KiBot template (gateway/) have their own style
-extend-exclude = ["gateway", "firmware/device/BeeLight", "firmware/device/ESP32_LoRa/components", "os/legacy-1.x", "os/layers/openembedded-core", "os/layers/meta-openembedded", "os/layers/meta-raspberrypi", "os/layers/meta-rauc", "os/layers/meta-yocto", "os/build", "os/downloads"]
+extend-exclude = ["gateway", "firmware/device/BeeLight", "firmware/device/Thread-Tealight", "firmware/device/ESP32_LoRa/components", "os/legacy-1.x", "os/layers/openembedded-core", "os/layers/meta-openembedded", "os/layers/meta-raspberrypi", "os/layers/meta-rauc", "os/layers/meta-yocto", "os/build", "os/downloads"]
 
 [lint]
 # pyflakes, pycodestyle errors and the import order

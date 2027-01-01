@@ -31,6 +31,7 @@ This project takes part in the 9th PCBWay Project Design Contest.<br>
     - [nRF5340 - OpenThread RCP](#nrf5340---openthread-rcp)
     - [ESP32-C3 - ESP-NOW bridge](#esp32-c3---esp-now-bridge)
     - [nRF54L15 - Matter test light](#nrf54l15---matter-test-light)
+    - [Thread-Tealight - Matter tealight](#thread-tealight---matter-tealight)
     - [ESP32 LoRa - LoRaWAN test sensor](#esp32-lora---lorawan-test-sensor)
     - [ESP32 BLE - BLE test sensor](#esp32-ble---ble-test-sensor)
     - [ESP32 ESP-NOW - ESP-NOW test sensor](#esp32-esp-now---esp-now-test-sensor)
@@ -251,6 +252,24 @@ make erase-flash
 
 See [firmware/device/nRF54L15_Matter/README.md](firmware/device/nRF54L15_Matter/README.md)
 for commissioning with Home Assistant.
+
+#### Thread-Tealight - Matter tealight
+
+`firmware/device/Thread-Tealight` is a battery-powered LED tealight with the
+nRF54L15. It joins the gateway's Thread network as a sleepy end device and is
+added to Home Assistant via Matter as a dimmable light with a candle effect. The
+project is a git submodule and contains the PCB, the enclosure and the firmware.
+It builds against an installed nRF Connect SDK (`~/ncs/v3.0.0` by default).
+
+```bash
+git submodule update --init firmware/device/Thread-Tealight
+cd firmware/device/Thread-Tealight/firmware
+make build
+make erase-flash
+```
+
+See [Thread-Tealight/firmware](https://github.com/Kampi/Thread-Tealight/blob/main/firmware/README.md)
+for the toolchain, the pairing and the operation.
 
 #### ESP32 LoRa - LoRaWAN test sensor
 
