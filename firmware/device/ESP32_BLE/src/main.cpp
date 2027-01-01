@@ -75,6 +75,7 @@ static void StartAdvertising(void)
     //  0x02 <int16> temperature, 0.01 °C
     //  0x03 <int16> humidity, 0.01 %
     //  0x0C <int16> voltage, 0.001 V
+    // clang-format off
     uint8_t ServiceData[16] = {
         0xD2, 0xFC,
         0x40,
@@ -84,6 +85,7 @@ static void StartAdvertising(void)
         0x03, 0x00, 0x00,
         0x0C, 0x00, 0x00,
     };
+    // clang-format on
 
     PutInt16(&ServiceData[8], static_cast<int16_t>(lroundf(_Temperature * 100.0f)));
     PutInt16(&ServiceData[11], static_cast<int16_t>(lroundf(_Humidity * 100.0f)));
@@ -99,12 +101,14 @@ static void StartAdvertising(void)
     Fields.svc_data_uuid16_len = sizeof(ServiceData);
 
     // Advertising data can't be changed reliably while advertising.
-    if (ble_gap_adv_active()) {
+    if(ble_gap_adv_active())
+    {
         ble_gap_adv_stop();
     }
 
     int Error = ble_gap_adv_set_fields(&Fields);
-    if (Error != 0) {
+    if(Error != 0)
+    {
         ESP_LOGE(TAG, "Cannot set advertising data! Error: %d", Error);
         return;
     }
@@ -117,7 +121,8 @@ static void StartAdvertising(void)
     Params.itvl_max = ADV_INTERVAL;
 
     Error = ble_gap_adv_start(_OwnAddrType, NULL, BLE_HS_FOREVER, &Params, NULL, NULL);
-    if (Error != 0) {
+    if(Error != 0)
+    {
         ESP_LOGE(TAG, "Cannot start advertising! Error: %d", Error);
     }
 }
@@ -126,7 +131,8 @@ static void StartAdvertising(void)
  */
 static void SensorTask(void *p_Parameter)
 {
-    while (true) {
+    while(true)
+    {
         _Temperature = Clamp(_Temperature + RandomStep(0.3f), 15.0f, 30.0f);
         _Humidity = Clamp(_Humidity + RandomStep(1.0f), 30.0f, 70.0f);
         _PacketId++;
@@ -142,15 +148,16 @@ static void SensorTask(void *p_Parameter)
  */
 static void OnSync(void)
 {
-    if (ble_hs_id_infer_auto(0, &_OwnAddrType) != 0) {
+    if(ble_hs_id_infer_auto(0, &_OwnAddrType) != 0)
+    {
         ESP_LOGE(TAG, "Cannot determine the Bluetooth address type!");
         return;
     }
 
     uint8_t Address[6] = {0};
     ble_hs_id_copy_addr(_OwnAddrType, Address, NULL);
-    ESP_LOGI(TAG, "Bluetooth address: %02X:%02X:%02X:%02X:%02X:%02X",
-             Address[5], Address[4], Address[3], Address[2], Address[1], Address[0]);
+    ESP_LOGI(TAG, "Bluetooth address: %02X:%02X:%02X:%02X:%02X:%02X", Address[5], Address[4], Address[3], Address[2],
+             Address[1], Address[0]);
 
     xTaskCreate(SensorTask, "sensorTask", 4096, NULL, 5, NULL);
 }
@@ -173,7 +180,8 @@ extern "C" void app_main(void)
 
     // NVS is required by the Bluetooth controller (PHY calibration data).
     esp_err_t Error = nvs_flash_init();
-    if ((Error == ESP_ERR_NVS_NO_FREE_PAGES) || (Error == ESP_ERR_NVS_NEW_VERSION_FOUND)) {
+    if((Error == ESP_ERR_NVS_NO_FREE_PAGES) || (Error == ESP_ERR_NVS_NEW_VERSION_FOUND))
+    {
         ESP_ERROR_CHECK(nvs_flash_erase());
         Error = nvs_flash_init();
     }

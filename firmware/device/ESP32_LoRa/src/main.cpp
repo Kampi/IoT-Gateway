@@ -21,11 +21,12 @@ static StaticTask_t _applicationBuffer;
 
 static TaskHandle_t _applicationHandle;
 
-static const char *TAG                          = "main";
+static const char *TAG = "main";
 
 static void applicationTask(void *p_Parameter)
 {
-    if (rtc_get_reset_reason(0) == POWERON_RESET) {
+    if(rtc_get_reset_reason(0) == POWERON_RESET)
+    {
         RAK3172_Error_t Error;
         RAK3172_Info_t Info;
 
@@ -34,7 +35,8 @@ static void applicationTask(void *p_Parameter)
         _Device.Info = &Info;
 
         Error = RAK3172_Init(_Device);
-        if (Error != RAK3172_ERR_OK) {
+        if(Error != RAK3172_ERR_OK)
+        {
             ESP_LOGE(TAG, "Cannot initialize RAK3172! Error: 0x%04X", static_cast<unsigned int>(Error));
         }
 
@@ -44,32 +46,39 @@ static void applicationTask(void *p_Parameter)
 
         Error = RAK3172_LoRaWAN_Init(_Device, 16, RAK_JOIN_OTAA, DEVEUI, APPEUI, APPKEY, RAK_CLASS_A, RAK_BAND_EU868,
                                      RAK_SUB_BAND_NONE);
-        if (Error != RAK3172_ERR_OK) {
+        if(Error != RAK3172_ERR_OK)
+        {
             ESP_LOGE(TAG, "Cannot initialize RAK3172 LoRaWAN! Error: 0x%04X", static_cast<unsigned int>(Error));
         }
 
         Error = RAK3172_LoRaWAN_StartJoin(_Device, LORAWAN_JOIN_ATTEMPTS, RAK3172_NO_TIMEOUT, true, false,
                                           LORAWAN_MAX_JOIN_INTERVAL_S);
-        if (Error != RAK3172_ERR_OK) {
+        if(Error != RAK3172_ERR_OK)
+        {
             ESP_LOGE(TAG, "Cannot join network! Error: 0x%04X", static_cast<unsigned int>(Error));
         }
 
-        if (RAK3172_LoRaWAN_isJoined(_Device, true)) {
+        if(RAK3172_LoRaWAN_isJoined(_Device, true))
+        {
             ESP_LOGI(TAG, "Joined...");
         }
 
 #ifdef CONFIG_RAK3172_USE_AUTO_LP
         Error = RAK3172_SetPwrMode(_Device, RAK_PWRMODE_STOP2);
         Error |= RAK3172_EnableAutoLowPower(_Device, true);
-        if (Error != RAK3172_ERR_OK) {
+        if(Error != RAK3172_ERR_OK)
+        {
             ESP_LOGE(TAG, "Cannot enable automatic low power mode! Error: 0x%04X", static_cast<unsigned int>(Error));
         }
 #endif
-    } else if ((rtc_get_reset_reason(0) == DEEPSLEEP_RESET) || (rtc_get_reset_reason(1) == DEEPSLEEP_RESET)) {
+    }
+    else if((rtc_get_reset_reason(0) == DEEPSLEEP_RESET) || (rtc_get_reset_reason(1) == DEEPSLEEP_RESET))
+    {
         RAK3172_Error_t Error;
 
         Error = RAK3172_WakeUp(_Device);
-        if (Error != RAK3172_ERR_OK) {
+        if(Error != RAK3172_ERR_OK)
+        {
             ESP_LOGW(TAG, "Wake up failed! Error: 0x%04X", static_cast<unsigned int>(Error));
         }
 
@@ -77,8 +86,10 @@ static void applicationTask(void *p_Parameter)
         // device would rejoin on every wake up (new DevNonce, ~30 s SF12 airtime). Retry instead.
         bool isJoined = false;
         uint8_t Attempt = 0;
-        while ((isJoined == false) && (Attempt < 3)) {
-            if (Attempt > 0) {
+        while((isJoined == false) && (Attempt < 3))
+        {
+            if(Attempt > 0)
+            {
                 vTaskDelay(100 / portTICK_PERIOD_MS);
             }
 
@@ -86,21 +97,25 @@ static void applicationTask(void *p_Parameter)
             Attempt++;
         }
 
-        if (isJoined && (Attempt > 1)) {
+        if(isJoined && (Attempt > 1))
+        {
             ESP_LOGW(TAG, "Join status read after %u attempts", static_cast<unsigned int>(Attempt));
         }
 
-        if (isJoined == false) {
+        if(isJoined == false)
+        {
             ESP_LOGI(TAG, "Not joined. Rejoin...");
 
             Error = RAK3172_LoRaWAN_StartJoin(_Device, LORAWAN_JOIN_ATTEMPTS, RAK3172_NO_TIMEOUT, true, false,
                                               LORAWAN_MAX_JOIN_INTERVAL_S);
-            if (Error != RAK3172_ERR_OK) {
+            if(Error != RAK3172_ERR_OK)
+            {
                 ESP_LOGE(TAG, "Cannot join network! Error: 0x%04X", static_cast<unsigned int>(Error));
             }
         }
 
-        if (RAK3172_LoRaWAN_isJoined(_Device, true)) {
+        if(RAK3172_LoRaWAN_isJoined(_Device, true))
+        {
             std::string Payload;
             float Temperature;
 
@@ -116,16 +131,22 @@ static void applicationTask(void *p_Parameter)
             Error = RAK3172_LoRaWAN_Transmit(_Device, 1, Payload.c_str(), Payload.size(), false, 0);
 #endif
 
-            if (Error == RAK3172_ERR_INVALID_RESPONSE) {
+            if(Error == RAK3172_ERR_INVALID_RESPONSE)
+            {
                 ESP_LOGE(TAG, "Cannot transmit message! Error: 0x%04X", static_cast<unsigned int>(Error));
-            } else {
+            }
+            else
+            {
                 RAK3172_Rx_t Message;
 
                 ESP_LOGI(TAG, "Message transmitted...");
                 Error = RAK3172_LoRaWAN_Receive(_Device, &Message);
-                if (Error != RAK3172_ERR_OK) {
+                if(Error != RAK3172_ERR_OK)
+                {
                     ESP_LOGE(TAG, "Cannot receive message! Error: 0x%04X", static_cast<unsigned int>(Error));
-                } else {
+                }
+                else
+                {
                     ESP_LOGI(TAG, " RSSI: %i", Message.RSSI);
                     ESP_LOGI(TAG, " SNR: %i", Message.SNR);
                     ESP_LOGI(TAG, " Port: %u", Message.Port);
@@ -165,7 +186,8 @@ extern "C" void app_main(void)
 
     _applicationHandle = xTaskCreateStatic(applicationTask, "applicationTask", sizeof(_applicationStack), NULL, 1,
                                            _applicationStack, &_applicationBuffer);
-    if (_applicationHandle == NULL) {
+    if(_applicationHandle == NULL)
+    {
         ESP_LOGE(TAG, "    Unable to create application task!");
 
         esp_restart();

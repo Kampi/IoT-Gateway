@@ -35,6 +35,7 @@ This project takes part in the 9th PCBWay Project Design Contest.<br>
     - [ESP32 LoRa - LoRaWAN test sensor](#esp32-lora---lorawan-test-sensor)
     - [ESP32 BLE - BLE test sensor](#esp32-ble---ble-test-sensor)
     - [ESP32 ESP-NOW - ESP-NOW test sensor](#esp32-esp-now---esp-now-test-sensor)
+    - [Editor and Code Style](#editor-and-code-style)
 - [Resources](#resources)
 - [License](#license)
 - [Maintainer](#maintainer)
@@ -316,6 +317,18 @@ pio run -e debug -t upload --upload-port /dev/ttyUSB1
 
 See [firmware/device/ESP32_ESPNOW/README.md](firmware/device/ESP32_ESPNOW/README.md)
 for a test with `mosquitto_sub` and Home Assistant.
+
+#### Editor and Code Style
+
+The editor uses clangd (`llvm-vs-code-extensions.vscode-clangd`) for all firmware projects. Each project has a
+`.clangd` with its settings and a `.clang-format` with its code style. clangd needs the `compile_commands.json` of
+the project. The builds with the nRF Connect SDK create it, the PlatformIO projects need:
+
+```bash
+scripts/python/create-compiledb.py firmware/device/ESP32_BLE    # without a path: all projects
+```
+
+`scripts/bash/check-format.sh` checks the code style of all projects with clang-format 23.1, `--fix` corrects it.
 
 ## Resources
 

@@ -34,12 +34,20 @@
         "**/npm-shrinkwrap.json": true
     },
 
-    // C/C++: only index our own sources. The Zephyr/NCS SDK is still found
-    // through the nRF Connect build (compile_commands.json).
-    "C_Cpp.files.exclude": {
-        "os/**": true,
-        "firmware/nRF5340/{.west,zephyr,nrf,modules,bootloader,nrfxlib,test,tools,mbedtls,bsim,build,build_appcore,.venv}/**": true,
-        "firmware/{ESP32-C3,device/ESP32_*}/.pio/**": true
+    // C/C++: clangd for code completion, diagnostics and the format. Every firmware project has
+    // a .clangd with the path of its compile_commands.json (created by the build) and a .clang-format.
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.arguments": [
+        "--query-driver=**/arm-zephyr-eabi-*",
+        "--header-insertion=never"
+    ],
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
+    },
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
     },
 
     // Python (Pylance): only our own scripts.

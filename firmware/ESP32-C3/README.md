@@ -63,4 +63,4 @@ supported.
 
 ## Code style
 
-`.clang-format` in this directory: `clang-format -i src/*.[ch]`.
+`.clang-format` in this directory, see [Editor and Code Style](../../README.md#editor-and-code-style).

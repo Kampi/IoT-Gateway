@@ -1,0 +1,6 @@
+# compile_commands.json is created with scripts/python/create-compiledb.py.
+# clangd doesn't know the GCC options of the ESP32 and the
+# Xtensa core, so it parses the code for a generic 32 bit target
+CompileFlags:
+  Add: [--target=riscv32-unknown-elf, -nostdlibinc, -D__XTENSA__, -D__XTENSA_EL__, -D__XTENSA_WINDOWED_ABI__]
+  Remove: [-mlongcalls, -mtune=*, -specs=*, -fno-shrink-wrap, -fstrict-volatile-bitfields, -fno-tree-switch-conversion, -fno-jump-tables, -fzero-init-padding-bits=*, -fno-malloc-dce, -Werror]

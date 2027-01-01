@@ -2,8 +2,8 @@
 #include <zephyr/drivers/gpio.h>
 #include <zephyr/init.h>
 
-#define HEARTBEAT_LED_NODE      DT_ALIAS(led0)
-#define HEARTBEAT_PERIOD        K_SECONDS(1)
+#define HEARTBEAT_LED_NODE DT_ALIAS(led0)
+#define HEARTBEAT_PERIOD   K_SECONDS(1)
 
 static const struct gpio_dt_spec heartbeat_led = GPIO_DT_SPEC_GET(HEARTBEAT_LED_NODE, gpios);
 

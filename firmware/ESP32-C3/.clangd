@@ -1,0 +1,5 @@
+# compile_commands.json is created with scripts/python/create-compiledb.py.
+# clangd doesn't know the GCC options of the ESP32
+CompileFlags:
+  Add: [--target=riscv32-unknown-elf, -march=rv32imc_zicsr_zifencei, -nostdlibinc]
+  Remove: [-mlongcalls, -mtune=*, -specs=*, -fno-shrink-wrap, -fstrict-volatile-bitfields, -fno-tree-switch-conversion, -fno-jump-tables, -fzero-init-padding-bits=*, -fno-malloc-dce, -Werror]

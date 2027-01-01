@@ -1,0 +1,4 @@
+# GCC options that clangd doesn't know
+CompileFlags:
+  CompilationDatabase: ../build/coprocessor
+  Remove: [-fno-reorder-functions, -mfp16-format=*, -fno-printf-return-value, --param=*, -fno-freestanding, -mabi=*, -specs=*]
